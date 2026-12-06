@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The marker hediff that turns an ordinary pawn into a ghost.
+       Most behaviour lives in the attached HediffComp_Ghost (C#);
+       this def carries the flavour text, the comp props, and a few
+       cosmetic/stat tweaks. -->
+  <HediffDef>
+    <defName>Ghosts_GhostState</defName>
+    <label>spectral</label>
+    <description>This being has died but has not moved on. It exists between states - present, but no longer of the living world. It neither hungers nor tires, and steel does little against something that is barely here.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="Ghosts.HediffCompProperties_Ghost">
+        <hauntRadius>12</hauntRadius>
+        <auraIntervalTicks>600</auraIntervalTicks>
+        <resolveCheckIntervalTicks>2500</resolveCheckIntervalTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <!-- Ghosts are hard to harm conventionally. This is a soft,
+             vanilla-safe approximation (high armour) rather than true
+             phasing/incorporeality - see README "Known-hard parts". -->
+        <statOffsets>
+          <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.85</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.5</ArmorRating_Heat> <!-- fire still bites -->
+          <!-- A ghost is incorporeal: it does not feel heat or cold. Enormous
+               comfortable-temperature range + insulation so the game never
+               registers it as too hot or too cold (no hypothermia/heatstroke). -->
+          <ComfyTemperatureMin>-1000</ComfyTemperatureMin>
+          <ComfyTemperatureMax>1000</ComfyTemperatureMax>
+          <Insulation_Cold>1000</Insulation_Cold>
+          <Insulation_Heat>1000</Insulation_Heat>
+        </statOffsets>
+        <statFactors>
+          <!-- A ghost cannot burn. Flammability 0 means fire never catches on it. -->
+          <Flammability>0</Flammability>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <setMax>1.0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
