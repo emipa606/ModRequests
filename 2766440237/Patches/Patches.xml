@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Dubs Bad Hygiene</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+            <success>Always</success>
+            <operations>
+                <li Class="PatchOperationFindMod">
+					<mods>
+						<li>Vanilla Furniture Expanded - Farming</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<success>Always</success>
+						<operations>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName="VFE_PlanterBox" or defName="VFE_PlanterBox_Tilable"]/thingClass</xpath>
+								<value>
+									<thingClass>Building_PlantGrower</thingClass>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VFE_PlanterBox" or defName="VFE_PlanterBox_Tilable"]/comps</xpath>
+								<value>
+									<li Class="CompProperties_Power">
+										<compClass>CompPowerTransmitter</compClass>
+										<transmitsPower>false</transmitsPower>
+									</li>
+								</value>
+							</li>
+
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="IrrigationSprinkler"]</xpath>
+							</li>
+
+              <li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/comps/li[@Class="VFEF.CompProperties_Sprinkler"]</xpath>
+							</li>
+
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/specialDisplayRadius</xpath>
+							</li>
+
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/comps</xpath>
+								<value>
+									<li Class="DubsBadHygiene.CompProperties_Pipe">
+										<mode>Sewage</mode>
+									</li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/comps</xpath>
+								<value>
+                  <li Class="CompProperties_Flickable">
+                    <commandTexture>DBH/Things/Building/Valve</commandTexture>
+                    <commandLabelKey>CommandDesignateOpenCloseValveLabel</commandLabelKey>
+                    <commandDescKey>CommandDesignateOpenCloseValveDesc</commandDescKey>
+                  </li>
+                  <li Class="DubsBadHygiene.CompProperties_Sprinkler">
+                    <compClass>DubsBadHygiene.CompIrrigationSprinkler</compClass>
+                    <usagePerCell>0.16</usagePerCell>
+                    <fireDamage>10</fireDamage>
+                  </li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ResearchProjectDef[defName="VFE_Res_Sprinkler"]/prerequisites</xpath>
+								<value>
+									<li>Irrigation</li>
+								</value>
+							</li>
+              <li Class="PatchOperationAdd">
+                <xpath>Defs/ThingDef[defName="VFE_Sprinkler"]</xpath>
+                <value>
+                  <building>
+                    <isInert>true</isInert>
+                    <isEdifice>false</isEdifice>
+                    <canBuildNonEdificesUnder>true</canBuildNonEdificesUnder>
+                  </building>
+                </value>
+              </li>
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/placeWorkers</xpath>
+								<nomatch Class="PatchOperationAdd">
+									<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]</xpath>
+									<value>
+										<placeWorkers>
+											<li>DubsBadHygiene.PlaceWorker_Sprinkler</li>
+											<li>DubsBadHygiene.PlaceWorker_NotUnderEdiface</li>
+										</placeWorkers>
+									</value>
+								</nomatch>
+                <match Class="PatchOperationReplace">
+									<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/placeWorkers</xpath>
+									<value>
+										<placeWorkers>
+											<li>DubsBadHygiene.PlaceWorker_Sprinkler</li>
+											<li>DubsBadHygiene.PlaceWorker_NotUnderEdiface</li>
+										</placeWorkers>
+									</value>
+								</match>
+							</li>
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]/drawPlaceWorkersWhileSelected</xpath>
+								<nomatch Class="PatchOperationAdd">
+									<xpath>Defs/ThingDef[defName="VFE_Sprinkler"]</xpath>
+									<value>
+										<drawPlaceWorkersWhileSelected>false</drawPlaceWorkersWhileSelected>
+									</value>
+								</nomatch>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Vanilla Furniture Expanded - Production</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<success>Always</success>
+						<operations>
+							<li Class="PatchOperationReplace"> <!-- Can't be removed because hardcoded DefOf -->
+								<xpath>Defs/ThingDef[defName="KitchenSink"]</xpath>
+								<value>
+									<ThingDef ParentName="BuildingBase">
+										<defName>KitchenSink</defName>
+										<label>Kitchen Sink (Dummy)</label>
+									</ThingDef>
+								</value>
+							</li>
+
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]/tickerType</xpath>
+								<nomatch Class="PatchOperationAdd">
+									<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]</xpath>
+									<value>
+										<tickerType>Rare</tickerType>
+									</value>
+								</nomatch>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]/thingCategories</xpath>
+								<value>
+									<li>BuildingsHygiene</li>
+								</value>
+							</li>
+							<li Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationConditional">
+										<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]/building</xpath>
+										<nomatch Class="PatchOperationAdd">
+											<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]</xpath>
+											<value>
+												<building />
+											</value>
+										</nomatch>
+									</li>
+									<li Class="PatchOperationAdd">
+										<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]/building</xpath>
+										<value>
+											<ai_chillDestination>false</ai_chillDestination>
+										</value>
+									</li>
+								</operations>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]</xpath>
+								<value>
+									<socialPropernessMatters>true</socialPropernessMatters>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+            </operations>
+        </match>
+	
+
+	</Operation>
+
+
+	<!-- <Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="VFE_KitchenSinkCabinet"]</xpath>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="KitchenSink"]</xpath>
+		<value>
+			<ThingDef ParentName="BasedHygieneMom">
+				<defName>KitchenSink</defName>
+				<label>Kitchen Sink</label>
+				<description>Increases work speed when placed nearby a cooking stove and increases room cleanliness.</description>
+				<thingClass>DubsBadHygiene.Building_basin</thingClass>
+				<graphicData>
+					<texPath>Things/Building/Linkables/KitchenSinkCabinet</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(2,1)</drawSize>
+					<damageData>
+						<cornerTL>Damage/Corner</cornerTL>
+						<cornerTR>Damage/Corner</cornerTR>
+						<cornerBL>Damage/Corner</cornerBL>
+						<cornerBR>Damage/Corner</cornerBR>
+					</damageData>
+				</graphicData>
+				<altitudeLayer>Building</altitudeLayer>
+				<castEdgeShadows>true</castEdgeShadows>
+				<staticSunShadowHeight>0.35</staticSunShadowHeight>
+				<fillPercent>0.5</fillPercent>
+				<canOverlapZones>false</canOverlapZones>
+				<pathCost>60</pathCost>
+				<tickerType>Rare</tickerType>
+				<statBases>
+					<MaxHitPoints>100</MaxHitPoints>
+					<WorkToBuild>1800</WorkToBuild>
+					<Mass>40</Mass>
+					<Flammability>0.5</Flammability>
+					<Cleanliness>5</Cleanliness>
+				</statBases>
+				<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+				<hasInteractionCell>true</hasInteractionCell>
+				<size>(2,1)</size>
+				<costList>
+					<Steel>100</Steel>
+				</costList>
+				<researchPrerequisites>
+					<li>ComplexFurniture</li>
+					<li>Plumbing</li>
+				</researchPrerequisites>
+				<designationCategory>Misc</designationCategory>
+				<minifiedDef>MinifiedThing</minifiedDef>
+				<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+				<thingCategories>
+					<li>BuildingsMisc</li>
+					<li>BuildingsHygiene</li>
+				</thingCategories>
+				<comps>
+					<li Class="CompProperties_Facility">
+						<statOffsets>
+							<WorkTableWorkSpeedFactor>0.10</WorkTableWorkSpeedFactor>
+						</statOffsets>
+						<maxSimultaneous>1</maxSimultaneous>
+					</li>
+					<li Class="DubsBadHygiene.CompProperties_Pipe">
+						<mode>Sewage</mode>
+					</li>
+					<li Class="DubsBadHygiene.CompProperties_Blockage"/>
+				</comps>
+				<building>
+					<ai_chillDestination>false</ai_chillDestination>
+				</building>
+				<socialPropernessMatters>true</socialPropernessMatters>
+				<designationHotKey>Misc6</designationHotKey>
+				<placeWorkers>
+					<li>PlaceWorker_ShowFacilitiesConnections</li>
+					<li>DubsBadHygiene.PlaceWorker_SewageGrid</li>
+				</placeWorkers>
+			</ThingDef>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li[text()="VFE_KitchenSinkCabinet"]</xpath>
+		<value>
+			<li>KitchenSink</li>
+		</value>
+	</Operation> -->
+
+</Patch>
