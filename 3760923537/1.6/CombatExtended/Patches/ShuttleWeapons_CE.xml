@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="CT_Shuttle_Weapon_6mmPointDefenseGun"]/verbs/li/defaultProjectile</xpath>
+    <value>
+      <defaultProjectile>CT_Shuttle_CE_Projectile_6mmAP</defaultProjectile>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="CT_Shuttle_Weapon_40mmCIWSCannon"]/verbs/li/defaultProjectile</xpath>
+    <value>
+      <defaultProjectile>CT_Shuttle_CE_Projectile_40mmAPHE</defaultProjectile>
+    </value>
+  </Operation>
+
+  <!--
+    Keep the authored ammo DefNames and recipes. Under CE only, change their Def type and inherited
+    item behavior so new stacks are standard AmmoThings. Existing saved ThingWithComps stacks keep
+    their serialized runtime class and remain consumable through the shuttle cargo/reload broker.
+
+    Visibility is explicit during the pre-backend stage. CE's AmmoInjector cannot discover these
+    consumers until the typed shuttle backend owns a CompAmmoUser, and adding that comp here would
+    create a second live magazine authority.
+  -->
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_6mmAP" or defName="CT_ShuttleAmmo_40mmAPHE"]</xpath>
+    <attribute>Class</attribute>
+    <value>CombatExtended.AmmoDef</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_6mmAP"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>SpacerSmallAmmoBase</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_6mmAP"]/statBases</xpath>
+    <value>
+      <Bulk>0.0048</Bulk>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_6mmAP"]</xpath>
+    <value>
+      <tradeTags Inherit="False">
+        <li>CE_Ammo</li>
+      </tradeTags>
+      <menuHidden>false</menuHidden>
+      <destroyOnDrop>false</destroyOnDrop>
+      <tradeability>All</tradeability>
+      <ammoClass>RailgunSabot</ammoClass>
+      <cookOffProjectile>CT_Shuttle_CE_Projectile_6mmAP</cookOffProjectile>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAttributeSet">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_40mmAPHE"]</xpath>
+    <attribute>ParentName</attribute>
+    <value>SpacerMediumAmmoBase</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_40mmAPHE"]/statBases</xpath>
+    <value>
+      <Bulk>0.707</Bulk>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="CT_ShuttleAmmo_40mmAPHE"]</xpath>
+    <value>
+      <tradeTags Inherit="False">
+        <li>CE_MediumAmmo</li>
+      </tradeTags>
+      <menuHidden>false</menuHidden>
+      <destroyOnDrop>false</destroyOnDrop>
+      <tradeability>All</tradeability>
+      <ammoClass>ExplosiveAP</ammoClass>
+      <cookOffProjectile>CT_Shuttle_CE_Projectile_40mmAPHE</cookOffProjectile>
+    </value>
+  </Operation>
+</Patch>
