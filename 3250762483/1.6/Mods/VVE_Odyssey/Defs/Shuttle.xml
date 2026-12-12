@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+        <defName>TMM_VF_PassengerShuttle_Blueprint</defName>
+        <label>passenger shuttle</label>
+        <description>A chemfuel-powered shuttle designed for long-distance travel. It is capable of reaching orbital locations.\n\n&lt;color=#bb8f04&gt;Crew:&lt;/color&gt; Pilot x1, Passenger x3\n&lt;color=#bb8f04&gt;Fuel type:&lt;/color&gt; Chemfuel</description>
+        <!-- <designationCategory>VF_Vehicles</designationCategory> -->
+        <designationCategory></designationCategory>
+        <graphicData>
+            <texPath>Things/Building/PassengerShuttle/PassengerShuttle</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(3,5)</drawSize>
+        </graphicData>
+        <size>(3,5)</size>
+        <statBases>
+            <WorkToBuild>60000</WorkToBuild>
+            <MaxHitPoints>500</MaxHitPoints>
+            <Flammability>0.05</Flammability>
+        </statBases>
+        <!-- <researchPrerequisites>
+            <li>Shuttles</li>
+        </researchPrerequisites> -->
+        <costList>
+            <!-- Mosquito: around 3700$ -->
+            <Steel>240</Steel>
+            <Plasteel>140</Plasteel>
+            <RB_BallisticGlass MayRequire="ReBuild.COTR.DoorsAndCorners">8</RB_BallisticGlass>
+            <ComponentSpacer>6</ComponentSpacer>
+            <ShuttleEngine>1</ShuttleEngine>
+        </costList>
+        <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+        <thingToSpawn>TMM_VF_PassengerShuttle</thingToSpawn>
+    </Vehicles.VehicleBuildDef>
+
+    <SoundDef>
+        <defName>TMM_VF_ShuttleLanding</defName>
+        <sustain>true</sustain>
+        <context>MapOnly</context>
+        <maxSimultaneous>1</maxSimultaneous>
+        <priorityMode>PrioritizeNearest</priorityMode>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Folder">
+                        <clipPath>Misc/Shuttle/Land</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>30~30</volumeRange>
+                <tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed>
+            </li>
+        </subSounds>
+    </SoundDef>
+    <SoundDef>
+        <defName>TMM_VF_ShuttleLeaving</defName>
+        <sustain>true</sustain>
+        <context>MapOnly</context>
+        <maxSimultaneous>1</maxSimultaneous>
+        <priorityMode>PrioritizeNearest</priorityMode>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Folder">
+                        <clipPath>Misc/Shuttle/Takeoff</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>40~40</volumeRange>
+                <tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed>
+            </li>
+        </subSounds>
+    </SoundDef>
+    <SoundDef>
+        <defName>TMM_VF_ShuttleCrashLanding</defName>
+        <sustain>true</sustain>
+        <context>MapOnly</context>
+        <maxSimultaneous>1</maxSimultaneous>
+        <priorityMode>PrioritizeNearest</priorityMode>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Folder">
+                        <clipPath>Misc/Shuttle/Crash</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>40~40</volumeRange>
+                <tempoAffectedByGameSpeed>true</tempoAffectedByGameSpeed>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+        <defName>TMM_VF_PassengerShuttle</defName>
+        <label>passenger shuttle</label>
+        <description>A chemfuel-powered shuttle designed for long-distance travel. It is capable of reaching orbital locations.\n\n&lt;color=#bb8f04&gt;Crew:&lt;/color&gt; Pilot x1, Passenger x3\n&lt;color=#bb8f04&gt;Fuel type:&lt;/color&gt; Chemfuel</description>
+
+        <graphicData>
+            <texPath>Things/Building/PassengerShuttle/PassengerShuttle</texPath>
+            <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+            <drawSize>(3,5)</drawSize>
+            <shaderType>CutoutComplexPattern</shaderType>
+        </graphicData>
+
+        <fillPercent>0.7</fillPercent>
+
+        <nameable>true</nameable>
+        <buildDef>TMM_VF_PassengerShuttle_Blueprint</buildDef>
+
+        <size>(3,5)</size>
+
+        <canCaravan LockSetting="True">false</canCaravan>
+        <vehicleCategory>Transport</vehicleCategory>
+        <techLevel>Spacer</techLevel>
+        <vehicleType>Air</vehicleType>
+
+        <statBases>
+            <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+            <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+            <ArmorRating_Heat>1.2</ArmorRating_Heat>
+            <MarketValue>6000</MarketValue>
+            <Flammability>0.5</Flammability>
+        </statBases>
+
+        <vehicleStats>
+            <!-- vanilla: mass 125 -->
+            <Mass>125</Mass>
+            <MoveSpeed LockSetting="True">0</MoveSpeed>
+            <CargoCapacity>250</CargoCapacity>
+            <RepairRate>1</RepairRate>
+            <FlightSpeed>32.0</FlightSpeed>
+            <!-- would be unneeded, but don't want to check rn -->
+            <AccelerationRate MayRequire="OskarPotocki.VanillaVehiclesExpanded">0.03</AccelerationRate>
+        </vehicleStats>
+
+        <soundOneShotsOnEvent Inherit="False">
+            <li>
+                <key>PawnEntered</key>
+                <value>Shuttle_PawnLoaded</value>
+            </li>
+            <li>
+                <key>PawnExited</key>
+                <value>Shuttle_PawnExit</value>
+            </li>
+            <li MayRequire="OskarPotocki.VanillaVehiclesExpanded">
+                <key>IgnitionOn</key>
+                <value>VVE_VehicleStart</value>
+            </li>
+            <li MayRequire="OskarPotocki.VanillaVehiclesExpanded">
+                <key>IgnitionOff</key>
+                <value>VVE_VehicleStart</value>
+            </li>
+        </soundOneShotsOnEvent>
+        <soundSustainersOnEvent>
+            <li>
+                <start>AerialVehicleLaunch</start>
+                <stop>Despawned</stop>
+                <value>TMM_VF_ShuttleLeaving</value>
+            </li>
+            <li>
+                <start>AerialVehicleLanding</start>
+                <stop>Spawned</stop>
+                <value>TMM_VF_ShuttleLanding</value>
+            </li>
+            <li>
+                <start>AerialVehicleCrashLanding</start>
+                <stop>Spawned</stop>
+                <value>TMM_VF_ShuttleCrashLanding</value>
+            </li>
+        </soundSustainersOnEvent>
+
+        <race>
+            <baseBodySize>2.25</baseBodySize>
+        </race>
+
+        <properties>
+            <iconTexPath>World/WorldObjects/Expanding/PassengerShuttle</iconTexPath>
+            <visibilityWeight>2.25</visibilityWeight>
+            <roles>
+                <li>
+                    <key>pilot</key>
+                    <label>Pilot</label>
+                    <slots>1</slots>
+                    <slotsToOperate>1</slotsToOperate>
+                    <handlingTypes>
+                        <li>Movement</li>
+                    </handlingTypes>
+                    <hitbox>
+                        <cells>
+                            <li>(0, 2)</li>
+                        </cells>
+                    </hitbox>
+                </li>
+                <li>
+                    <key>passenger</key>
+                    <label>Passenger</label>
+                    <slots>3</slots>
+
+                    <handlingTypes>
+                        <li>Movement</li>
+                    </handlingTypes>
+                    <hitbox>
+                        <cells>
+                            <li>(-1, 1)</li>
+                            <li>(0, 1)</li>
+                            <li>(1, 1)</li>
+                        </cells>
+                    </hitbox>
+                </li>
+            </roles>
+            <worldSpeedMultiplier>1</worldSpeedMultiplier>
+            <customTerrainCosts DisallowTerrainWithTag="Water" />
+        </properties>
+
+        <components>
+            <li>
+                <key>Engine</key>
+                <label>Engine</label>
+                <health>60</health>
+                <priorityStatEfficiency>true</priorityStatEfficiency>
+                <depth>Internal</depth>
+
+                <reactors>
+                    <li Class="Vehicles.Reactor_Explosive">
+                        <indicator>VF_Explosive</indicator>
+                        <chance>0.25</chance>
+                        <maxHealth>0.2</maxHealth>
+                        <radius>3</radius>
+                        <damageDef>Flame</damageDef>
+                    </li>
+                </reactors>
+
+                <hitbox>
+                    <cells>
+                        <li>(0, -1)</li>
+                    </cells>
+                </hitbox>
+
+                <categories>
+                    <li>FlightSpeed</li>
+                </categories>
+            </li>
+            <li>
+                <key>FuelIntake</key>
+                <label>Fuel intake</label>
+                <health>40</health>
+                <depth>External</depth>
+
+                <hitbox>
+                    <cells>
+                        <li>(-1, 0)</li>
+                        <li>(0, 0)</li>
+                        <li>(1, 0)</li>
+                    </cells>
+                </hitbox>
+            </li>
+            <li>
+                <key>LeftHullPlating</key>
+                <label>Left hull plating</label>
+                <health>160</health>
+                <depth>External</depth>
+
+                <hitbox>
+                    <cells>
+                        <li>(-1, 2)</li>
+                        <li>(-1, 1)</li>
+                        <li>(-1, 0)</li>
+                        <li>(-1, -1)</li>
+                    </cells>
+                </hitbox>
+            </li>
+            <li>
+                <key>RightHullPlating</key>
+                <label>Right hull plating</label>
+                <health>160</health>
+                <depth>External</depth>
+
+                <hitbox>
+                    <cells>
+                        <li>(1, 2)</li>
+                        <li>(1, 1)</li>
+                        <li>(1, 0)</li>
+                        <li>(1, -1)</li>
+                    </cells>
+                </hitbox>
+            </li>
+            <li>
+                <key>Chemtank</key>
+                <label>Chemtank</label>
+                <health>80</health>
+                <depth>Internal</depth>
+
+                <reactors>
+                    <li Class="Vehicles.Reactor_FuelLeak" />
+                    <li Class="Vehicles.Reactor_Explosive">
+                        <indicator>VF_Explosive</indicator>
+                        <chance>0.25</chance>
+                        <maxHealth>0.2</maxHealth>
+                        <radius>3</radius>
+                        <damageDef>Flame</damageDef>
+                    </li>
+                </reactors>
+                <hitbox>
+                    <cells>
+                        <li>(-1, 0)</li>
+                        <li>(0, 0)</li>
+                        <li>(1, 0)</li>
+                    </cells>
+                </hitbox>
+            </li>
+            <li>
+                <key>CockpitConsole</key>
+                <label>Cockpit console</label>
+                <health>30</health>
+                <depth>Internal</depth>
+                <hitWeight>2</hitWeight>
+            </li>
+            <li>
+                <key>TurbopumpAssembly</key>
+                <label>Turbopump assembly</label>
+                <health>40</health>
+                <depth>Internal</depth>
+                <hitWeight>1</hitWeight>
+            </li>
+            <li>
+                <key>EnvironmentalControlUnit</key>
+                <label>Environmental control unit</label>
+                <health>30</health>
+                <depth>Internal</depth>
+                <hitWeight>1</hitWeight>
+            </li>
+            <li>
+                <key>LifeSupportSystem</key>
+                <label>Life support system</label>
+                <health>30</health>
+                <depth>Internal</depth>
+                <hitWeight>1</hitWeight>
+            </li>
+            <li>
+                <key>ControlActuators</key>
+                <label>Control actuators</label>
+                <health>20</health>
+                <depth>Internal</depth>
+                <hitWeight>2</hitWeight>
+            </li>
+            <li>
+                <key>TwinThruster</key>
+                <label>Twin thruster</label>
+                <health>80</health>
+                <depth>External</depth>
+                <hitbox>
+                    <cells>
+                        <li>(1, -2)</li>
+                        <li>(0, -2)</li>
+                        <li>(-1, -2)</li>
+                    </cells>
+                </hitbox>
+                <categories>
+                    <li>FlightSpeed</li>
+                </categories>
+            </li>
+            <li>
+                <key>ForwardRCS</key>
+                <label>Forward RCS</label>
+                <health>30</health>
+                <depth>External</depth>
+                <hitbox>
+                    <cells>
+                        <li>(0, 2)</li>
+                    </cells>
+                </hitbox>
+                <categories>
+                    <li>FlightControl</li>
+                </categories>
+            </li>
+            <li>
+                <key>AftPortRCS</key>
+                <label>Aft port RCS</label>
+                <health>30</health>
+                <depth>External</depth>
+                <hitbox>
+                    <cells>
+                        <li>(-1, -1)</li>
+                    </cells>
+                </hitbox>
+                <categories>
+                    <li>FlightControl</li>
+                </categories>
+            </li>
+            <li>
+                <key>AftStarboardRCS</key>
+                <label>Aft starboard RCS</label>
+                <health>30</health>
+                <depth>External</depth>
+                <hitbox>
+                    <cells>
+                        <li>(1, -1)</li>
+                    </cells>
+                </hitbox>
+                <categories>
+                    <li>FlightControl</li>
+                </categories>
+            </li>
+        </components>
+
+        <comps>
+            <li Class="CompProperties_AmbientSound">
+                <sound>ShuttleIdle_Ambience</sound>
+            </li>
+            <!-- would be unneeded but don't want to check rn -->
+            <li MayRequire="OskarPotocki.VanillaVehiclesExpanded" Class="VanillaVehiclesExpanded.CompProperties_VehicleMovementController"></li>
+            <li Class="Vehicles.CompProperties_FueledTravel">
+                <fuelType>Chemfuel</fuelType>
+                <leakDef>Filth_Fuel</leakDef>
+                <fuelConsumptionRate>130</fuelConsumptionRate>
+                <fuelCapacity>4500</fuelCapacity>
+            </li>
+            <li Class="Vehicles.CompProperties_VehicleLauncher">
+                <fuelConsumptionWorldMultiplier>50</fuelConsumptionWorldMultiplier>
+                <spaceFlight>true</spaceFlight>
+                <launchProtocol Class="Vehicles.DirectionalTakeoff">
+                    <launchProperties>
+                        <horizontal>
+                            <maxTicks>300</maxTicks>
+                            <flipHorizontal>West</flipHorizontal>
+                            <flipRotation>West</flipRotation>
+                            <lockShadowZ>true</lockShadowZ>
+
+                            <rotationCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0.2, 0)</li>
+                                    <li>(0.5, -5)</li>
+                                    <li>(0.75, -32)</li>
+                                    <li>(1, -36)</li>
+                                </points>
+                            </rotationCurve>
+
+                            <xPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 0)</li>
+                                    <li>(0.25, 0)</li>
+                                    <li>(0.35, 15)</li>
+                                    <li>(0.5, 60)</li>
+                                    <li>(0.6, 130)</li>
+                                    <li>(0.8, 160)</li>
+                                    <li>(1, 250)</li>
+                                </points>
+                            </xPositionCurve>
+
+                            <zPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 0)</li>
+                                    <li>(0.3, 0)</li>
+                                    <li>(0.4, 40)</li>
+                                    <li>(0.5, 60)</li>
+                                    <li>(1, 80)</li>
+                                </points>
+                            </zPositionCurve>
+
+                            <shadowAlphaCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 0)</li>
+                                    <li>(0.15, 0)</li>
+                                    <li>(0.2, 0)</li>
+                                    <li>(0.25, 1)</li>
+                                </points>
+                            </shadowAlphaCurve>
+                            <fleckData>
+                                <li>
+                                    <def>DustPuff</def>
+                                    <angle>0~360</angle>
+                                    <runOutOfStep>false</runOutOfStep>
+                                    <lockFleckX>false</lockFleckX>
+                                    <airTime>
+                                        <points>
+                                            <li>(1, 0.5)</li>
+                                        </points>
+                                    </airTime>
+                                    <drawOffset Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 0)</li>
+                                            <li>(1, 0)</li>
+                                        </points>
+                                    </drawOffset>
+                                    <frequency Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 160)</li>
+                                            <li>(0.1, 160)</li>
+                                            <li>(0.15, 0)</li>
+                                        </points>
+                                    </frequency>
+                                    <rotationRate>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 1)</li>
+                                        </points>
+                                    </rotationRate>
+                                    <size Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 3.5)</li>
+                                            <li>(0.25, 2.64)</li>
+                                            <li>(0.75, 2.56)</li>
+                                            <li>(1, 3)</li>
+                                        </points>
+                                    </size>
+                                    <speed>
+                                        <points>
+                                            <li>(0, 6)</li>
+                                            <li>(1, 3)</li>
+                                        </points>
+                                    </speed>
+                                </li>
+                            </fleckData>
+                        </horizontal>
+
+                        <vertical>
+                            <maxTicks>140</maxTicks>
+                            <flipVertical>South</flipVertical>
+                            <lockShadowZ>true</lockShadowZ>
+
+                            <zPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 0)</li>
+                                    <li>(0.3, 0)</li>
+                                    <li>(0.4, 40)</li>
+                                    <li>(0.5, 60)</li>
+                                    <li>(1, 80)</li>
+                                </points>
+                            </zPositionCurve>
+
+                            <shadowAlphaCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 0)</li>
+                                    <li>(0.15, 0)</li>
+                                    <li>(0.2, 0)</li>
+                                    <li>(0.25, 1)</li>
+                                </points>
+                            </shadowAlphaCurve>
+                            <fleckData>
+                                <li>
+                                    <def>DustPuff</def>
+                                    <angle>0~360</angle>
+                                    <runOutOfStep>false</runOutOfStep>
+                                    <lockFleckX>false</lockFleckX>
+                                    <airTime>
+                                        <points>
+                                            <li>(1, 0.5)</li>
+                                        </points>
+                                    </airTime>
+                                    <drawOffset Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 0)</li>
+                                            <li>(1, 0)</li>
+                                        </points>
+                                    </drawOffset>
+                                    <frequency Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 160)</li>
+                                            <li>(0.1, 160)</li>
+                                            <li>(0.15, 0)</li>
+                                        </points>
+                                    </frequency>
+                                    <rotationRate>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 1)</li>
+                                        </points>
+                                    </rotationRate>
+                                    <size Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 3.5)</li>
+                                            <li>(0.25, 2.64)</li>
+                                            <li>(0.75, 2.56)</li>
+                                            <li>(1, 3)</li>
+                                        </points>
+                                    </size>
+                                    <speed>
+                                        <points>
+                                            <li>(0, 6)</li>
+                                            <li>(1, 3)</li>
+                                        </points>
+                                    </speed>
+                                </li>
+                            </fleckData>
+                        </vertical>
+                    </launchProperties>
+
+                    <landingProperties>
+                        <horizontal>
+                            <maxTicks>300</maxTicks>
+                            <flipHorizontal>West</flipHorizontal>
+                            <flipRotation>West</flipRotation>
+                            <lockShadowZ>true</lockShadowZ>
+
+                            <rotationCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0.4, -5)</li>
+                                    <li>(0.6, 0)</li>
+                                    <li>(0.7, 0)</li>
+                                    <li>(0.8, 0)</li>
+                                </points>
+                            </rotationCurve>
+
+                            <xPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, -225)</li>
+                                    <li>(0.15, -160)</li>
+                                    <li>(0.41, -120)</li>
+                                    <li>(0.51, -40)</li>
+                                    <li>(0.75, 0)</li>
+                                    <li>(0.85, 0)</li>
+                                    <li>(1, 0)</li>
+                                </points>
+                            </xPositionCurve>
+                            <zPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 20)</li>
+                                    <li>(0.5, 8)</li>
+                                    <li>(1, 0)</li>
+                                </points>
+                            </zPositionCurve>
+
+                            <shadowAlphaCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0.8, 1)</li>
+                                    <li>(0.85, 1)</li>
+                                    <li>(0.9, 1)</li>
+                                    <li>(1, 0)</li>
+                                </points>
+                            </shadowAlphaCurve>
+                            <fleckData>
+                                <li>
+                                    <def>DustPuff</def>
+                                    <angle>0~360</angle>
+                                    <runOutOfStep>false</runOutOfStep>
+                                    <lockFleckX>false</lockFleckX>
+
+                                    <airTime>
+                                        <points>
+                                            <li>(1, 0.5)</li>
+                                        </points>
+                                    </airTime>
+
+                                    <drawOffset Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 6)</li>
+                                            <li>(0.25, 4)</li>
+                                            <li>(0.5, 3)</li>
+                                            <li>(0.75, 3)</li>
+                                            <li>(0.75, 3)</li>
+                                        </points>
+                                    </drawOffset>
+
+                                    <frequency Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0.8, 0)</li>
+                                            <li>(0.85, 80)</li>
+                                            <li>(0.9, 120)</li>
+                                            <li>(0.95, 120)</li>
+                                            <li>(1, 120)</li>
+                                        </points>
+                                    </frequency>
+
+                                    <rotationRate>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 1)</li>
+                                        </points>
+                                    </rotationRate>
+
+                                    <size Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 1)</li>
+                                            <li>(0.25, 1.56)</li>
+                                            <li>(0.75, 1.64)</li>
+                                            <li>(1, 2.5)</li>
+                                        </points>
+                                    </size>
+
+                                    <speed>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 6)</li>
+                                        </points>
+                                    </speed>
+                                </li>
+                            </fleckData>
+                        </horizontal>
+
+                        <vertical>
+                            <maxTicks>140</maxTicks>
+                            <flipVertical>South</flipVertical>
+                            <lockShadowZ>true</lockShadowZ>
+
+                            <zPositionCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0, 20)</li>
+                                    <li>(0.5, 8)</li>
+                                    <li>(1, 0)</li>
+                                </points>
+                            </zPositionCurve>
+
+                            <shadowAlphaCurve Class="SmashTools.BezierCurve">
+                                <points>
+                                    <li>(0.8, 1)</li>
+                                    <li>(0.85, 1)</li>
+                                    <li>(0.9, 1)</li>
+                                    <li>(1, 0)</li>
+                                </points>
+                            </shadowAlphaCurve>
+                            <fleckData>
+                                <li>
+                                    <def>DustPuff</def>
+                                    <angle>0~360</angle>
+                                    <runOutOfStep>false</runOutOfStep>
+                                    <lockFleckX>false</lockFleckX>
+
+                                    <airTime>
+                                        <points>
+                                            <li>(1, 0.5)</li>
+                                        </points>
+                                    </airTime>
+
+                                    <drawOffset Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 6)</li>
+                                            <li>(0.25, 4)</li>
+                                            <li>(0.5, 3)</li>
+                                            <li>(0.75, 3)</li>
+                                            <li>(0.75, 3)</li>
+                                        </points>
+                                    </drawOffset>
+
+                                    <frequency Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0.8, 0)</li>
+                                            <li>(0.85, 80)</li>
+                                            <li>(0.9, 120)</li>
+                                            <li>(0.95, 120)</li>
+                                            <li>(1, 120)</li>
+                                        </points>
+                                    </frequency>
+
+                                    <rotationRate>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 1)</li>
+                                        </points>
+                                    </rotationRate>
+
+                                    <size Class="SmashTools.BezierCurve">
+                                        <points>
+                                            <li>(0, 1)</li>
+                                            <li>(0.25, 1.56)</li>
+                                            <li>(0.75, 1.64)</li>
+                                            <li>(1, 2.5)</li>
+                                        </points>
+                                    </size>
+
+                                    <speed>
+                                        <points>
+                                            <li>(0, 3)</li>
+                                            <li>(1, 6)</li>
+                                        </points>
+                                    </speed>
+                                </li>
+                            </fleckData>
+                        </vertical>
+                    </landingProperties>
+                </launchProtocol>
+            </li>
+        </comps>
+    </Vehicles.VehicleDef>
+
+</Defs>

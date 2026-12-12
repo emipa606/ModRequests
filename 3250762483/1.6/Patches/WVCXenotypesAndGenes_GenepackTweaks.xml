@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="TooManyMods.PatchOperationIfToggled">
+		<settingDef>TMM_WVC_GenepackTweaks</settingDef>
+		<legacyName>WVC: Genepack tweaks</legacyName>
+		<default>false</default>
+		<operations>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>WVC - Xenotypes and Genes</li>
+				</mods>
+				<match Class="PatchOperationConditional">
+					<!-- used to detect legacy option -->
+					<xpath>Defs/GeneDef[defName="WVC_NaturalDisableJoy"]</xpath>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName="WVC_Genepack" or defName="WVC_UltraGenepack"]/label</xpath>
+								<value>
+									<label>genepack</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName="WVC_Genepack" or defName="WVC_UltraGenepack"]/graphicData/texPath</xpath>
+								<value>
+									<texPath>Things/Item/Special/Genepack</texPath>
+								</value>
+							</li>
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="WVC_Genepack" or defName="WVC_UltraGenepack"]/comps/li[@Class="WVC_XenotypesAndGenes.CompProperties_Genepack"]/styleDef</xpath>
+							</li>
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="WVC_Genepack" or defName="WVC_UltraGenepack"]/comps/li[@Class="WVC_XenotypesAndGenes.CompProperties_Genepack"]/genepackNamer</xpath>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/TraderKindDef/stockGenerators[li[thingDef="Genepack"]]/li[tradeTag="WVC_GenePacks"]/thingDefCountRange</xpath>
+								<value>
+									<thingDefCountRange>0~1</thingDefCountRange>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="TooManyMods.PatchOperationIfToggled">
+		<settingDef>TMM_TraitRebalances</settingDef>
+		<legacyName>General: Enable trait rebalances</legacyName>
+		<default>true</default>
+		<operations>
+			<li Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>/Defs/TraitDef[defName="Tough"]/degreeDatas/li/statFactors</xpath>
+						<value>
+							<statFactors>
+								<IncomingDamageFactor>0.7</IncomingDamageFactor>
+							</statFactors>
+						</value>
+					</li>
+				</operations>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Combat Extended</li>
+					<li>Rimpsyche - Disposition</li>
+				</mods>
+				<nomatch Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationConditional">
+							<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="trigger-happy"]/statOffsets</xpath>
+							<match Class="PatchOperationReplace">
+								<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="trigger-happy"]/statOffsets</xpath>
+								<value>
+									<statOffsets>
+										<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+									</statOffsets>
+									<statFactors>
+										<AimingDelayFactor>0.5</AimingDelayFactor>
+									</statFactors>
+								</value>
+							</match>
+						</li>
+						<li Class="PatchOperationConditional">
+							<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="careful shooter"]/statOffsets</xpath>
+							<match Class="PatchOperationReplace">
+								<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="careful shooter"]/statOffsets</xpath>
+								<value>
+									<statOffsets>
+										<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+									</statOffsets>
+									<statFactors>
+										<AimingDelayFactor>1.25</AimingDelayFactor>
+									</statFactors>
+								</value>
+							</match>
+						</li>
+						<!-- <li Class="PatchOperationReplace">
+							<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="trigger-happy"]/statOffsets</xpath>
+							<value>
+								<statOffsets>
+									<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
+								</statOffsets>
+								<statFactors>
+									<AimingDelayFactor>0.5</AimingDelayFactor>
+								</statFactors>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="careful shooter"]/statOffsets</xpath>
+							<value>
+								<statOffsets>
+									<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+								</statOffsets>
+								<statFactors>
+									<AimingDelayFactor>1.25</AimingDelayFactor>
+								</statFactors>
+							</value>
+						</li> -->
+					</operations>
+				</nomatch>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>[LC] Consolidated Traits</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/TraitDef[defName="RCT_Builder"]/degreeDatas/li[label="builder"]/statOffsets/TameAnimalChance</xpath>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/TraitDef[defName="RCT_Builder"]/degreeDatas/li[label="builder"]/skillGains/Artistic</xpath>
+							<value>
+								<Artistic>-4</Artistic>
+							</value>
+						</li>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/TraitDef[defName="RCT_Inventor"]/degreeDatas/li[label="inventor"]/statOffsets/PsychicSensitivity</xpath>
+						</li>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/TraitDef[defName="RCT_Rockhound"]/degreeDatas/li[label="rockhound"]/statOffsets/WorkSpeedGlobal</xpath>
+						</li>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/TraitDef[defName="RCT_Rockhound"]/degreeDatas/li[label="rockhound"]/skillGains/Crafting</xpath>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/TraitDef[defName="RCT_EatingSpeed"]/degreeDatas/li[label="glutton"]/statOffsets/EatingSpeed</xpath>
+							<value>
+								<EatingSpeed>3</EatingSpeed>
+							</value>
+						</li>
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Combat Extended</li>
+							</mods>
+							<nomatch Class="PatchOperationReplace">
+								<xpath>Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[label="deadshot"]/statOffsets</xpath>
+								<value>
+									<statOffsets>
+										<ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+									</statOffsets>
+									<statFactors>
+										<AimingDelayFactor>0.5</AimingDelayFactor>
+									</statFactors>
+								</value>
+							</nomatch>
+						</li>
+					</operations>
+				</match>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Genes &amp; More</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationRemove">
+							<success>Always</success>
+							<xpath>Defs/TraitDef[defName="Small" or defName="Dwarfism"]/degreeDatas/li/statFactors/MoveSpeed</xpath>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/TraitDef[defName="Large"]/degreeDatas/li/statFactors/MoveSpeed</xpath>
+							<success>Always</success>
+							<value>
+								<MoveSpeed>0.95</MoveSpeed>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Genes &amp; More</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Karmi's Patches - Big and Small</li>
+					</mods>
+					<nomatch Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/TraitDef[defName="Gigantism"]/commonality</xpath>
+								<value>
+									<commonality>0.2</commonality>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/TraitDef[defName="Large"]/commonality</xpath>
+								<value>
+									<commonality>0.5</commonality>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/TraitDef[defName="Small"]/commonality</xpath>
+								<value>
+									<commonality>0.5</commonality>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/TraitDef[defName="Dwarfism"]/commonality</xpath>
+								<value>
+									<commonality>0.25</commonality>
+								</value>
+							</li>
+						</operations>
+					</nomatch>
+				</match>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Altered Carbon 2: ReSleeved</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/AlteredCarbon.StackSavingOptions[defName="AC_StackSavingOptions"]/ignoresTraits</xpath>
+							<value>
+								<li>Brawler</li>
+								<li>QuickSleeper</li>
+								<li>SpeedOffset</li>
+								<li>ShootingAccuracy</li>
+								<li>Nimble</li>
+								<li MayRequire="Ludeon.RimWorld.Anomaly">Joyous</li>
+								<li MayRequire="consolidatedtraits.lc.rw">RCT_Eyesight</li>
+								<li MayRequire="consolidatedtraits.lc.rw">RCT_Constitution</li>
+								<li MayRequire="consolidatedtraits.lc.rw">RCT_Aptitude</li>
+								<li MayRequire="dani.moreTraits">BOT_StrongBody</li>
+								<li MayRequire="dani.moreTraits">BOT_WeakBody</li>
+								<li MayRequire="dani.moreTraits">BOT_Composed</li>
+								<li MayRequire="dani.moreTraits">BOT_Metabolism</li>
+								<li MayRequire="Hautarche.HautsTraits">HVT_Hotfoot</li>
+								<li MayRequire="Hautarche.HautsTraits">HVT_Strong</li>
+								<li MayRequire="Goji.TheSimsTraits">ST_HugePower</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

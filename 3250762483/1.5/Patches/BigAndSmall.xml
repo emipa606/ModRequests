@@ -1,0 +1,2479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Framework</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter/categories</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter</xpath>
+						<value>
+							<categories />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter/categories</xpath>
+					<value>
+						<li>CorpsesHumanlike</li>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter/specialFiltersToDisallow</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter</xpath>
+						<value>
+							<specialFiltersToDisallow />
+						</value>
+					</nomatch>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/RecipeDef[defName="CremateCorpse"]/defaultIngredientFilter/specialFiltersToDisallow</xpath>
+					<value>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">AllowCorpsesUnnatural</li>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Races Expanded - Insector</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Factions Expanded - Insectoids 2</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Genes &amp; More</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Colossal"]</xpath>
+							<value>
+								<forcedTraits>
+									<li>
+										<def>BS_Giant</def>
+									</li>
+								</forcedTraits>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Colossal"]/description</xpath>
+							<value>
+								<description>Carriers of this gene grow to colossal proportions, while reducing movement speed and melee dodge chance.</description>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Microsized"]/description</xpath>
+							<value>
+								<description>Carriers of this gene exhibit a microsized stature, significantly smaller than their counterparts.</description>
+							</value>
+						</li>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Colossal" or defName="VRE_Microsized"]</xpath>
+							<value>
+								<customEffectDescriptions>
+									<li>Body size affects HP, melee damage, raid presence, diet, mining speed, carrying capacities, ranged dodge chance and self-production genes.</li>
+								</customEffectDescriptions>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Microsized"]/statOffsets/VEF_BodySize_Offset</xpath>
+							<value>
+								<SM_BodySizeOffset>-0.5</SM_BodySizeOffset>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Colossal"]/statOffsets/VEF_BodySize_Offset</xpath>
+							<value>
+								<SM_BodySizeOffset>0.5</SM_BodySizeOffset>
+							</value>
+						</li>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Colossal"]/modExtensions/li[@Class="VanillaGenesExpanded.GeneExtension"]/hediffToWholeBody</xpath>
+						</li>
+						<li Class="PatchOperationRemove">
+							<xpath>Defs/VanillaRacesExpandedInsector.GenelineGeneDef[defName="VRE_Microsized"]/modExtensions/li[@Class="VanillaGenesExpanded.GeneExtension"]/hediffToWholeBody</xpath>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Xeno Insectoid Hive</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_XenoNymph" or defName="BS_XenoAlate" or defName="BS_XenoConsort" or defName="BS_XenoEmissary" or defName="BS_XenoWorker"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_XenoQueen" or defName="BS_XenoPrincess" or defName="BS_XenoWarrior" or defName="BS_XenoPredator"]/genes/li[text()="BS_NaturalArmor"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Xeno Insectoid Hive</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Waster</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_XenoAbomination"]/genes/li[text()="BS_Instability_Catastrophic"]</xpath>
+						<value>
+							<li>VRE_Instability_Extreme</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Xeno Insectoid Hive</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_XenoConsort" or defName="BS_XenoAlate" or defName="BS_XenoNymph"]/genes/li[text()="BS_VeryFastAging"]</xpath>
+						<value>
+							<li>VRE_RapidAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_XenoQueen" or defName="BS_XenoPrincess" or defName="BS_XenoEmissary" or defName="BS_XenoAbomination"]/genes/li[text()="BS_FastAging"]</xpath>
+						<value>
+							<li>VRE_FastAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>WVC - Xenotypes and Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ResearchProjectDef[defName="VU_ReanimatorProduction"]/prerequisites</xpath>
+						<value>
+							<prerequisites>
+								<li>WVC_XenotypesAndGenes_XenotypeResurrectorSerumCrafting</li>
+							</prerequisites>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ResearchProjectDef[defName="VU_ReanimatorProduction"]/baseCost</xpath>
+						<value>
+							<baseCost>1000</baseCost>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Goji's Fantasy Race: Merren</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Lamias and other Snake-People</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="LoS_Siren"]/genes</xpath>
+						<value>
+							<li>Stagz_SirenSong</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Save Our Ship 2</li>
+				<li>RimNauts 2</li>
+			</mods>
+			<nomatch Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="VU_Lesser_Unliving_Resilience"]/description</xpath>
+						<value>
+							<description>Carriers of this gene are less bothered by holes through their body than most.</description>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="VU_Unliving_Resilience"]/description</xpath>
+						<value>
+							<description>Carriers of this gene are much less bothered by bullet holes than most.</description>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/GeneDef[defName="VU_Unliving_Resilience" or defName="VU_Lesser_Unliving_Resilience"]/statOffsets/SM_EVA_Level</xpath>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="VU_Lesser_Unliving_Resilience"]/biostatMet</xpath>
+						<value>
+							<biostatMet>-2</biostatMet>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="VU_Unliving_Resilience"]/biostatMet</xpath>
+						<value>
+							<biostatMet>-4</biostatMet>
+						</value>
+					</li>
+				</operations>
+			</nomatch>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+				<li>Roo's Minotaur Xenotype</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/GeneDef[defName="BS_GiantWeaponWielder"]/modExtensions/li[position()=1]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/GeneDef[defName="BS_ChocolateProduction"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/meatOverride</xpath>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="BS_ChocolateProduction"]/biostatMet</xpath>
+						<value>
+							<biostatMet>-1</biostatMet>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[@Name="BS_Hornbase"]/displayCategory</xpath>
+						<value>
+							<displayCategory>AG_Cosmetic_Horns</displayCategory>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>
+							Defs/ThingCategoryDef[defName="AG_GeneTools"]/parent</xpath>
+						<value>
+							<parent>Items</parent>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>
+							Defs/ThingDef[defName="BS_GeneDicombobulator" or defName="BS_GeneGeneIntegrator" or defName="BS_XenoCopy" or defName="BS_CreateXenogerm" or defName="BS_CreateArchiteXenogerm"]</xpath>
+						<value>
+							<thingCategories Inherit="False">
+								<li>AG_GeneTools</li>
+							</thingCategories>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="BS_NaturalArmor_Great"]/displayCategory</xpath>
+						<value>
+							<displayCategory>AG_Armour</displayCategory>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/GeneDef[defName="BS_GiantWeaponWielder"]/biostatMet</xpath>
+						<value>
+							<biostatMet>-2</biostatMet>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/TraitDef[defName="BS_Giant"]/degreeDatas/li/label</xpath>
+						<value>
+							<label>tough sinews</label>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="BS_GiantWeaponWielder"]</xpath>
+						<value>
+							<exclusionTags>
+								<li>ToughSinews</li>
+							</exclusionTags>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="JotunFrame" or defName="OgreFrame" or defName="GreatOgreFrame" or defName="TitanFrame" or defName="BS_EndlessGrowth"]/exclusionTags</xpath>
+						<value>
+							<li>ToughSinews</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/CherryPicker.DefList[defName="TMM_CherryPicker_Basics"]/defs</xpath>
+						<value>
+							<li>GeneDef/AG_ToughSinews</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="BS_GiantPrimitiveBow"]/recipeMaker</xpath>
+					<value>
+						<recipeUsers>
+							<li>CraftingSpot</li>
+						</recipeUsers>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ResearchProjectDef[defName="BS_ArchiteGeneScience"]/prerequisites</xpath>
+					<value>
+						<li>Archogenetics</li>
+					</value>
+				</li>
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/GeneDef[defName="VU_Unliving"]/makeImmuneTo</xpath>
+				</li>
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/GeneDef[defName="VU_Unliving"]/hediffGiversCannotGive/li[text()="VRE_GeneInfection"]</xpath>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/GeneDef[defName="VU_Unliving"]</xpath>
+					<value>
+						<makeImmuneTo>
+							<li MayRequire="vanillaracesexpanded.fungoid">VRE_GeneInfection</li>
+						</makeImmuneTo>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/GeneDef[defName="LoS_VenomTalons"]</xpath>
+					<value>
+						<exclusionTags>
+							<li>Hands</li>
+						</exclusionTags>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/GeneDef[defName="VU_GreaterHemogenDrain"]/exclusionTags</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="VU_GreaterHemogenDrain"]</xpath>
+						<value>
+							<exclusionTags>
+								<li>HemogenDrain</li>
+							</exclusionTags>
+						</value>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationRemove">
+					<xpath>
+						Defs/XenotypeDef[defName="BS_Hearthguard" or defName="BS_Hearthdoll" or defName="BS_PilotableFleshGolem" or defName="BS_FleshGolemServant"]/genes/li[text()="DiseaseFree"]</xpath>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Vampires and the Undead</li>
+				<li>Hellsing ARMS Ultimate</li>
+			</mods>
+			<nomatch Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/GeneDef[defName="VU_Unliving"]/customEffectDescriptions</xpath>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="VU_Unliving"]</xpath>
+						<value>
+							<exclusionTags>
+								<li>Nonsenescent</li>
+								<li>WVC_DiseaseFree</li>
+							</exclusionTags>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/GeneDef[defName="DiseaseFree"]/exclusionTags</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/GeneDef[defName="DiseaseFree"]</xpath>
+							<value>
+								<exclusionTags>
+									<li>Nonsenescent</li>
+									<li>WVC_DiseaseFree</li>
+								</exclusionTags>
+							</value>
+						</nomatch>
+						<match Class="PatchOperationAdd">
+							<xpath>Defs/GeneDef[defName="DiseaseFree"]/exclusionTags</xpath>
+							<value>
+								<li>Nonsenescent</li>
+								<li>WVC_DiseaseFree</li>
+							</value>
+						</match>
+					</li>
+				</operations>
+			</nomatch>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAttributeSet">
+					<xpath>Defs/FactionDef[defName="BS_OgreFaction"]/xenotypeSet</xpath>
+					<attribute>Inherit</attribute>
+					<value>False</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PawnKindDef[defName="BS_WomanInBlue"]/xenotypeSet</xpath>
+					<value>
+						<xenotypeSet Inherit="False">
+							<xenotypeChances>
+								<BS_FrostJotun>999</BS_FrostJotun>
+							</xenotypeChances>
+						</xenotypeSet>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAttributeSet">
+					<xpath>Defs/FactionDef[defName="BS_SlimeFaction"]/xenotypeSet</xpath>
+					<attribute>Inherit</attribute>
+					<value>False</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Lamias and other Snake-People</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAttributeSet">
+					<xpath>Defs/FactionDef[defName="LoS_SnekFaction"]/xenotypeSet</xpath>
+					<attribute>Inherit</attribute>
+					<value>False</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Highmate</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="BS_Bloodlust" or defName="VRE_Distressed"]</xpath>
+						<value>
+							<exclusionTags>
+								<li>Bloodlust</li>
+							</exclusionTags>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="VRE_Flirty"]</xpath>
+						<value>
+							<exclusionTags>
+								<li>Flirty</li>
+							</exclusionTags>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Ideology Expanded - Memes and Structures</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/FactionDef[defName="BS_YokaiUnion"]/requiredMemes</xpath>
+						<value>
+							<li MayRequire="Ludeon.RimWorld.Ideology">VME_Bushido</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/FactionDef[defName="BS_YokaiUnion"]/requiredMemes/li[text()="Raider"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Det's Xenotypes - Avaloi</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_BlueOni"]/genes</xpath>
+						<value>
+							<li>DV_PsychicInebriation</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatBlueOni"]/genes</xpath>
+						<value>
+							<li>DV_PsychicInebriation</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Biotech Expansion - Core</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_ElixirSlime"]/genes</xpath>
+						<value>
+							<li>BTE_FeralMight</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>Defs/XenotypeDef[defName="BS_ElixirSlime"]/genes/li[text()="BS_Unarmed_Strong"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_BananaSplitSlime"]/genes</xpath>
+						<value>
+							<li>AG_ChocolateFlesh</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_ElixirSlime"]/genes</xpath>
+						<value>
+							<li>AG_PassiveRegenerator</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_FrostSlime"]/genes</xpath>
+						<value>
+							<li>AG_CryoBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_FrostSlime"]/genes</xpath>
+						<value>
+							<li>AG_PukeCryo</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_LavaSlime"]/genes</xpath>
+						<value>
+							<li>AG_TarBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_ToxicSlduge" or defName="BS_GreenSlime" or defName="BS_BananaSplitSlime"]/genes</xpath>
+						<value>
+							<li>AG_SlimeBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_EmperorSlime" or defName="BS_PinkSlime" or defName="BS_ElixirSlime"]/genes</xpath>
+						<value>
+							<li>AG_WaterBlood</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Races</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Alpha Genes</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="BS_BananaSplitSlimeGiant"]/genes</xpath>
+							<value>
+								<li>AG_ChocolateFlesh</li>
+							</value>
+						</li>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="BS_FrostSlimeGiant"]/genes</xpath>
+							<value>
+								<li>AG_CryoBlood</li>
+							</value>
+						</li>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="BS_FrostSlimeGiant"]/genes</xpath>
+							<value>
+								<li>AG_PukeCryo</li>
+							</value>
+						</li>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="BS_LavaSlimeGiant"]/genes</xpath>
+							<value>
+								<li>AG_TarBlood</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Phytokin</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Alpha Genes</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="VRE_Ocularkin" or defName="VRE_Poluxkin" or defName="VRE_Animakin" or defName="VRE_Gauranlenkin"]/genes/li[text()="AG_Female"]</xpath>
+							<value>
+								<li>Body_FemaleOnly</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Phytokin</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Alpha Genes</li>
+				</mods>
+				<nomatch Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="VRE_Poluxkin" or defName="VRE_Animakin" or defName="VRE_Gauranlenkin"]/genes/li[text()="VRE_Female"]</xpath>
+							<value>
+								<li>Body_FemaleOnly</li>
+							</value>
+						</li>
+					</operations>
+				</nomatch>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Alpha Genes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - More Xenotypes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_HiveQueen"]/genes/li[text()="AG_Female"]</xpath>
+						<value>
+							<li>Body_FemaleOnly</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_HiveQueen"]/genes/li[text()="BS_NaturalArmor"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Weaver"]/genes/li[text()="BS_NaturalArmor"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Weaver"]/genes</xpath>
+						<value>
+							<li>AG_InsectBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Devilspider"]/genes</xpath>
+						<value>
+							<li>AG_InsectBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Abomination"]/genes</xpath>
+						<value>
+							<li>AG_AcidicBlood</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Alpha Genes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - More Xenotypes</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Races Expanded - Pigskin</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="BS_HiveQueen"]/genes/li[text()="BS_FastAging"]</xpath>
+							<value>
+								<li>VRE_FastAging</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - More Xenotypes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Broodmother"]/genes/li[text()="BS_FastAging"]</xpath>
+						<value>
+							<li>VRE_FastAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Alpha Genes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - More Xenotypes</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Races Expanded - Insector</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="BS_HiveQueen"]/genes/li[text()="AG_VFEI_VatGrownInsectoidSkin"]</xpath>
+							<value>
+								<li>VRE_VatGrownInsectoidSkin</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/XenotypeDef[defName="VU_Hellguard"]</xpath>
+					<value>
+						<genes>
+						</genes>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/XenotypeDef[defName="VU_Succubus"]</xpath>
+					<value>
+						<genes>
+						</genes>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/XenotypeDef[defName="VU_Gatekeeper"]</xpath>
+					<value>
+						<genes>
+						</genes>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/XenotypeDef[defName="VU_Imp"]</xpath>
+					<value>
+						<genes>
+						</genes>
+					</value>
+				</li>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Alpha Genes</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>
+									Defs/GeneDef[defName="VU_Disguised_Succubus"]/modExtensions/li[@Class="BetterPrerequisites.GeneSuppressor_Gene"]/supressedGenes</xpath>
+								<value>
+									<li>AG_HeatImmunity</li>
+									<li>AG_ArmourMedium</li>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Vanilla Races Expanded - Sanguophage</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>
+									Defs/GeneDef[defName="VU_Disguised_Succubus"]/modExtensions/li[@Class="BetterPrerequisites.GeneSuppressor_Gene"]/supressedGenes</xpath>
+								<value>
+									<li>VRE_Talons</li>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_FrostJotun"]/genes</xpath>
+						<value>
+							<li>AG_CryoBlood</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_FrostJotun"]/genes</xpath>
+						<value>
+							<li>AG_PukeCryo</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_TrollAdult" or defName="BS_Surtr" or defName="BS_Ymir" or defName="BS_Svartalf" or defName="BS_Hearthdoll"]/genes/li[text()="BS_NaturalArmor"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Troll" or defName="BS_Redcap" or defName="BS_Jotun" or defName="BS_PilotableFleshGolem" or defName="BS_FleshGolemServant"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Lamias and other Snake-People</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="LoS_ScenarioTiamat"]/genes/li[text()="AlphaGenes_ExoticOrganism"]</xpath>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="LoS_Silver" or defName="Naga"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_ViperPrototypeBiomecha"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_RedOni" or defName="BS_GreatRedOni" or defName="BS_GreatBlueOni"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Succubus"]/genes</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Hellguard"]/genes</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Satan"]/genes/li[text()="BS_NaturalArmor"]</xpath>
+						<value>
+							<li>AG_ArmourMajor</li>
+						</value>
+					</li>
+
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Nephilim" or defName="BS_Glutton" or defName="BS_LilGlutton"]/genes/li[text()="BS_ToughSkin"]</xpath>
+						<value>
+							<li>AG_ArmourMedium</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Waster</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatOgre"]/genes/li[text()="Instability_Major"]</xpath>
+						<value>
+							<li>VRE_Instability_Extreme</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_BrokenTitan" or defName="BS_Corrupterd_Titan"]/genes/li[text()="BS_Instability_Catastrophic"]</xpath>
+						<value>
+							<li>VRE_Instability_Extreme</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Archon</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Corrupterd_Titan" or defName="BS_Gnome" or defName="BS_Redcap"]/genes/li[text()="BS_ShortPregnancy"]</xpath>
+						<value>
+							<li>VRE_ShortPregnancy</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - More Xenotypes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Archon</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Abomination" or defName="BS_Broodmother"]/genes/li[text()="BS_ShortPregnancy"]</xpath>
+						<value>
+							<li>VRE_ShortPregnancy</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Det's Xenotypes - Stoneborn</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="Stoneborn"]/genes/li[text()="DV_Undergrounder"]</xpath>
+						<value>
+							<li>Undergrounder</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="Stoneborn"]/genes/li[text()="DV_SmallBuild"]</xpath>
+						<value>
+							<li>DwarfFrame</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="Stoneborn"]/genes/li[text()="Robust"]</xpath>
+						<value>
+							<li>BS_DvergrConstitution</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="Stoneborn"]/genes/li[text()="AptitudeStrong_Mining"]</xpath>
+						<value>
+							<li>AptitudeRemarkable_Mining</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Gnome" or defName="BS_Half_Jotun" or defName="BS_Ymir" or defName="BS_Surtr" or defName="BS_FireJotun" or defName="BS_FrostJotun"]/genes/li[text()="BS_VerySlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Svartalf" or defName="BS_Dwarf" or defName="BS_GreatOgre"]/genes/li[text()="BS_SlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Redcap"]/genes/li[text()="BS_FastAging"]</xpath>
+						<value>
+							<li>VRE_FastAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Nephilim"]/genes/li[text()="BS_VerySlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_EmperorSlime" or defName="BS_FrostSlime"]/genes/li[text()="BS_SlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Slimes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Races</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Races Expanded - Pigskin</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="BS_FrostSlimeGiant"]/genes/li[text()="BS_VerySlowAging"]</xpath>
+							<value>
+								<li>VRE_SlowAging</li>
+							</value>
+						</li>
+						<li Class="PatchOperationReplace">
+							<xpath>Defs/XenotypeDef[defName="BS_LavaSlimeGiant"]/genes/li[text()="BS_SlowAging"]</xpath>
+							<value>
+								<li>VRE_SlowAging</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="VU_Ghoul"]/genes/li[text()="BS_SlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Lamias and other Snake-People</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="Naga" or defName="LoS_Silver"]/genes/li[text()="BS_SlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="LoS_Adderman"]/genes/li[text()="BS_FastAging"]</xpath>
+						<value>
+							<li>VRE_FastAging</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Pigskin</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<!-- <li Class="PatchOperationConditional">
+						<xpath>Defs/XenotypeDef[defName="VU_Returned"]/genes</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="VU_Returned"]</xpath>
+							<value>
+								<genes>
+								</genes>
+							</value>
+						</nomatch>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/XenotypeDef[defName="VU_Returned_Intact"]/genes</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="VU_Returned_Intact"]</xpath>
+							<value>
+								<genes>
+								</genes>
+							</value>
+						</nomatch>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Returned" or defName="VU_Returned_Intact"]/genes</xpath>
+						<value>
+							<li>VRE_RapidAging</li>
+						</value>
+					</li> -->
+
+
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_RedOni" or defName="BS_BlueOni"]/genes/li[text()="BS_SlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatRedOni" or defName="BS_GreatBlueOni"]/genes/li[text()="BS_VerySlowAging"]</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_LesserOni"]/genes</xpath>
+						<value>
+							<li>VRE_SlowAging</li>
+						</value>
+					</li>
+					<!-- <li Class="PatchOperationRemove">
+						<xpath>Defs/XenotypeDef[defName="BS_LesserOni"]/genes/li/li[text()="BS_SlowAging"]</xpath>
+					</li> -->
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_FrostJotun" or defName="BS_Ymir" or defName="BS_BrokenTitan"]/genes/li[text()="MinTemp_HugeDecrease"]</xpath>
+						<value>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_FireJotun" or defName="BS_Surtr"]/genes/li[text()="MaxTemp_HugeIncrease"]</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_FireJotun" or defName="BS_Surtr"]/genes/li[text()="FireImmunity"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Lamias and other Snake-People</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_ViperPrototypeBiomecha"]/genes/li[text()="MinTemp_HugeDecrease"]</xpath>
+						<value>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - More Xenotypes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Devilspider"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Devilspider"]/genes/li[text()="MaxTemp_LargeIncrease"]</xpath>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Devilspider"]/genes/li[text()="FireImmunity"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Kitsune"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Kitsune"]/genes/li[text()="MaxTemp_LargeIncrease"]</xpath>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Kitsune"]/genes/li[text()="FireImmunity"]</xpath>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatRedOni"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_GreatRedOni"]/genes/li[text()="MaxTemp_HugeIncrease"]</xpath>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_GreatRedOni"]/genes/li[text()="FireImmunity"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/XenotypeDef[defName="VU_ReturnedSkeletal"]/genes</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="VU_ReturnedSkeletal"]</xpath>
+							<value>
+								<genes>
+								</genes>
+							</value>
+						</nomatch>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_ReturnedSkeletal"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Authority"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Authority"]/genes/li[text()="MaxTemp_HugeIncrease"]</xpath>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Authority"]/genes/li[text()="FireImmunity"]</xpath>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Malakim"]/genes</xpath>
+						<value>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Malakim"]/genes/li[text()="MinTemp_HugeDecrease"]</xpath>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Satan"]/genes</xpath>
+						<value>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Satan"]/genes/li[text()="MinTemp_HugeDecrease"]</xpath>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="BS_Grigori"]/genes</xpath>
+						<value>
+							<li>AG_ColdImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationRemove">
+						<xpath>
+							Defs/XenotypeDef[defName="BS_Grigori"]/genes/li[text()="MinTemp_HugeDecrease"]</xpath>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Succubus"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Hellguard"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Gatekeeper"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+							<li>MeleeDamage_Strong</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Imp"]/genes</xpath>
+						<value>
+							<li>AG_HeatImmunity</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Genie</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="BS_SlowBleeding" or defName="VRE_Hemophiliac"]/exclusionTags</xpath>
+						<value>
+							<li>Bleedspeed</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - More Xenotypes</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Lycanthrope</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Weaver"]/genes/li[text()="BS_NightOwl"]</xpath>
+						<value>
+							<li>VRE_Nocturnal</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Lycanthrope</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="VU_Ghoul"]/genes/li[text()="BS_NightOwl"]</xpath>
+						<value>
+							<li>VRE_Nocturnal</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Yokai</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Lycanthrope</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Nekomata"]/genes/li[text()="BS_NightOwl"]</xpath>
+						<value>
+							<li>VRE_Nocturnal</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>WVC - Xenotypes and Genes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatOgre"]/genes/li[text()="Learning_Slow"]</xpath>
+						<value>
+							<li>WVC_Learning_ExtremeSlow</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Hussar</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_GreatOgre"]/genes/li[text()="Robust"]</xpath>
+						<value>
+							<li>VREH_Toughness</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Hussar</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Satan"]/genes/li[text()="BS_Abrasive"]</xpath>
+						<value>
+							<li>VREH_Arrogant</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Sanguophage</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Satan" or defName="BS_Lilim"]/genes/li[text()="BS_Talons"]</xpath>
+						<value>
+							<li>VRE_Talons</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Highmate</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Grigori" or defName="BS_Lilim"]/genes/li[text()="BS_Flirty"]</xpath>
+						<value>
+							<li>VRE_Flirty</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Races Expanded - Highmate</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/XenotypeDef[defName="BS_Lilim"]/genes/li[text()="VU_Libido_Succubus"]</xpath>
+						<value>
+							<li>VRE_Libido_VeryHigh</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Alpha Genes</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Big and Small - Genes &amp; More</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/GeneDef[defName="BS_FeedingFrenzy"]/biostatMet</xpath>
+								<value>
+									<biostatMet>-2</biostatMet>
+								</value>
+							</li>
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/GeneDef[defName="BS_FeedingFrenzy"]/statFactors</xpath>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Big and Small - More Xenotypes</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Mimic"]/genes</xpath>
+								<value>
+									<li>AG_EfficientMandibles</li>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Big and Small - Heaven and Hell</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Glutton"]/genes</xpath>
+								<value>
+									<li>AG_EfficientMandibles</li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_LilGlutton"]/genes</xpath>
+								<value>
+									<li>AG_EfficientMandibles</li>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="VFECore.PatchOperationToggableSequence">
+		<enabled>True</enabled>
+		<label>Big and Small: Nephilim/Beliar integration</label>
+		<operations>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Nephilim Xenotype</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>
+									Defs/FactionDef[defName="BS_Heaven"]/xenotypeSet/xenotypeChances</xpath>
+								<value>
+									<Nephilim>0.1</Nephilim>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>
+									Defs/PawnKindDef[defName="BS_ServitorMelee"]/xenotypeSet/xenotypeChances</xpath>
+								<value>
+									<Nephilim>99999</Nephilim>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</li>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+					<li>Big and Small - Vampires and the Undead</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Nephilim Xenotype</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>
+									Defs/GeneDef[@Name="GS_HaloBase"]/exclusionTags</xpath>
+								<value>
+									<li>BS_Halo</li>
+								</value>
+							</li>
+							<li Class="PatchOperationRemove">
+								<xpath>
+									Defs/GeneDef[@Name="GS_HaloBase"]/prerequisite</xpath>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</li>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Nephilim Xenotype</li>
+					</mods>
+					<match Class="PatchOperationFindMod">
+						<mods>
+							<li>EBSG Framework</li>
+						</mods>
+						<match Class="PatchOperationFindMod">
+							<mods>
+								<li>Ideology</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationAdd">
+										<xpath>Defs/FactionDef[defName="BS_Heaven"]/requiredMemes</xpath>
+										<value>
+											<li>GS_Gracetouched</li>
+										</value>
+									</li>
+								</operations>
+							</match>
+						</match>
+					</match>
+				</match>
+			</li>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Nephilim Xenotype</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/XenotypeDef[defName="BS_Grigori"]/description</xpath>
+								<value>
+									<description>Grigori are outcasts amongst angels, considered by many to be worse than even demons, these angels were allegedly tasked with watching over and guiding humanity. It is said that they were much more capable of understanding and connecting with humans than other angels. Reportedly a more humanlike nature was their downfall, as stories speak of the grigori teaching forbidden secrets and even coupling with humans.</description>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/XenotypeDef[defName="BS_Nephilim"]/label</xpath>
+								<value>
+									<label>goliath</label>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Authority"]/genes</xpath>
+								<value>
+									<li>Grace</li>
+									<li>GS_Heal</li>
+									<li>GS_HolyHymnn_Gene</li>
+									<li>GS_Resurrect_Gene</li>
+									<li>GraceDrain</li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Malakim"]/genes</xpath>
+								<value>
+									<li>Grace</li>
+									<li>GS_Heal</li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Satan"]/genes</xpath>
+								<value>
+									<li>Grace</li>
+									<!-- <li>GraceDrain</li> -->
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/XenotypeDef[defName="BS_Grigori"]/genes</xpath>
+								<value>
+									<li>Grace</li>
+									<li>GS_Heal</li>
+									<li>GS_HolyHymnn_Gene</li>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/GeneDef[defName="BS_MajesticBird" or defName="BS_MenacingAngelwings" or defName="BS_MajesticBird_Mid" or defName="BS_AngelWings" or defName="BS_AngelWings_Mid" or defName="BS_GracefulAngelwings" or defName="BS_DemonAngelwings"]</xpath>
+								<value>
+									<prerequisite>Grace</prerequisite>
+									<displayCategory Inherit="False">GS_Aasimar</displayCategory>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/GeneDef[defName="BS_MajesticBird" or defName="BS_MenacingAngelwings" or defName="BS_MajesticBird_Mid" or defName="BS_AngelWings" or defName="BS_AngelWings_Mid" or defName="BS_GracefulAngelwings" or defName="BS_DemonAngelwings"]</xpath>
+								<value>
+									<abilities Inherit="False">
+										<li>GS_Wing_Jump</li>
+									</abilities>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</li>
+
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Beliar Xenotype</li>
+					</mods>
+					<match Class="PatchOperationFindMod">
+						<mods>
+							<li>Nephilim Xenotype</li>
+						</mods>
+						<match Class="PatchOperationSequence">
+							<operations>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="BS_Authority"]/genes</xpath>
+									<value>
+										<li>BX_AngelRacismGene</li>
+									</value>
+								</li>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="BS_Malakim"]/genes</xpath>
+									<value>
+										<li>BX_AngelRacismGene</li>
+									</value>
+								</li>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="BS_Grigori"]/genes</xpath>
+									<value>
+										<li>BX_AngelRacismGene</li>
+									</value>
+								</li>
+
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="BS_Satan"]/genes</xpath>
+									<value>
+										<li>BX_DemonRacismGene</li>
+									</value>
+								</li>
+							</operations>
+						</match>
+					</match>
+				</match>
+			</li>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Heaven and Hell</li>
+					<li>Big and Small - Vampires and the Undead</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Beliar Xenotype</li>
+					</mods>
+					<match Class="PatchOperationFindMod">
+						<mods>
+							<li>Nephilim Xenotype</li>
+						</mods>
+						<match Class="PatchOperationSequence">
+							<operations>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="VU_Succubus"]/genes</xpath>
+									<value>
+										<li>BX_DemonRacismGene</li>
+									</value>
+								</li>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="VU_Gatekeeper"]/genes</xpath>
+									<value>
+										<li>BX_DemonRacismGene</li>
+									</value>
+								</li>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="VU_Hellguard"]/genes</xpath>
+									<value>
+										<li>BX_DemonRacismGene</li>
+									</value>
+								</li>
+								<li Class="PatchOperationAdd">
+									<xpath>Defs/XenotypeDef[defName="VU_Imp"]/genes</xpath>
+									<value>
+										<li>BX_DemonRacismGene</li>
+									</value>
+								</li>
+							</operations>
+						</match>
+					</match>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>ReSplice: Charmweavers</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/XenotypeDef[defName="VU_Succubus"]/genes</xpath>
+						<value>
+							<li>RS_Libido_Extreme</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Heaven and Hell</li>
+			<li>Big and Small - Vampires and the Undead</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>ReSplice: Charmweavers</li>
+			</mods>
+			<nomatch Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Races Expanded - Highmate</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/XenotypeDef[defName="VU_Succubus"]/genes</xpath>
+							<value>
+								<li>VRE_Libido_VeryHigh</li>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</nomatch>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/TraitDef[defName="BS_AlcoholAddict"]/conflictingTraits</xpath>
+					<value>
+						<li>Ascetic</li>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Races</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Det's Xenotypes - Stoneborn</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>
+							Defs/FactionDef[defName="BS_LittlePeople"]/xenotypeSet/xenotypeChances/BS_Dwarf</xpath>
+						<value>
+							<BS_Dwarf>0.3</BS_Dwarf>
+							<Stoneborn>0.3</Stoneborn>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Ideology Expanded - Memes and Structures</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Genes &amp; More</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Ideology</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Royalty</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/MemeDef[defName="VME_Royal"]</xpath>
+								<value>
+									<disagreeableTraits>
+										<li>BS_Unpretentious</li>
+									</disagreeableTraits>
+								</value>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Ideology Expanded - Memes and Structures</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Genes &amp; More</li>
+			</mods>
+			<match Class="PatchOperationFindMod">
+				<mods>
+					<li>Ideology</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAdd">
+							<xpath>Defs/MemeDef[defName="VME_Aristocratic"]</xpath>
+							<value>
+								<disagreeableTraits>
+									<li>BS_Unpretentious</li>
+								</disagreeableTraits>
+							</value>
+						</li>
+					</operations>
+				</match>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="BMAD_ShrinkTurret"]/researchPrerequisites</xpath>
+					<value>
+						<researchPrerequisites Inherit="False">
+							<li>BS_MadScienceField</li>
+						</researchPrerequisites>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="BMad_ShrinkRay"]/recipeMaker/researchPrerequisites</xpath>
+					<value>
+						<researchPrerequisites Inherit="False">
+							<li>BS_MadScienceField</li>
+						</researchPrerequisites>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ResearchProjectDef[defName="BS_MadScienceField"]</xpath>
+					<value>
+						<hiddenPrerequisites>
+							<li>GunTurrets</li>
+						</hiddenPrerequisites>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Big and Small - Genes &amp; More</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Factions Expanded - Classical</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="BS_JotunJavelinProjectile"]/projectile</xpath>
+						<value>
+							<extraDamages>
+								<li>
+									<def>VFEC_ApparelDamage</def>
+									<amount>20</amount>
+								</li>
+							</extraDamages>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+</Patch>

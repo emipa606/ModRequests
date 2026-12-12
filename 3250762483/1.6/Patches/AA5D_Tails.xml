@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="TooManyMods.PatchOperationIfToggled">
+		<settingDef>TMM_TailIntegration</settingDef>
+		<legacyName>General: Enable tail integrations</legacyName>
+		<default>false</default>
+		<operations>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Big and Small - Framework</li>
+				</mods>
+				<match Class="PatchOperationSequence">
+					<operations>
+						<li Class="PatchOperationAddModExtension">
+							<xpath>Defs/GeneDef[@Name="GeneTailBase"]</xpath>
+							<value>
+								<li Class="BigAndSmall.PawnExtension">
+									<thingDefSwap>BS_HumanoidWithTail</thingDefSwap>
+								</li>
+							</value>
+						</li>
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Goji's Fantasy Race: Merren</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationAdd">
+										<xpath>Defs/GeneDef[defName="Stagz_BodyFin"]</xpath>
+										<value>
+											<modExtensions Inherit="False">
+											</modExtensions>
+											<displayCategory>Miscellaneous</displayCategory>
+										</value>
+									</li>
+								</operations>
+							</match>
+						</li>
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Big and Small - Genes &amp; More</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/GeneDef[defName="BS_HumanoidWithTail"]/label</xpath>
+										<value>
+											<label>bushy tail</label>
+										</value>
+									</li>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/GeneDef[defName="BS_HumanoidWithTail"]/capMods</xpath>
+										<value>
+											<capMods>
+												<li>
+													<capacity>Manipulation</capacity>
+													<offset>0.05</offset>
+												</li>
+											</capMods>
+										</value>
+									</li>
+									<li Class="PatchOperationAdd">
+										<xpath>Defs/GeneDef[defName="BS_HumanoidWithTail"]</xpath>
+										<value>
+											<customEffectDescriptions Inherit="False"></customEffectDescriptions>
+										</value>
+									</li>
+								</operations>
+							</match>
+						</li>
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Big and Small - Yokai</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationAdd">
+										<xpath>Defs/GeneDef[defName="BS_NekomataTail"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]</xpath>
+										<value>
+											<thingDefSwap>BS_HumanoidWithTail</thingDefSwap>
+										</value>
+									</li>
+								</operations>
+							</match>
+						</li>
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>ReSplice: Charmweavers</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/GeneDef[defName="RS_Tail_Spiked"]/capMods</xpath>
+										<value>
+											<capMods>
+												<li>
+													<capacity>Manipulation</capacity>
+													<offset>0.04</offset>
+												</li>
+											</capMods>
+										</value>
+									</li>
+								</operations>
+							</match>
+						</li>
+						<!-- ~~~~~~~~~~~~~~~~~~~~~~ Integrated Implants ~~~~~~~~~~~~~~~~~~~~~~ -->
+						<li Class="PatchOperationFindMod">
+							<mods>
+								<li>Integrated Implants</li>
+							</mods>
+							<match Class="PatchOperationSequence">
+								<operations>
+									<li Class="PatchOperationRemove">
+										<xpath>Defs/HediffDef[defName="LTS_ScorpionTail" or defName="LTS_BionicTail" or defName="LTS_ManipulationTail"]/renderNodeProperties</xpath>
+									</li>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/RecipeDef[defName="LTS_InstallScorpionTail" or defName="LTS_InstallBionicTail" or defName="LTS_InstallManipulationTail"]/appliedOnFixedBodyParts</xpath>
+										<value>
+											<appliedOnFixedBodyParts>
+												<li>Tail</li>
+											</appliedOnFixedBodyParts>
+										</value>
+									</li>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/ThingDef[defName="LTS_BionicTail" or defName="LTS_ManipulationTail"]/recipeMaker/researchPrerequisite</xpath>
+										<value>
+											<researchPrerequisite>Bionics</researchPrerequisite>
+										</value>
+									</li>
+									<li Class="PatchOperationReplace">
+										<xpath>Defs/ThingDef[defName="LTS_ScorpionTail"]/recipeMaker/researchPrerequisites</xpath>
+										<value>
+											<researchPrerequisites Inherit="False">
+												<li>Bionics</li>
+												<li>VenomSynthesis</li>
+											</researchPrerequisites>
+										</value>
+									</li>
+									<li Class="PatchOperationRemove">
+										<xpath>Defs/ResearchProjectDef[defName="I_BionicTails"]</xpath>
+									</li>
+
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Alpha Genes</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="AG_NereidTail"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="AG_NereidTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Big and Small - Genes &amp; More</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="BS_HumanoidWithTail"]/biostatMet</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="BS_HumanoidWithTail"]/capMods</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Big and Small - Yokai</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="BS_KitsuneTails"]/biostatMet</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BS_KitsuneTails"]</xpath>
+													<value>
+														<statOffsets>
+															<PsychicSensitivity>0.1</PsychicSensitivity>
+														</statOffsets>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Biotech Expansion - Mammalia</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BTEMa_Tail_Small" or defName="BTEMa_TailElephant" or defName="BTEMa_TailRabbit"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BTEMa_TailElephant" or defName="BTEMa_TailRabbit"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BTEMa_Tail_Small"]</xpath>
+													<value>
+														<statOffsets>
+															<ComfyTemperatureMin>10</ComfyTemperatureMin>
+														</statOffsets>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Biotech Expansion - Mythic</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="BTEMy_DraconicTail" or defName="BTEMy_PhoenixTail"]/biostatMet</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BTEMy_DraconicTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BTEMy_PhoenixTail"]</xpath>
+													<value>
+														<statOffsets>
+															<ComfyTemperatureMin>10</ComfyTemperatureMin>
+														</statOffsets>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Vanilla Races Expanded - Starjack</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationRemove">
+													<xpath>Defs/GeneDef[defName="VREStarjack_SpacejumpLegs"]/capMods</xpath>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Rimsenal Xenotype Pack - Askbarn</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BladedTail" or defName="SpikedTail"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="BladedTail" or defName="SpikedTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Rimsenal Xenotype Pack - Harana</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="CrowTail"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="CrowTail"]</xpath>
+													<value>
+														<statOffsets>
+															<ComfyTemperatureMin>10</ComfyTemperatureMin>
+														</statOffsets>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Vanilla Races Expanded - Highmate</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="VRE_FelineTail"]/biostatMet</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="VRE_FelineTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Vanilla Races Expanded - Pigskin</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationReplace">
+													<xpath>Defs/GeneDef[defName="VRE_CurledTail"]/biostatMet</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="VRE_CurledTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>Vanilla Races Expanded - Saurid</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="VRESaurids_GeckoTail"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="VRESaurids_GeckoTail"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+									<li Class="PatchOperationFindMod">
+										<mods>
+											<li>WVC - Xenotypes and Genes</li>
+										</mods>
+										<match Class="PatchOperationSequence">
+											<operations>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="WVC_DemonTailA" or defName="WVC_SkinnyTailA" or defName="WVC_CatTailA" or defName="WVC_CatTailB" or defName="WVC_LizardTailA" or defName="WVC_DragonTailA" or defName="WVC_BoneTailA"]</xpath>
+													<value>
+														<biostatMet>-1</biostatMet>
+													</value>
+												</li>
+												<li Class="PatchOperationAdd">
+													<xpath>Defs/GeneDef[defName="WVC_DemonTailA" or defName="WVC_SkinnyTailA" or defName="WVC_CatTailA" or defName="WVC_CatTailB" or defName="WVC_LizardTailA" or defName="WVC_DragonTailA" or defName="WVC_BoneTailA"]</xpath>
+													<value>
+														<capMods>
+															<li>
+																<capacity>Manipulation</capacity>
+																<offset>0.05</offset>
+															</li>
+														</capMods>
+													</value>
+												</li>
+											</operations>
+										</match>
+									</li>
+								</operations>
+							</match>
+						</li>
+					</operations>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

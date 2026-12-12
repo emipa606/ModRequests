@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>T's Samurai Faction</li>
+        </mods>
+        <match Class="PatchOperationFindMod">
+            <mods>
+                <li>Alpha Crafts</li>
+            </mods>
+            <match Class="PatchOperationSequence">
+                <operations>
+                    <li Class="PatchOperationRemove">
+                        <xpath>Defs/ThingDef[defName="AC_Sake"]</xpath>
+                    </li>
+                    <li Class="PatchOperationRemove">
+                        <xpath>Defs/PipeSystem.ProcessDef[defName="AC_RiceToSake"]</xpath>
+                    </li>
+                    <li Class="PatchOperationRemove">
+                        <xpath>Defs/ThingDef[defName="AC_VinegarCask"]/comps/li[@Class="PipeSystem.CompProperties_AdvancedResourceProcessor"]/processes/li[text()="AC_RiceToSake"]</xpath>
+                    </li>
+                    <li Class="PatchOperationFindMod">
+                        <mods>
+                            <li>Vanilla Brewing Expanded</li>
+                        </mods>
+                        <match Class="PatchOperationSequence">
+                            <operations>
+                                <li Class="PatchOperationAdd">
+                                    <xpath>/Defs/ThingDef[defName="TSF_Sake"]</xpath>
+                                    <value>
+                                        <thingCategories>
+                                            <li>VBE_DrinksLuxurySpirits</li>
+                                        </thingCategories>
+                                    </value>
+                                </li>
+                                <li Class="PatchOperationAdd">
+                                    <xpath>/Defs/ThingDef[defName="TSF_Sake"]/ingestible</xpath>
+                                    <value>
+                                        <specialThoughtAsIngredient>AC_SakeAsIngredient</specialThoughtAsIngredient>
+                                    </value>
+                                </li>
+                            </operations>
+                        </match>
+                    </li>
+                    <li Class="PatchOperationFindMod">
+                        <mods>
+                            <li>Vanilla Ideology Expanded - Memes and Structures</li>
+                        </mods>
+                        <match Class="PatchOperationSequence">
+                            <operations>
+                                <li Class="PatchOperationRemove">
+                                    <xpath>Defs/VanillaMemesExpanded.SupportedDrinksForPreceptDefs[defName="VME_SupportedDrinksForPreceptDef"]/supportedDrinksForPrecept/li[text()="AC_Sake"]</xpath>
+                                </li>
+                            </operations>
+                        </match>
+                    </li>
+                    <li Class="PatchOperationFindMod">
+                        <mods>
+                            <li>Vanilla Fishing Expanded - Fishing Treasures AddOn</li>
+                        </mods>
+                        <match Class="PatchOperationSequence">
+                            <operations>
+                                <li Class="PatchOperationRemove">
+                                    <xpath>Defs/ThingSetMakerDef[@Name="RareFishingCatchesBase"]/root/options/li[.//thingSetMaker/fixedParams/filter/thingDefs/li[text()="AC_Sake"]]
+                                    </xpath>
+                                </li>
+                            </operations>
+                        </match>
+                    </li>
+                </operations>
+            </match>
+        </match>
+    </Operation>
+
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>T's Samurai Faction</li>
+        </mods>
+        <match Class="PatchOperationFindMod">
+            <mods>
+                <li>Vanilla Ideology Expanded - Memes and Structures</li>
+            </mods>
+            <match Class="PatchOperationSequence">
+                <operations>
+                    <li Class="PatchOperationAdd">
+                        <xpath>Defs/FactionDef[defName="TSF_SamuraiClan"]</xpath>
+                        <value>
+                            <requiredMemes>
+                                <li MayRequire="Ludeon.RimWorld.Ideology">VME_Bushido</li>
+                            </requiredMemes>
+                        </value>
+                    </li>
+                    <li Class="PatchOperationReplace">
+                        <xpath>Defs/FactionDef[defName="TSF_SamuraiClanSavage"]/requiredMemes/li[text()="Raider"]</xpath>
+                        <value>
+                            <li MayRequire="Ludeon.RimWorld.Ideology">VME_Bushido</li>
+                        </value>
+                    </li>
+                </operations>
+            </match>
+        </match>
+    </Operation>
+
+    <!-- Adds a dummy faction so that Geist Xenotype won't cause a red error, until the author fix it -->
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>T's Samurai Faction</li>
+        </mods>
+        <match Class="PatchOperationFindMod">
+            <mods>
+                <li>Geist Xenotype</li>
+            </mods>
+            <match Class="PatchOperationSequence">
+                <operations>
+                    <li Class="PatchOperationAdd">
+                        <xpath>Defs</xpath>
+                        <value>
+                            <FactionDef ParentName="TSF_SamuraiBase">
+                                <defName>TSF_SamuraiBase</defName>
+                                <label>honorless shogunate</label>
+                                <description>A despicable group of samurai. Their shogun and their kin have savaged these lands for years. Brutal and overly traditional their only drive is to capture more lands and to take from the weak.</description>
+                                <settlementGenerationWeight>0</settlementGenerationWeight>
+                                <requiredCountAtGameStart>0</requiredCountAtGameStart>
+                                <maxConfigurableAtWorldCreation>-1</maxConfigurableAtWorldCreation>
+                                <colorSpectrum>
+                                    <li>(1, 0.05, 0.05)</li>
+                                    <li>(0.90, 0.30, 0.10)</li>
+                                    <li>(0.95, 0.15, 0.40)</li>
+                                </colorSpectrum>
+                                <factionIconPath>World/WorldObjects/Expanding/SamuraiClanSavage</factionIconPath>
+                                <permanentEnemy>true</permanentEnemy>
+                                <pawnGroupMakers>
+                                    <li>
+                                        <kindDef>Combat</kindDef>
+                                        <commonality>100</commonality>
+                                        <disallowedStrategies>
+                                            <li>Siege</li>
+                                        </disallowedStrategies>
+                                        <options>
+                                            <TSF_TownGaurd>10</TSF_TownGaurd>
+                                            <TSF_AshigaruYari>10</TSF_AshigaruYari>
+                                            <TSF_AshigaruYumi>10</TSF_AshigaruYumi>
+                                            <TSF_SamuraiWarrior>5</TSF_SamuraiWarrior>
+                                            <TSF_SamuraiWarriorHeavy>5</TSF_SamuraiWarriorHeavy>
+                                            <TSF_SamuraiWarriorYumi>5</TSF_SamuraiWarriorYumi>
+                                        </options>
+                                    </li>
+                                </pawnGroupMakers>
+                                <configurationListOrderPriority>1000</configurationListOrderPriority>
+                                <xenotypeSet>
+                                    <xenotypeChances></xenotypeChances>
+                                </xenotypeSet>
+                            </FactionDef>
+                        </value>
+                    </li>
+                    <li Class="PatchOperationAdd">
+                        <xpath>/Defs/FactionDef[defName="TSF_SamuraiClanShinobi"]</xpath>
+                        <value>
+                            <xenotypeSet>
+                                <xenotypeChances>
+                                    <GS_Geist>0.2</GS_Geist>
+                                    <BS_LesserOni MayRequire="RedMattis.Yokai">0.1</BS_LesserOni>
+                                </xenotypeChances>
+                            </xenotypeSet>
+                        </value>
+                    </li>
+                </operations>
+            </match>
+        </match>
+    </Operation>
+
+</Patch>

@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Brewing Expanded</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="Brewery"]/building/workTableRoomRole</xpath>
+					<value>
+						<workTableRoomRole>Kitchen</workTableRoomRole>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="VBE_Bar"]/statBases</xpath>
+					<value>
+						<WorkTableWorkSpeedFactor>1.2</WorkTableWorkSpeedFactor>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Brewing Expanded</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Vanilla Cooking Expanded</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAddModExtension">
+						<xpath>/Defs/ThingDef[defName="VBE_LuciferiumPowder"]</xpath>
+						<value>
+							<li Class="VEF.AnimalBehaviours.AnimalStatExtension">
+								<statToAdd>
+									<li>VCE_CondimentEffects</li>
+								</statToAdd>
+								<statValues>
+									<li>VCE_CondimentEffectsTitle</li>
+								</statValues>
+								<statDescriptions>
+									<li>TMM_VCE_CondimentEffectsLuciferiumPowder</li>
+								</statDescriptions>
+							</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAddModExtension">
+						<xpath>/Defs/ThingDef[defName="VBE_WakeUpPowder"]</xpath>
+						<value>
+							<li Class="VEF.AnimalBehaviours.AnimalStatExtension">
+								<statToAdd>
+									<li>VCE_CondimentEffects</li>
+								</statToAdd>
+								<statValues>
+									<li>VCE_CondimentEffectsTitle</li>
+								</statValues>
+								<statDescriptions>
+									<li>TMM_VCE_CondimentEffectsWakeUpPowder</li>
+								</statDescriptions>
+							</li>
+						</value>
+					</li>
+					<li Class="PatchOperationAddModExtension">
+						<xpath>/Defs/ThingDef[defName="VBE_GoJuiceStock"]</xpath>
+						<value>
+							<li Class="VEF.AnimalBehaviours.AnimalStatExtension">
+								<statToAdd>
+									<li>VCE_CondimentEffects</li>
+								</statToAdd>
+								<statValues>
+									<li>VCE_CondimentEffectsTitle</li>
+								</statValues>
+								<statDescriptions>
+									<li>TMM_VCE_CondimentEffectsGoJuiceStock</li>
+								</statDescriptions>
+							</li>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Brewing Expanded</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Alpha Memes</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<HediffDef>
+								<defName>TMM_VBE_FineRumAsIngredient</defName>
+								<label>drank fine rum based cocktail</label>
+								<makesSickThought>false</makesSickThought>
+								<description>This colonist drank a cocktail that had fine rum as one of its ingredients.</description>
+								<tendable>false</tendable>
+								<isBad>false</isBad>
+								<defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+								<hediffClass>HediffWithComps</hediffClass>
+								<initialSeverity>1.0</initialSeverity>
+								<maxSeverity>1.0</maxSeverity>
+								<comps>
+									<li Class="VEF.Cooking.HediffCompProperties_WhileHavingThoughts">
+										<thoughtDefs>
+											<li>TMM_VBE_FineRumAsIngredient</li>
+										</thoughtDefs>
+									</li>
+								</comps>
+								<stages>
+									<li>
+										<hungerRateFactor>0.75</hungerRateFactor>
+									</li>
+								</stages>
+							</HediffDef>
+							<ThoughtDef>
+								<defName>TMM_VBE_FineRumAsIngredient</defName>
+								<thoughtClass>VEF.Cooking.Thought_Hediff</thoughtClass>
+								<hediff>TMM_VBE_FineRumAsIngredient</hediff>
+								<durationDays>1</durationDays>
+								<stages>
+									<li>
+										<label>Drank fine rum based cocktail</label>
+										<description>The cocktail was so delicious, it allows me to reminisce fondly about our fallen comrades.</description>
+										<baseMoodEffect>8</baseMoodEffect>
+									</li>
+								</stages>
+							</ThoughtDef>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="AM_CorpseRumFine"]/ingestible</xpath>
+						<value>
+							<specialThoughtAsIngredient>TMM_VBE_FineRumAsIngredient</specialThoughtAsIngredient>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/ThingDef[defName="AM_CorpseRumFine"]/thingCategories</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="AM_CorpseRumFine"]</xpath>
+							<value>
+								<thingCategories>
+									<li>VBE_DrinksLuxurySpirits</li>
+								</thingCategories>
+							</value>
+						</nomatch>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<HediffDef>
+								<defName>TMM_VBE_SuspiciousRumAsIngredient</defName>
+								<label>drank suspicious rum based cocktail</label>
+								<makesSickThought>false</makesSickThought>
+								<description>This colonist drank a cocktail that had suspicious rum as one of its ingredients.</description>
+								<tendable>false</tendable>
+								<isBad>false</isBad>
+								<defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+								<hediffClass>HediffWithComps</hediffClass>
+								<initialSeverity>1.0</initialSeverity>
+								<maxSeverity>1.0</maxSeverity>
+								<comps>
+									<li Class="VEF.Cooking.HediffCompProperties_WhileHavingThoughts">
+										<thoughtDefs>
+											<li>TMM_VBE_SuspiciousRumAsIngredient</li>
+										</thoughtDefs>
+									</li>
+								</comps>
+								<stages>
+									<li>
+										<hungerRateFactor>0.75</hungerRateFactor>
+									</li>
+								</stages>
+							</HediffDef>
+							<ThoughtDef>
+								<defName>TMM_VBE_SuspiciousRumAsIngredient</defName>
+								<thoughtClass>VEF.Cooking.Thought_Hediff</thoughtClass>
+								<hediff>TMM_VBE_SuspiciousRumAsIngredient</hediff>
+								<durationDays>1</durationDays>
+								<stages>
+									<li>
+										<label>Drank suspicious rum based cocktail</label>
+										<description>Yummy.</description>
+										<baseMoodEffect>0</baseMoodEffect>
+									</li>
+								</stages>
+							</ThoughtDef>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="AM_CorpseRumBasic"]/ingestible</xpath>
+						<value>
+							<specialThoughtAsIngredient>TMM_VBE_SuspiciousRumAsIngredient</specialThoughtAsIngredient>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/ThingDef[defName="AM_CorpseRumBasic"]/thingCategories</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="AM_CorpseRumBasic"]</xpath>
+							<value>
+								<thingCategories>
+									<li>VBE_DrinksSimpleSpirits</li>
+								</thingCategories>
+							</value>
+						</nomatch>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Brewing Expanded</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Det's Xenotypes - Keshig</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<HediffDef>
+								<defName>TMM_VBE_GorewineAsIngredient</defName>
+								<label>drank gorewine based cocktail</label>
+								<makesSickThought>false</makesSickThought>
+								<description>This colonist drank a cocktail that had gorewine as one of its ingredients.</description>
+								<tendable>false</tendable>
+								<isBad>false</isBad>
+								<defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+								<hediffClass>HediffWithComps</hediffClass>
+								<initialSeverity>1.0</initialSeverity>
+								<maxSeverity>1.0</maxSeverity>
+								<comps>
+									<li Class="VEF.Cooking.HediffCompProperties_WhileHavingThoughts">
+										<thoughtDefs>
+											<li>TMM_VBE_GorewineAsIngredient</li>
+										</thoughtDefs>
+									</li>
+								</comps>
+								<stages>
+									<li>
+										<statOffsets>
+											<MeleeCooldownFactor>-0.2</MeleeCooldownFactor>
+										</statOffsets>
+									</li>
+								</stages>
+							</HediffDef>
+							<ThoughtDef>
+								<defName>TMM_VBE_GorewineAsIngredient</defName>
+								<thoughtClass>VEF.Cooking.Thought_Hediff</thoughtClass>
+								<hediff>TMM_VBE_GorewineAsIngredient</hediff>
+								<durationDays>1</durationDays>
+								<stages>
+									<li>
+										<label>Drank gorewine based cocktail</label>
+										<description>Yummy.</description>
+										<baseMoodEffect>0</baseMoodEffect>
+									</li>
+								</stages>
+							</ThoughtDef>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="DV_Gorewine"]/ingestible</xpath>
+						<value>
+							<specialThoughtAsIngredient>TMM_VBE_GorewineAsIngredient</specialThoughtAsIngredient>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/ThingDef[defName="DV_Gorewine"]/thingCategories</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="DV_Gorewine"]</xpath>
+							<value>
+								<thingCategories>
+									<li>VBE_DrinksSimpleSpirits</li>
+								</thingCategories>
+							</value>
+						</nomatch>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Brewing Expanded</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Rimsenal Xenotype Pack - Harana</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs</xpath>
+						<value>
+							<HediffDef>
+								<defName>TMM_VBE_NeutroshineAsIngredient</defName>
+								<label>drank neutroshine based cocktail</label>
+								<makesSickThought>false</makesSickThought>
+								<description>This colonist drank a cocktail that had neutroshine as one of its ingredients.</description>
+								<tendable>false</tendable>
+								<isBad>false</isBad>
+								<defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+								<hediffClass>HediffWithComps</hediffClass>
+								<initialSeverity>1.0</initialSeverity>
+								<maxSeverity>1.0</maxSeverity>
+								<comps>
+									<li Class="VEF.Cooking.HediffCompProperties_WhileHavingThoughts">
+										<thoughtDefs>
+											<li>TMM_VBE_NeutroshineAsIngredient</li>
+										</thoughtDefs>
+									</li>
+								</comps>
+								<stages>
+									<li>
+										<statFactors>
+											<InjuryHealingFactor>1.1</InjuryHealingFactor>
+											<ImmunityGainSpeed>1.1</ImmunityGainSpeed>
+										</statFactors>
+									</li>
+								</stages>
+							</HediffDef>
+							<ThoughtDef>
+								<defName>TMM_VBE_NeutroshineAsIngredient</defName>
+								<thoughtClass>VEF.Cooking.Thought_Hediff</thoughtClass>
+								<hediff>TMM_VBE_NeutroshineAsIngredient</hediff>
+								<durationDays>1</durationDays>
+								<stages>
+									<li>
+										<label>Drank neutroshine based cocktail</label>
+										<description>Yummy...?</description>
+										<baseMoodEffect>0</baseMoodEffect>
+									</li>
+								</stages>
+							</ThoughtDef>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="Neutroshine"]/ingestible</xpath>
+						<value>
+							<specialThoughtAsIngredient>TMM_VBE_NeutroshineAsIngredient</specialThoughtAsIngredient>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/ThingDef[defName="Neutroshine"]/thingCategories</xpath>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>Defs/ThingDef[defName="Neutroshine"]</xpath>
+							<value>
+								<thingCategories>
+									<li>VBE_DrinksSimpleSpirits</li>
+								</thingCategories>
+							</value>
+						</nomatch>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+</Patch>

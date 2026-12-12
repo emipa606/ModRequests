@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Dragons Descent</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAttributeSet">
+					<xpath>Defs/ThingDef[defName="DD_Apparel_DragonCrown" or defName="DD_Apparel_ScaleHelm"]/recipeMaker/recipeUsers</xpath>
+					<attribute>Inherit</attribute>
+					<value>False</value>
+				</li>
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/ThingDef[defName="FueledSmithy" or defName="ElectricSmithy"]/recipes/li[text()="Make_ChemfuelFromHardScale"]</xpath>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="BiofuelRefinery"]/recipes</xpath>
+					<value>
+						<li>Make_ChemfuelFromHardScale</li>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThoughtDef[defName="DD_DragonNuzzled"]/nullifyingTraits</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>Defs/ThoughtDef[defName="DD_DragonNuzzled"]</xpath>
+						<value>
+							<nullifyingTraits>
+								<li MayRequire="VanillaExpanded.VanillaTraitsExpanded">VTE_AnimalHater</li>
+							</nullifyingTraits>
+						</value>
+					</nomatch>
+					<match Class="PatchOperationAdd">
+						<xpath>Defs/ThoughtDef[defName="DD_DragonNuzzled"]/nullifyingTraits</xpath>
+						<value>
+							<li MayRequire="VanillaExpanded.VanillaTraitsExpanded">VTE_AnimalHater</li>
+						</value>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Dragons Descent</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Ideology</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/RecipeDef[defName="Ritual_Weak" or defName="Ritual_Moderate" or defName="Ritual_Large" or defName="Ritual_Major"]/soundWorking</xpath>
+						<value>
+							<soundWorking>RitualSustainer_Theist</soundWorking>
+						</value>
+					</li>
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+</Patch>

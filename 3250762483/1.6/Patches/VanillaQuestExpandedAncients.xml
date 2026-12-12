@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Quests Expanded - Ancients</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/GeneDef[defName="VQEA_Electromagnetized"]</xpath>
+					<value>
+						<exclusionTags>
+							<li>EMPWeakness</li>
+						</exclusionTags>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>Defs/ThingDef[defName="VQEA_AncientHospitalArmchair"]/building/isSittable</xpath>
+					<nomatch Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientHospitalArmchair" or defName="VQEA_AncientHospitalBench"]</xpath>
+								<value>
+									<replaceTags>
+										<li>Chair</li>
+									</replaceTags>
+									<socialPropernessMatters>true</socialPropernessMatters>
+									<pathCost>30</pathCost>
+									<passability>Standable</passability>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientHospitalArmchair" or defName="VQEA_AncientHospitalBench"]/building</xpath>
+								<value>
+									<isSittable>true</isSittable>
+								</value>
+							</li>
+						</operations>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Quests Expanded - Ancients</li>
+		</mods>
+		<match Class="PatchOperationFindMod">
+			<mods>
+				<li>Big and Small - Genes &amp; More</li>
+			</mods>
+			<match Class="PatchOperationSequence">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="VQEA_Herculean" or defName="VQEA_Enormous"]</xpath>
+						<value>
+							<forcedTraits>
+								<li>
+									<def>BS_Giant</def>
+								</li>
+							</forcedTraits>
+						</value>
+					</li>
+					<!-- <li Class="PatchOperationAdd">
+						<xpath>Defs/GeneDef[defName="VQEA_Enormous"]/exclusionTags</xpath>
+						<value>
+							<li>BodySize</li>
+						</value>
+					</li> -->
+				</operations>
+			</match>
+		</match>
+	</Operation>
+
+	<Operation Class="TooManyMods.PatchOperationIfToggled">
+		<settingDef>TMM_VQEA_HE_HackingIntegration</settingDef>
+		<legacyName>VQEA + Hacking Expansion: Hacking compats</legacyName>
+		<default>false</default>
+		<operations>
+			<li Class="PatchOperationFindMod">
+				<mods>
+					<li>Vanilla Quests Expanded - Ancients</li>
+				</mods>
+				<match Class="PatchOperationFindMod">
+					<mods>
+						<li>Ushankas Hacking Expansion</li>
+					</mods>
+					<match Class="PatchOperationSequence">
+						<operations>
+							<li Class="PatchOperationRemove">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientPipelineJunction_On" or defName="VQEA_ArchiteCapsuleContainment" or defName="VQEA_AncientGenepackCrate" or defName="VQEA_AncientOrganBox"]/modExtensions/li[@Class="VEF.Buildings.LootableBuildingDetails"]</xpath>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientPipelineJunction_On" or defName="VQEA_ArchiteCapsuleContainment" or defName="VQEA_AncientGenepackCrate" or defName="VQEA_AncientOrganBox"]/thingClass</xpath>
+								<value>
+									<thingClass>Building_Crate</thingClass>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientPipelineJunction_On"]</xpath>
+								<value>
+									<building>
+										<openingStartedSound>CrateOpeningStarted</openingStartedSound>
+										<isInert>true</isInert>
+										<openingEffect>HermeticCrateOpened</openingEffect>
+									</building>
+									<comps>
+										<li Class="CompProperties_Hackable">
+											<defence>2000</defence>
+											<effectHacking>HackingTerminal</effectHacking>
+											<lockoutDurationHoursRange>1~4</lockoutDurationHoursRange>
+											<showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+											<notHackedInspectString>Hack to open.</notHackedInspectString>
+											<intellectualSkillPrerequisite>4</intellectualSkillPrerequisite>
+											<hackedMessage>{HACKER_labelShort} has finished hacking {SUBJECT_labelNoParenthesisDef}.</hackedMessage>
+										</li>
+										<li Class="CompProperties_EmptyStateGraphic">
+											<graphicData>
+												<texPath>Things/Building/Lootables/AncientPipelineJunction_Off</texPath>
+												<graphicClass>Graphic_Single</graphicClass>
+												<drawSize>(3,3)</drawSize>
+											</graphicData>
+										</li>
+										<li Class="CompProperties_LootSpawn">
+											<contents>TMM_VQEAHE_Chemfuel</contents>
+										</li>
+									</comps>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_ArchiteCapsuleContainment"]</xpath>
+								<value>
+									<building>
+										<openingStartedSound>CrateOpeningStarted</openingStartedSound>
+										<isInert>true</isInert>
+										<openingEffect>HermeticCrateOpened</openingEffect>
+									</building>
+									<comps>
+										<li Class="CompProperties_Hackable">
+											<defence>900</defence>
+											<effectHacking>HackingTerminal</effectHacking>
+											<lockoutDurationHoursRange>1~4</lockoutDurationHoursRange>
+											<showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+											<notHackedInspectString>Hack to open.</notHackedInspectString>
+											<intellectualSkillPrerequisite>3</intellectualSkillPrerequisite>
+											<hackedMessage>{HACKER_labelShort} has finished hacking {SUBJECT_labelNoParenthesisDef}.</hackedMessage>
+										</li>
+										<li Class="CompProperties_EmptyStateGraphic">
+											<graphicData>
+												<texPath>Things/Building/Lootables/ArchiteCapsuleContainment_Empty</texPath>
+												<graphicClass>Graphic_Single</graphicClass>
+												<drawSize>(1,1)</drawSize>
+											</graphicData>
+										</li>
+										<li Class="CompProperties_LootSpawn">
+											<contents>TMM_VQEAHE_ArchiteCapsule</contents>
+										</li>
+									</comps>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientGenepackCrate"]</xpath>
+								<value>
+									<building>
+										<openingStartedSound>CrateOpeningStarted</openingStartedSound>
+										<isInert>true</isInert>
+										<openingEffect>HermeticCrateOpened</openingEffect>
+									</building>
+									<comps>
+										<li Class="CompProperties_Hackable">
+											<defence>1800</defence>
+											<effectHacking>HackingTerminal</effectHacking>
+											<lockoutDurationHoursRange>1~4</lockoutDurationHoursRange>
+											<showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+											<notHackedInspectString>Hack to open.</notHackedInspectString>
+											<intellectualSkillPrerequisite>4</intellectualSkillPrerequisite>
+											<hackedMessage>{HACKER_labelShort} has finished hacking {SUBJECT_labelNoParenthesisDef}.</hackedMessage>
+										</li>
+										<li Class="CompProperties_EmptyStateGraphic">
+											<graphicData>
+												<texPath>Things/Building/Lootables/Loot_GenepackCrate_Empty</texPath>
+												<graphicClass>Graphic_Single</graphicClass>
+												<drawSize>(1,1)</drawSize>
+											</graphicData>
+										</li>
+										<li Class="CompProperties_LootSpawn">
+											<contents>TMM_VQEAHE_Genepack</contents>
+										</li>
+									</comps>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs/ThingDef[defName="VQEA_AncientOrganBox"]</xpath>
+								<value>
+									<building>
+										<openingStartedSound>CrateOpeningStarted</openingStartedSound>
+										<isInert>true</isInert>
+										<openingEffect>HermeticCrateOpened</openingEffect>
+									</building>
+									<comps>
+										<li Class="CompProperties_Hackable">
+											<defence>900</defence>
+											<effectHacking>HackingTerminal</effectHacking>
+											<lockoutDurationHoursRange>1~4</lockoutDurationHoursRange>
+											<showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+											<notHackedInspectString>Hack to open.</notHackedInspectString>
+											<intellectualSkillPrerequisite>3</intellectualSkillPrerequisite>
+											<hackedMessage>{HACKER_labelShort} has finished hacking {SUBJECT_labelNoParenthesisDef}.</hackedMessage>
+										</li>
+										<li Class="CompProperties_EmptyStateGraphic">
+											<graphicData>
+												<texPath>Things/Building/Lootables/AncientOrganBox_Open</texPath>
+												<graphicClass>Graphic_Single</graphicClass>
+												<drawSize>(1,1)</drawSize>
+											</graphicData>
+										</li>
+										<li Class="CompProperties_LootSpawn">
+											<contents>TMM_VQEAHE_AncientOrganBox</contents>
+										</li>
+									</comps>
+								</value>
+							</li>
+							<li Class="PatchOperationAdd">
+								<xpath>Defs</xpath>
+								<value>
+									<ThingSetMakerDef>
+										<defName>TMM_VQEAHE_Chemfuel</defName>
+										<root Class="ThingSetMaker_Sum">
+											<resolveInOrder>true</resolveInOrder>
+											<options>
+												<li>
+													<thingSetMaker Class="ThingSetMaker_RandomOption">
+														<options>
+															<li>
+																<weight>1</weight>
+																<thingSetMaker Class="ThingSetMaker_Count">
+																	<fixedParams>
+																		<filter>
+																			<thingDefs>
+																				<li>Chemfuel</li>
+																			</thingDefs>
+																		</filter>
+																		<countRange>75~125</countRange>
+																	</fixedParams>
+																</thingSetMaker>
+															</li>
+														</options>
+													</thingSetMaker>
+												</li>
+											</options>
+										</root>
+									</ThingSetMakerDef>
+									<ThingSetMakerDef>
+										<defName>TMM_VQEAHE_ArchiteCapsule</defName>
+										<root Class="ThingSetMaker_Sum">
+											<resolveInOrder>true</resolveInOrder>
+											<options>
+												<li>
+													<thingSetMaker Class="ThingSetMaker_RandomOption">
+														<options>
+															<li>
+																<weight>1</weight>
+																<thingSetMaker Class="ThingSetMaker_Count">
+																	<fixedParams>
+																		<filter>
+																			<thingDefs>
+																				<li>ArchiteCapsule</li>
+																			</thingDefs>
+																		</filter>
+																		<countRange>1~1</countRange>
+																	</fixedParams>
+																</thingSetMaker>
+															</li>
+														</options>
+													</thingSetMaker>
+												</li>
+											</options>
+										</root>
+									</ThingSetMakerDef>
+									<ThingSetMakerDef>
+										<defName>TMM_VQEAHE_Genepack</defName>
+										<root Class="ThingSetMaker_Sum">
+											<resolveInOrder>true</resolveInOrder>
+											<options>
+												<li>
+													<thingSetMaker Class="ThingSetMaker_RandomOption">
+														<options>
+															<li>
+																<weight>1</weight>
+																<thingSetMaker Class="ThingSetMaker_Count">
+																	<fixedParams>
+																		<filter>
+																			<thingDefs>
+																				<li>Genepack</li>
+																			</thingDefs>
+																		</filter>
+																		<!-- originally 1~3 -->
+																		<countRange>1~2</countRange>
+																	</fixedParams>
+																</thingSetMaker>
+															</li>
+														</options>
+													</thingSetMaker>
+												</li>
+											</options>
+										</root>
+									</ThingSetMakerDef>
+									<ThingSetMakerDef>
+										<defName>TMM_VQEAHE_AncientOrganBox</defName>
+										<root Class="ThingSetMaker_Sum">
+											<resolveInOrder>true</resolveInOrder>
+											<options>
+												<li>
+													<thingSetMaker Class="ThingSetMaker_RandomOption">
+														<options>
+															<li>
+																<weight>1</weight>
+																<thingSetMaker Class="ThingSetMaker_MarketValue">
+																	<fixedParams>
+																		<filter>
+																			<categories>
+																				<li>BodyParts</li>
+																			</categories>
+																		</filter>
+																		<!-- originally 1000~5000 -->
+																		<totalMarketValueRange>1000~4000</totalMarketValueRange>
+																		<countRange>1~3</countRange>
+																	</fixedParams>
+																</thingSetMaker>
+															</li>
+														</options>
+													</thingSetMaker>
+												</li>
+											</options>
+										</root>
+									</ThingSetMakerDef>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/KCSG.SymbolDef[defName="VQEA_LockedAncientVaultDoor_Large"]/thing</xpath>
+								<value>
+									<thing>VQEA_AncientVaultDoor_Large</thing>
+								</value>
+							</li>
+							<li Class="PatchOperationFindMod">
+								<mods>
+									<li>Odyssey</li>
+								</mods>
+								<match Class="PatchOperationSequence">
+									<operations>
+										<li Class="PatchOperationReplace">
+											<xpath>Defs/KCSG.SymbolDef[defName="VQEA_LockedAncientVaultDoor"]/thing</xpath>
+											<value>
+												<thing>AncientBlastDoor</thing>
+											</value>
+										</li>
+									</operations>
+								</match>
+								<nomatch Class="PatchOperationSequence">
+									<operations>
+										<li Class="PatchOperationReplace">
+											<xpath>Defs/KCSG.SymbolDef[defName="VQEA_LockedAncientVaultDoor"]/thing</xpath>
+											<value>
+												<thing>VQEA_AncientVaultDoor</thing>
+											</value>
+										</li>
+									</operations>
+								</nomatch>
+							</li>
+						</operations>
+					</match>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>
