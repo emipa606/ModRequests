@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--=================================== Hediffs =====================================-->
+  
+  <!--=================================== Anti Armor =====================================-->
+  
+  <HediffDef>
+    <defName>AntiArmor</defName>
+    <label>anti armor</label>
+    <labelNoun>a case of an anti armor effect</labelNoun>
+    <description>A temporary effect in which the target's armor will degrade slowly until they become vulnerable to any damage. Thankfully this effect can last in a brief moment, but if the effect were left to stack and worsen, the victim will be afflicted by a permanent anti-armor effect.</description>	
+    <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
+    <scenarioCanAdd>true</scenarioCanAdd>	
+	<lethalSeverity>2.0</lethalSeverity>
+	<makesSickThought>true</makesSickThought>
+    <taleOnVisible>ToxicityRevealed</taleOnVisible>
+    <hediffClass>HediffWithComps</hediffClass>	
+    <comps>
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>2500~2500</disappearsAfterTicks>
+        </li>
+    </comps>    	
+    <stages>
+	  <li>
+        <label>initial</label>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <painOffset>-0.2</painOffset>
+        <label>initial</label>
+		<minSeverity>0.04</minSeverity>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.5</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.5</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.5</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.2</minSeverity>	  
+        <label>minor</label>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.15</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.15</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.15</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>	  
+        <painOffset>0.25</painOffset>
+        <label>major</label>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.45</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.45</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.45</ArmorRating_Heat>
+        </statOffsets>			
+      </li>		  
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>close to breaking</label>
+        <painOffset>0.45</painOffset>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.75</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.75</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.75</ArmorRating_Heat>
+        </statOffsets>			
+      </li>
+      <li>
+        <minSeverity>1.20</minSeverity>
+        <label>permanet anti-armor imminent</label>
+        <painOffset>0.45</painOffset>
+		<!--<lifeThreatening>true</lifeThreatening>-->
+        <statOffsets>
+          <ArmorRating_Sharp>-1.00</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-1.00</ArmorRating_Blunt>
+          <ArmorRating_Heat>-1.00</ArmorRating_Heat>
+        </statOffsets>		
+        <hediffGivers>
+          <li Class="HediffGiver_Random">
+            <hediff>AntiArmorPermanent</hediff>
+            <mtbDays>0.0105</mtbDays>
+          </li>
+        </hediffGivers>		
+      </li>	  
+    </stages>
+  </HediffDef>
+  
+  <HediffDef>
+      <defName>AntiArmorPermanent</defName>
+      <hediffClass>HediffWithComps</hediffClass>
+      <defaultLabelColor>(255, 115, 105)</defaultLabelColor>
+      <label>Permanent anti-armor</label>
+      <description>The victim's armor are now null and void once inflicted with this condition.</description>
+      <makesSickThought>true</makesSickThought>
+      <stages>
+      <li>       
+        <statFactors>
+		    <ArmorRating_Sharp>-1.0</ArmorRating_Sharp>
+			<ArmorRating_Blunt>-1.0</ArmorRating_Blunt>			
+            <ArmorRating_Heat>-1.0</ArmorRating_Heat>
+            <IncomingDamageFactor>4.0</IncomingDamageFactor>
+        </statFactors>
+      </li>   
+      </stages>
+  </HediffDef>
+	
+  <!--=================================== Psychological Damage =====================================-->
+  
+  <HediffDef ParentName="DiseaseBase">
+      <defName>Egged</defName>
+      <label>brutally egged</label>
+	  <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
+      <labelNoun>covered in egg substance</labelNoun>
+      <description>A rather annoying condition of getting covered with sticky egg substance.</description>
+	  <isBad>false</isBad>
+      <comps>
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>7500~7500</disappearsAfterTicks>
+        </li>
+      </comps>
+      <stages>
+       <li>
+	    <!--<vomitMtbDays>0.10</vomitMtbDays>-->
+        <capMods>
+	      <li>
+            <capacity>Moving</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+		<mentalStateGivers>
+          <li>
+            <mentalState>Berserk</mentalState>
+            <mtbDays>0.07</mtbDays>
+          </li>
+        </mentalStateGivers>
+      </li>
+     </stages>
+    </HediffDef>
+	
+  <ThoughtDef>
+    <defName>EggedThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>Egged</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>Getting egged</label>
+        <description>I feel sticky!!</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  
+  <!--=================================== CONK CREET Damage =====================================-->
+  
+  <HediffDef ParentName="DiseaseBase">
+      <defName>CONK_CREET</defName>
+      <label>conk creet</label>
+	  <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
+      <labelNoun>slugged in conk creet pellets</labelNoun>
+      <description>A condition caused by CONK CREET pellets present in the body.</description>
+	  <isBad>false</isBad>
+      <comps>
+        <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>7500~7500</disappearsAfterTicks>
+        </li>
+      </comps>
+      <stages>
+       <li>
+        <capMods>
+	      <li>
+            <capacity>Moving</capacity>
+            <offset>-0.50</offset>
+          </li>
+        </capMods>
+      </li>
+     </stages>
+    </HediffDef>
+	
+	<!--============================================ Chrismas Tree boost =================================================-->
+	
+	<HediffDef>
+    <defName>ChristmasTreeBoost</defName>
+    <label>christmas tree boost</label>
+    <description>This mechanoid's combat capabilities have been boosted due to the christmas tree's influence.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.52, 1, 0.95)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+      <li Class="HediffCompProperties_Link">
+        <requireLinkOnOtherPawn>false</requireLinkOnOtherPawn>
+		<!--<customMote>Mote_MechSparkSimple</customMote>-->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+		  <RangedCooldownFactor>0.08</RangedCooldownFactor>
+	      <AimingDelayFactor>0.08</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <isBad>true</isBad>
+    </HediffDef>
+	
+	<!--============================================ I Like Build Base =================================================-->
+	
+	<HediffDef>
+        <defName>ILikeBuildBasez</defName>
+        <label>I like build base</label>
+        <labelNoun>I like build base</labelNoun>
+        <description>A temporary improvement of a mechanoid's work speed sub-routine.</description>
+        <hediffClass>Hediff_High</hediffClass>
+        <defaultLabelColor>(1, 0.8, 0.2)</defaultLabelColor>
+        <maxSeverity>1.0</maxSeverity>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+            </li>
+        </comps>
+        <stages>
+            <li>
+			    <capMods>
+			      <li>
+                     <capacity>Moving</capacity>
+                     <offset>0.50</offset>
+                  </li>
+                </capMods>
+				<statFactors>
+                   <WorkSpeedGlobal>1.5</WorkSpeedGlobal>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+	
+	<!--============================================ Bochi Inspire =================================================-->
+	
+	<HediffDef>
+    <defName>Inspiration</defName>
+    <hediffClass>Hediff_High</hediffClass>
+    <label>inspiration</label>
+    <labelNoun>inspiration</labelNoun>
+    <description>A sudden surge of positive energy caused by the power of rock! The effect is directly akin to the effects of go-juice.</description>
+    <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.75</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+      <stages>
+        <li>
+          <painFactor>0.1</painFactor>
+          <capMods>
+            <li>
+              <capacity>Consciousness</capacity>
+              <offset>0.20</offset>
+            </li>
+            <li>
+              <capacity>Sight</capacity>
+              <offset>0.35</offset>
+            </li>
+            <li>
+              <capacity>Moving</capacity>
+              <offset>0.50</offset>
+            </li>
+          </capMods>
+        </li>
+      </stages>
+  </HediffDef>
+  
+  <!--============================================ Psy Sensitivity =================================================-->
+  
+  <HediffDef>
+    <defName>GreaterPsySensitivity</defName>
+    <hediffClass>Hediff_High</hediffClass>
+    <label>Greater psy-sensitivity</label>
+    <labelNoun>Greater psy-sensitivity</labelNoun>
+    <description>Greatly increase a psycaster's psy-sensitivity, which greatly boosts their psy-focus gain.
+	
+CAUTION: Beware of psychic drones.</description>
+    <defaultLabelColor>(0.725,0.83,0.823)</defaultLabelColor>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-5.5</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+      <stages>
+        <li>
+          <statFactors>
+            <PsychicSensitivity>3.20</PsychicSensitivity>
+          </statFactors>
+        </li>
+      </stages>
+  </HediffDef>
+  
+  <!--============================================ Holy Fire =================================================-->
+  
+  <HediffDef>
+    <defName>Holyfire</defName>
+    <label>holy fire</label>
+    <description>An aura that harms anything that draws near the holy blade.</description>
+    <hediffClass>EccentricMilitors.Hediff_HolyFire</hediffClass>
+    <defaultLabelColor>(0.52, 1, 0.95)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+      <li Class="HediffCompProperties_Link">
+        <requireLinkOnOtherPawn>false</requireLinkOnOtherPawn>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>-1.15</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <isBad>true</isBad>
+  </HediffDef>
+  
+  <!--============================================ Greater Holy Fire =================================================-->
+  
+  <HediffDef>
+    <defName>Holyfire_Hediff_Greater</defName>
+    <label>holy fire</label>
+    <description>A holy fire condition with greater effect.</description>
+    <hediffClass>EccentricMilitors.Hediff_HolyFire</hediffClass>
+    <defaultLabelColor>(0.52, 1, 0.95)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+          <disappearsAfterTicks>7500~7500</disappearsAfterTicks>
+        </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>-1.15</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <isBad>true</isBad>
+  </HediffDef>
+  
+  <!--============================================ First Aid Blessing =================================================-->
+  
+  <HediffDef>
+      <defName>FirstAidBlessing</defName>
+      <label>First aid blessing</label>
+	  <defaultLabelColor>(1, 0.8, 0.2)</defaultLabelColor>
+      <labelNoun>first aid</labelNoun>
+	  <hediffClass>Hediff_High</hediffClass>
+	  <maxSeverity>1.0</maxSeverity>
+      <description>Temporarily boost the target's healing rate.</description>
+	  <isBad>false</isBad>
+      <comps>
+        <li Class="HediffCompProperties_SeverityPerDay">
+            <severityPerDay>-0.95</severityPerDay>
+            <showHoursToRecover>true</showHoursToRecover>
+        </li>
+      </comps>
+      <stages>
+        <li>	
+		  <statFactors>
+            <InjuryHealingFactor>4</InjuryHealingFactor>
+          </statFactors>
+        </li>
+      </stages>
+    </HediffDef>
+	
+	<!--============================================ Regeneration Blessing =================================================-->
+  
+  <HediffDef>
+      <defName>RegenerationBlessing</defName>
+      <label>regeneration blessing</label>
+	  <defaultLabelColor>(0, 0.71, 0.93)</defaultLabelColor>
+      <labelNoun>first aid</labelNoun>
+	  <hediffClass>Hediff_High</hediffClass>
+	  <maxSeverity>1.0</maxSeverity>
+      <description>Temporarily regenerates all fatal wounds.</description>
+	  <isBad>false</isBad>
+      <comps>
+		<li Class="Pandora.HediffCompProperties_Regeneration">
+			   <Factor>3</Factor>
+        </li>
+      </comps>
+    </HediffDef>
+	
+	<!--============================================ Immunity Blessing =================================================-->
+  
+  <HediffDef>
+      <defName>ImmunityBlessing</defName>
+      <label>immunity blessing</label>
+	  <defaultLabelColor>(0, 0.71, 0.93)</defaultLabelColor>
+      <labelNoun>first aid</labelNoun>
+	  <hediffClass>Hediff_High</hediffClass>
+	  <maxSeverity>1.0</maxSeverity>
+      <description>Temporarily the target a powerful immunity against diseases.</description>
+	  <isBad>false</isBad>
+      <stages>
+        <li>
+          <statFactors>
+            <ImmunityGainSpeedFactor>1.5</ImmunityGainSpeedFactor>
+            <ImmunityGainSpeed>1.5</ImmunityGainSpeed>
+          </statFactors>
+        </li>
+      </stages>
+      <comps>
+        <li Class="HediffCompProperties_SeverityPerDay">
+            <severityPerDay>-0.95</severityPerDay>
+            <showHoursToRecover>true</showHoursToRecover>
+        </li>
+      </comps>
+    </HediffDef>
+
+</Defs>

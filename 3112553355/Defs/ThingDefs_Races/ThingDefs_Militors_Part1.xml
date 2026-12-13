@@ -1,0 +1,1006 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--========================================= Militors Base ========================================-->
+  
+  <ThingDef Name="EccentricMilitor" ParentName="BaseMechanoid" Abstract="True">
+      <statBases>
+	    <FoodPoisonChance>0</FoodPoisonChance>
+        <MarketValue>800</MarketValue>
+        <MoveSpeed>3.4</MoveSpeed>
+        <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+        <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+        <MechEnergyLossPerHP>0.66</MechEnergyLossPerHP>
+		<BandwidthCost>1</BandwidthCost>
+      </statBases>
+      <race>
+        <body>Mech_Light</body>
+        <intelligence>ToolUser</intelligence>
+        <thinkTreeMain>Mechanoid</thinkTreeMain>
+        <baseBodySize>0.7</baseBodySize>
+        <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+        <soundMeleeHitBuilding>Pawn_Melee_Punch_HitBuilding</soundMeleeHitBuilding>
+        <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+        <mechWeightClass>Light</mechWeightClass>
+      </race>
+      <butcherProducts>
+        <Steel>10</Steel>
+      </butcherProducts>
+      <tools>
+        <li>
+          <label>head</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>6</power>
+          <cooldownTime>2.6</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        </li>
+      </tools>
+    </ThingDef>
+
+    <PawnKindDef Name="EccentricMilitorKind" ParentName="BaseMechanoidKind" Abstract="True">
+      <weaponMoney>99999~99999</weaponMoney>
+      <combatPower>10</combatPower>
+      <weaponTags></weaponTags>
+      <techHediffsChance>1</techHediffsChance>
+      <techHediffsMoney>99999~99999</techHediffsMoney>
+      <controlGroupPortraitZoom>1.8</controlGroupPortraitZoom>
+	  <allowInMechClusters>false</allowInMechClusters>
+    </PawnKindDef>
+	
+	<!--======================== Archotech Militor ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_ArchotechMilitor</defName>
+      <label>archotech militor</label>
+      <description>A special militor born from the whims of the machine god, programmed to become the best companion to anyone who are fortunate enough to become its master.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+          <li>Hauling</li>
+		  <li>Firefighter</li>		  
+		  <li>Hunting</li>
+		  <li>Growing</li>
+		  <li>PlantCutting</li>
+		  <li>Cooking</li>
+		  <li>Construction</li>
+		  <li>Mining</li>
+		  <li>Doctor</li>
+		  <li>Smithing</li>
+		  <li>Tailoring</li>
+		  <li>Crafting</li>
+		  <li>Cleaning</li>
+		  <li>Research</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+	  <comps>
+	    <li Class="CompProperties_ProjectileInterceptor">
+          <radius>1</radius>
+          <interceptGroundProjectiles>true</interceptGroundProjectiles>
+          <color>(0.0, 0.8, 0.0)</color>
+          <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
+          <activeSound>BulletShield_Ambience</activeSound>
+          <hitPoints>250</hitPoints>
+          <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+          <chargeDurationTicks>900</chargeDurationTicks>
+          <rechargeHitPointsIntervalTicks>5</rechargeHitPointsIntervalTicks>
+          <minIdleAlpha>0.2</minIdleAlpha>
+          <drawWithNoSelection>True</drawWithNoSelection>
+          <disarmedByEmpForTicks>1500</disarmedByEmpForTicks>
+          <gizmoTipKey>ProjectileInterceptorTip</gizmoTipKey>
+        </li>
+	  </comps>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_ArchotechMilitor</defName>
+      <label>archotech militor</label>
+      <race>Mech_ArchotechMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/ArchoDude</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunArchotechShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>DispenseArchoPills_Militor</li>
+		<li>ChaosSkip_Militor</li>
+		<li>MassChaosSkip_Militor</li>
+		<li>PsychicShock_Militor</li>
+		<li>Resurrection_Militor</li>
+		<li>PsychicStorm_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Bochi Militor ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_BochiMilitor</defName>
+      <label>bocchi the militor</label>
+      <description>A precious militor referencing our favorite introverted guitar hero, well, without a guitar and more "Bang! Bang!" apparently.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+          <li>Hauling</li>
+		  <li>Firefighter</li>		  
+		  <li>Cleaning</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_BochiMilitor</defName>
+      <label>bocchi the militor</label>
+      <race>Mech_BochiMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Bochi</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunBochiShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>Inspiration_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Chicken Crusader ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_ChickenCrusaderMilitor</defName>
+      <label>chicken crusader militor</label>
+      <description>A militor which was designed by a crazy mechanitor, who's crazy for chickens.\n\nRumor has it that its creator was once saved by a man with the power of nature. In the fit of passion and gratitude, the creator created the chicken crusader to commemorate his personal hero.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>
+		  <li>Cooking</li>
+		  <li>Mining</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+	  <comps>
+        <li Class="CompProperties_MechCarrier">
+          <spawnPawnKind>Mech_MiniChicken</spawnPawnKind>
+          <fixedIngredient>ComponentIndustrial</fixedIngredient>
+          <costPerPawn>2</costPerPawn>
+          <startingIngredientCount>50</startingIngredientCount>
+          <maxIngredientCount>50</maxIngredientCount>
+          <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
+          <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
+          <attachSpawnedEffecter>true</attachSpawnedEffecter>
+          <attachSpawnedMechEffecter>true</attachSpawnedMechEffecter>
+        </li>
+      </comps>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_ChickenCrusaderMilitor</defName>
+      <label>chicken crusader militor</label>
+      <race>Mech_ChickenCrusaderMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/ChickenCrusader</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunCluckShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <!--<li>Overclock</li>-->
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Easter Bunny ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_EasterBunnyMilitor</defName>
+      <label>easter bunny militor</label>
+      <description>A furry militor that was meant to spread hope and joy to children throughout the rim.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>
+		  <li>Smithing</li>
+		  <li>Tailoring</li>
+		  <li>Crafting</li>
+		  <li>Growing</li>
+		  <li>PlantCutting</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_EasterBunnyMilitor</defName>
+      <label>easter bunny militor</label>
+      <race>Mech_EasterBunnyMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/EasterBunny</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunCarrotShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>EasterEggGrenade_Militor</li>
+		<li>DispenseChocoBunny_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	
+	<!--======================== Gawr Gura ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_GuraMilitor</defName>
+      <label>gura militor</label>
+      <description>An adorable militor referencing a certain hololive Vtuber.\n\nSHAAAARRRK!!</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>
+		  <li>Smithing</li>
+		  <li>Tailoring</li>
+		  <li>Crafting</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+	  <comps>
+        <li Class="CompProperties_MechCarrier">
+          <spawnPawnKind>Mech_MiniShark</spawnPawnKind>
+          <fixedIngredient>ComponentIndustrial</fixedIngredient>
+          <costPerPawn>2</costPerPawn>
+          <startingIngredientCount>50</startingIngredientCount>
+          <maxIngredientCount>50</maxIngredientCount>
+          <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
+          <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
+          <attachSpawnedEffecter>true</attachSpawnedEffecter>
+          <attachSpawnedMechEffecter>true</attachSpawnedMechEffecter>
+        </li>
+      </comps>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_GuraMilitor</defName>
+      <label>gura militor</label>
+      <race>Mech_GuraMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Gura</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunSharkShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <!--<li>MultiRemoteRepair</li>-->
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Joris ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_JorisMilitor</defName>
+      <label>joris militor</label>
+      <description>A militor referencing a certain mascot of a certain professional rimrimmer\n\n8000 hours btw.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>
+		  <li>Firefighter</li>		  
+		  <li>Construction</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_JorisMilitor</defName>
+      <label>joris militor</label>
+      <race>Mech_JorisMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Joris</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunRimRimShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>ILikeBuildBase_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Knight ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_KnightMilitor</defName>
+      <label>knight militor</label>
+      <description>A brave and valiant militor that was programmed to protect their little princess no matter what.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>	  
+		  <li>Hunting</li>
+		  <li>Mining</li>
+		  <li>PlantCutting</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_KnightMilitor</defName>
+      <label>knight militor</label>
+      <race>Mech_KnightMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Knight</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunKnightShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>GuardianBlast</li>
+		<li>HolyBladeThrow_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Santa ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_PMCSantaMilitor</defName>
+      <label>PMC santa militor</label>
+      <description>A custom militor designed by Saint nick, the psychopath of the rim.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+		  <li>Firefighter</li>
+          <li>Hauling</li>
+		  <li>Smithing</li>
+		  <li>Tailoring</li>
+		  <li>Crafting</li>
+		  <li>Research</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+	  <comps>
+        <li Class="CompProperties_MechCarrier">
+          <spawnPawnKind>Mech_ChristmasUrchin</spawnPawnKind>
+          <fixedIngredient>ComponentIndustrial</fixedIngredient>
+          <costPerPawn>2</costPerPawn>
+          <startingIngredientCount>50</startingIngredientCount>
+          <maxIngredientCount>50</maxIngredientCount>
+          <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
+          <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
+          <attachSpawnedEffecter>true</attachSpawnedEffecter>
+          <attachSpawnedMechEffecter>true</attachSpawnedMechEffecter>
+        </li>
+      </comps>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_PMCSantaMilitor</defName>
+      <label>santa militor</label>
+      <race>Mech_PMCSantaMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Santa</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunSantasDoubleBarrel</li>
+      </weaponTags>
+	  <abilities>
+	    <li>SpawnPMCChristmasTree_Militor</li>
+		<li>SpawnPMCChristmasDoubleTurret_Militor</li>
+		<li>JollyLauncher_Militor</li>
+		<li>DeployPresentMines_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Desperado ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_DesperadoMilitor</defName>
+      <label>desperado militor</label>
+      <description>A custom militor very reminiscent to a trigger happy gunslinger.\n\nCE compatible? NOPE!!</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+          <li>Hauling</li>
+		  <li>Smithing</li>
+		  <li>Tailoring</li>
+		  <li>Crafting</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_DesperadoMili_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+			<soundAngry>Pawn_DesperadoMili_Angry</soundAngry>
+          </li>
+        </lifeStageAges>
+		<soundCallIntervalRange>1000~2000</soundCallIntervalRange>
+      </race>
+	  <comps>
+      </comps>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_DesperadoMilitor</defName>
+      <label>desperado militor</label>
+      <race>Mech_DesperadoMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Desperado</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidGunDesperadoDoubleBarrel</li>
+      </weaponTags>
+	  <abilities>
+	    <li>SummonWeapon_SuperLMG</li>
+		<li>ThrowDynamite_Militor</li>
+      </abilities>
+    </PawnKindDef>
+	
+	<!--======================== Priest ==========================-->
+	
+	<ThingDef ParentName="EccentricMilitor">
+      <defName>Mech_PriestMilitor</defName>
+      <label>priest militor</label>
+      <description>A custom militor who's a devout priest of the axis cult.\n\nIt seems to be very adamant of inviting you to the axis cult.</description>
+      <statBases>
+        <MoveSpeed>3.8</MoveSpeed>
+      </statBases>
+      <race>
+	    <mechEnabledWorkTypes>
+          <li>Hauling</li>
+		  <li>Firefighter</li>		  
+		  <li>Cooking</li>
+		  <li>Doctor</li>
+		  <li>Smithing</li>
+		  <li>Cleaning</li>
+		  <li>Research</li>
+        </mechEnabledWorkTypes>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
+            <soundCall>Pawn_Mech_Militor_Call</soundCall>
+          </li>
+        </lifeStageAges>
+      </race>
+    </ThingDef>
+  
+    <PawnKindDef ParentName="EccentricMilitorKind">
+      <defName>Mech_PriestMilitor</defName>
+      <label>priest militor</label>
+      <race>Mech_PriestMilitor</race>
+      <combatPower>45</combatPower>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Militors/Priest</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.25</drawSize>
+            <shadowData>
+              <volume>(0.3, 0.4, 0.3)</volume>
+              <offset>(0,0,-0.25)</offset>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>
+      <weaponTags>
+        <li>MechanoidPriestShotgun</li>
+      </weaponTags>
+	  <abilities>
+	    <li>BlessingOfFirstAid</li>
+		<li>BlessingOfRegeneration</li>
+		<li>BlessingOfImmunity</li>
+      </abilities>
+    </PawnKindDef>
+	
+  <!--=================================== Mini Mech Companions ========================================-->
+  
+  <ThinkTreeDef>
+    <defName>MiniChickenConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+
+        <!-- Despawned -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+		
+		<li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+          <subNodes>
+		    <!-- ChickenJump -->
+            <li Class="ThinkNode_ConditionalHasAbility">
+                <ability>ChickenJump</ability>
+                <subNodes>
+                  <!-- Jump towards enemy for melee -->
+                  <li Class="ThinkNode_ConditionalDoingJob">
+                    <jobDef>AttackMelee</jobDef>
+                    <subNodes>
+                      <li Class="JobGiver_AIJumpToJobTarget">
+                        <ability>ChickenJump</ability>
+                      </li>
+                    </subNodes>
+                  </li>
+                </subNodes>
+            </li> 
+            <li Class="JobGiver_AIFightEnemies">
+              <targetAcquireRadius>65</targetAcquireRadius>
+              <targetKeepRadius>72</targetKeepRadius>
+            </li>
+            <li Class="JobGiver_AITrashColonyClose" />
+            <li Class="JobGiver_AITrashBuildingsDistant" />
+            <li Class="JobGiver_AIGotoNearestHostile" />
+            <li Class="JobGiver_AITrashBuildingsDistant">
+              <attackAllInert>true</attackAllInert>
+            </li>
+            <li Class="ThinkNode_ConditionalPlayerMech">
+              <subNodes>
+                <li Class="JobGiver_WanderColony" />
+              </subNodes>
+            </li>
+            <li Class="JobGiver_WanderAnywhere" />
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+  
+  <!-- Elf Urchin -->  
+  
+    <ThingDef ParentName="LightMechanoid">
+      <defName>Mech_ChristmasUrchin</defName>
+      <label>elf urchin</label>
+      <description>War urchins bearing the design of santa's little helpers.</description>
+      <statBases>
+        <MoveSpeed>4.2</MoveSpeed>
+      </statBases>
+      <race>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_WarUrchin_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+            <soundCall>Pawn_Mech_WarUrchin_Call</soundCall>
+          </li>
+        </lifeStageAges>
+        <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
+        <baseHealthScale>1.3</baseHealthScale>
+      </race>
+	  <tools>
+        <li>
+          <label>teeth</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>10</power>
+          <cooldownTime>2.6</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        </li>
+      </tools>
+      <comps Inherit="False">
+	    <li Class="EccentricMilitors.CompProperties_PawnDeathOnDownedChance">
+          <PawnDeathOnDownedChance>1.0</PawnDeathOnDownedChance>
+        </li>
+        <li Class="CompProperties_CanBeDormant" />
+        <li Class="CompProperties_WakeUpDormant">
+          <wakeUpOnDamage>true</wakeUpOnDamage>
+          <wakeUpCheckRadius>30</wakeUpCheckRadius>
+          <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+        </li>
+        <li Class="CompProperties_MechPowerCell">
+          <totalPowerTicks>60000</totalPowerTicks>
+        </li>
+      </comps>
+    </ThingDef>
+    
+    <PawnKindDef ParentName="LightMechanoidKind">
+      <defName>Mech_ChristmasUrchin</defName>
+      <label>elf urchin</label>
+      <labelPlural>elf urchins</labelPlural>
+      <race>Mech_ChristmasUrchin</race>
+      <allowInMechClusters>false</allowInMechClusters>
+      <forceNoDeathNotification>true</forceNoDeathNotification>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Mech_Companions/ChristmasUrchin</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>0.8</drawSize>
+            <shadowData>
+              <volume>(0.2, 0.3, 0.2)</volume>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>      
+      <weaponTags>
+        <li>ChristmasGunAKSpiner</li>
+      </weaponTags>
+    </PawnKindDef>
+  
+  <!-- Mini Shark -->  
+  
+    <ThingDef ParentName="LightMechanoid">
+      <defName>Mech_MiniShark</defName>
+      <label>mini shark</label>
+      <description>A small mechanoid which bears the form of a shark. Although it may look comical, the mini shark is one of the most ferocious mechanoid that gangs on a single target, in an effort to overwhelm them with numerical superiority. Its shield bubble would make it a worst match-up to ranged units.</description>
+      <statBases>
+        <MoveSpeed>4.7</MoveSpeed>
+		<ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+        <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+      </statBases>
+      <race>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Mech_WarUrchin_Wounded</soundWounded>
+            <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+            <soundCall>Pawn_Mech_WarUrchin_Call</soundCall>
+          </li>
+        </lifeStageAges>
+        <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
+        <baseHealthScale>1.32</baseHealthScale>
+		<soundMeleeHitPawn>Pawn_Melee_MechanoidSlash_HitPawn</soundMeleeHitPawn>
+        <soundMeleeHitBuilding>Pawn_Melee_MechanoidSlash_HitBuilding</soundMeleeHitBuilding>
+        <soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
+      </race>
+	  <tools>
+        <li>
+          <label>teeth</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>20</power>
+          <cooldownTime>2</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        </li>
+      </tools>
+      <comps Inherit="False">
+	    <li Class="EccentricMilitors.CompProperties_PawnDeathOnDownedChance">
+          <PawnDeathOnDownedChance>1.0</PawnDeathOnDownedChance>
+        </li>
+        <li Class="CompProperties_CanBeDormant" />
+        <li Class="CompProperties_WakeUpDormant">
+          <wakeUpOnDamage>true</wakeUpOnDamage>
+          <wakeUpCheckRadius>30</wakeUpCheckRadius>
+          <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+        </li>
+		<li Class="CompProperties_ProjectileInterceptor">
+          <radius>0.4</radius>
+          <interceptGroundProjectiles>true</interceptGroundProjectiles>
+          <color>(0.0, 0.0, 1.0)</color>
+          <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
+          <activeSound>BulletShield_Ambience</activeSound>
+          <hitPoints>80</hitPoints>
+          <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+          <chargeDurationTicks>900</chargeDurationTicks>
+          <rechargeHitPointsIntervalTicks>5</rechargeHitPointsIntervalTicks>
+          <minIdleAlpha>0.2</minIdleAlpha>
+          <drawWithNoSelection>True</drawWithNoSelection>
+          <disarmedByEmpForTicks>1500</disarmedByEmpForTicks>
+          <gizmoTipKey>ProjectileInterceptorTip</gizmoTipKey>
+        </li>
+        <li Class="CompProperties_MechPowerCell">
+          <totalPowerTicks>60000</totalPowerTicks>
+        </li>
+      </comps>
+    </ThingDef>
+    
+    <PawnKindDef ParentName="LightMechanoidKind">
+      <defName>Mech_MiniShark</defName>
+      <label>mini shark</label>
+      <labelPlural>mini sharks</labelPlural>
+      <race>Mech_MiniShark</race>
+      <allowInMechClusters>false</allowInMechClusters>
+      <forceNoDeathNotification>true</forceNoDeathNotification>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Mech_Companions/SmallShark</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>0.8</drawSize>
+            <shadowData>
+              <volume>(0.2, 0.3, 0.2)</volume>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>      
+      <weaponTags>
+        <!--<li>MechanoidGunSpiner</li>-->
+      </weaponTags>
+    </PawnKindDef>
+	
+	<!-- Mini Chicken -->
+	
+	<ThingDef ParentName="LightMechanoid">
+      <defName>Mech_MiniChicken</defName>
+      <label>mini chicken</label>
+      <description>A small mechanoid which bears the form of a chicken. Although it may look weak and feable, the mini chicken is one of the fastest in terms of mobility and attack speed. It also have the ability to jump towards chosen targets, in order to close the gap in seconds.</description>
+      <statBases>
+        <MoveSpeed>7.2</MoveSpeed>
+      </statBases>
+      <race>
+        <lifeStageAges>
+          <li>
+            <def>MechanoidFullyFormed</def>
+            <minAge>0</minAge>
+            <soundWounded>Pawn_Chicken_Wounded</soundWounded>
+            <soundDeath>Pawn_Chicken_Death</soundDeath>
+            <soundCall>Pawn_Chicken_Call</soundCall>
+            <soundAngry>Pawn_Chicken_Angry</soundAngry>
+          </li>
+        </lifeStageAges>
+        <thinkTreeConstant>MiniChickenConstant</thinkTreeConstant>
+        <baseHealthScale>0.7</baseHealthScale>
+      </race>
+	  <tools>
+        <li>
+          <label>teeth</label>
+          <capacities>
+            <li>Cut</li>
+          </capacities>
+          <power>4</power>
+          <cooldownTime>0.5</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        </li>
+      </tools>
+      <comps Inherit="False">
+	    <li Class="EccentricMilitors.CompProperties_PawnDeathOnDownedChance">
+          <PawnDeathOnDownedChance>1.0</PawnDeathOnDownedChance>
+        </li>
+        <li Class="CompProperties_CanBeDormant" />
+        <li Class="CompProperties_WakeUpDormant">
+          <wakeUpOnDamage>true</wakeUpOnDamage>
+          <wakeUpCheckRadius>30</wakeUpCheckRadius>
+          <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+        </li>
+        <li Class="CompProperties_MechPowerCell">
+          <totalPowerTicks>60000</totalPowerTicks>
+        </li>
+      </comps>
+    </ThingDef>
+    
+    <PawnKindDef ParentName="LightMechanoidKind">
+      <defName>Mech_MiniChicken</defName>
+      <label>mini chicken</label>
+      <labelPlural>mini chickens</labelPlural>
+      <race>Mech_MiniChicken</race>
+      <allowInMechClusters>false</allowInMechClusters>
+      <forceNoDeathNotification>true</forceNoDeathNotification>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>Things/Mechs/Mech_Companions/Chicken</texPath>
+            <maskPath>Things/Mechs/Allegiance/Militorz</maskPath>
+            <shaderType>CutoutWithOverlay</shaderType>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>0.8</drawSize>
+            <shadowData>
+              <volume>(0.2, 0.3, 0.2)</volume>
+            </shadowData>
+          </bodyGraphicData>
+        </li>
+      </lifeStages>      
+      <abilities>
+	    <li>ChickenJump</li>
+      </abilities>
+    </PawnKindDef> 
+
+</Defs>

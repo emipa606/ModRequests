@@ -1,0 +1,1517 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--=================================== Abilities ========================================-->
+  
+  <!--=================================== Mini Chicken ========================================-->
+  
+  <AbilityDef Name="LongJumpMech">
+    <defName>ChickenJump</defName>
+    <label>chicken jump</label>
+    <description>Chicken Jump.</description>
+    <iconPath>UI/Abilities/MechLongJump</iconPath>
+    <cooldownTicksRange>50</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>jump</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.5</warmupTime>
+      <minRange>5.9</minRange>
+      <range>15.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <soundCast>ChickenScream</soundCast>
+      <soundLanding>Longjump_Land</soundLanding>
+      <flyWithCarriedThing>false</flyWithCarriedThing>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+	<jobDef>CastJump</jobDef>
+  </AbilityDef>
+	
+  <!--=================================== Archotech Militor ========================================-->
+  
+  <!-- Archo Pills -->
+  
+  <AbilityDef>
+    <defName>DispenseArchoPills_Militor</defName>
+    <label>summon archotech pills</label>
+    <description>Summon an archotech pill through psychic manifestation. The user will have a maximum of 2 charges before the ability enters a 120 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/ArchoPills_UI</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>	
+	<charges>2</charges>
+    <displayOrder>100</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>1.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilitySpawn">
+        <thingDef>Arhotech_Pills</thingDef>
+        <allowOnBuildings>False</allowOnBuildings>
+      </li>
+	  <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>Skip_Exit</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDefs>
+          <li>PsycastSkipInnerExit</li>
+          <li>PsycastSkipOuterRingExit</li>
+        </fleckDefs>
+        <sound>Psycast_Skip_Exit</sound>
+        <preCastTicks>5</preCastTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <ThingDef ParentName="DrugBase">
+    <defName>Arhotech_Pills</defName>
+    <label>Archotech pills</label>
+    <description>A miraculous pill created by the omnipotent machine god. Upon consuming the pill, the consumer will receive large amounts of psyfocus and increased psy sensitivity, which is incredibly helpful for any aspiring and veteran psycasters in any situation.</description>
+    <graphicData>
+      <texPath>Things/ThingDefs_Items/ArchoPills</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <Mass>0.1</Mass>
+    </statBases>
+	<tradeability>None</tradeability>
+    <techLevel>Archotech</techLevel>
+    <ingestible>
+      <drugCategory>Social</drugCategory>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>80</baseIngestTicks>
+      <ingestSound>Meal_Eat</ingestSound>
+      <ingestHoldOffsetStanding>
+        <northDefault>
+          <offset>(0.18,0,0)</offset>
+        </northDefault>
+      </ingestHoldOffsetStanding>
+      <ingestCommandString>Comsume {0}</ingestCommandString>
+      <ingestReportString>Consuming {0}.</ingestReportString>
+      <ingestReportStringEat>Consuming {0}.</ingestReportStringEat>
+      <useEatingSpeedStat>false</useEatingSpeedStat>
+      <chairSearchRadius>0</chairSearchRadius>
+      <outcomeDoers>
+	    <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>GreaterPsySensitivity</hediffDef>
+          <severity>0.5</severity>
+          <toleranceChemical>Psychite</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_OffsetNeed">
+          <need>Rest</need>
+          <offset>0.4</offset>
+          <toleranceChemical>Psychite</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>PsychiteTolerance</hediffDef>
+          <severity>0.040</severity>
+          <divideByBodySize>true</divideByBodySize>
+          <multiplyByGeneToleranceFactors>true</multiplyByGeneToleranceFactors>
+        </li>
+        <li Class="IngestionOutcomeDoer_OffsetPsyfocus">
+          <offset>2.00</offset>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+	  <li Class="CompProperties_Drug">
+        <chemical>Psychite</chemical>
+        <addictiveness>0.01</addictiveness>
+        <minToleranceToAddict>0.05</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.10</existingAddictionSeverityOffset>
+        <needLevelOffset>0.9</needLevelOffset>
+        <listOrder>110</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- Chaos Skip -->
+  
+  <AbilityDef>
+    <defName>ChaosSkip_Militor</defName>
+    <label>chaos skip</label>
+    <description>Teleports any targets through random points on the area, and away to the caster.</description>
+    <iconPath>Things/Misc/Skill_UI/ChaosSkip</iconPath>
+    <cooldownTicksRange>8500</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+	<statBases>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class="CompProperties_AbilityTeleport">
+        <compClass>CompAbilityEffect_Teleport</compClass>
+        <destination>RandomInRange</destination>
+        <randomRange>6.9~24.9</randomRange>
+        <clamorType>Ability</clamorType>
+        <clamorRadius>10</clamorRadius>
+        <destClamorType>Ability</destClamorType>
+        <destClamorRadius>10</destClamorRadius>
+        <stunTicks>70~120</stunTicks>
+        <goodwillImpact>-15</goodwillImpact>
+        <applyGoodwillImpactToLodgers>False</applyGoodwillImpactToLodgers>
+      </li>
+	  <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Mass Chaos Skip -->
+  
+  <AbilityDef>
+    <defName>MassChaosSkip_Militor</defName>
+    <label>mass chaos skip</label>
+    <description>Teleports multiple targets through random points on the area, and away to the caster. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/MassChaosSkip</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+	<statBases>
+	  <Ability_EffectRadius>7.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+		<canTargetPawns>true</canTargetPawns>
+		<canTargetLocations>True</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class="CompProperties_AbilityTeleport">
+        <compClass>CompAbilityEffect_Teleport</compClass>
+        <destination>RandomInRange</destination>
+        <randomRange>6.9~24.9</randomRange>
+        <clamorType>Ability</clamorType>
+        <clamorRadius>10</clamorRadius>
+        <destClamorType>Ability</destClamorType>
+        <destClamorRadius>10</destClamorRadius>
+        <stunTicks>70~120</stunTicks>
+        <goodwillImpact>-15</goodwillImpact>
+        <applyGoodwillImpactToLodgers>False</applyGoodwillImpactToLodgers>
+      </li>
+	  <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Psychic Shock -->
+  
+  <AbilityDef>
+    <defName>PsychicShock_Militor</defName>
+    <label>psychic shock</label>
+    <description>Cast a powerful psychic shock that can fully incapacitate organics in an instant. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/PsychicShock_UI</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+	<statBases>
+	  <Ability_Duration>164</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+		<canTargetPawns>true</canTargetPawns>
+		<canTargetLocations>False</canTargetLocations>
+		<onlyTargetPsychicSensitive>true</onlyTargetPsychicSensitive>
+        <neverTargetIncapacitated>true</neverTargetIncapacitated>
+		<canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PsychicShock</hediffDef>
+        <psychic>True</psychic>
+        <goodwillImpact>-15</goodwillImpact>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <!-- Resurrection -->
+  
+  <AbilityDef ParentName="AbilityTouchBase">
+    <defName>Resurrection_Militor</defName>
+    <label>resurrection</label>
+    <description>Borrow the power of the omnipotent machine god to resurrect a dead body. Due to the power of omnipotence, it will take at least 1.9-2.1 years for the skill to be usable again.</description>
+    <iconPath>Things/Misc/Skill_UI/Resurrection_UI</iconPath>
+    <cooldownTicksRange>6840000~7560000</cooldownTicksRange> <!-- 1.9~2.1 years -->
+    <warmupMote>Mote_ResurrectAbility</warmupMote>
+    <warmupStartSound>Resurrect_Cast</warmupStartSound>
+    <displayOrder>600</displayOrder>
+    <hostile>false</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>-1</range>
+      <warmupTime>2</warmupTime>
+      <soundCast>Resurrect_Resolve</soundCast>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetCorpses>true</canTargetCorpses>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_Resurrect" />
+    </comps>
+  </AbilityDef>
+  
+  <!-- Psychic Storm -->
+  
+  <AbilityDef>
+    <defName>PsychicStorm_Militor</defName>
+    <label>psychic storm</label>
+    <description>Unleash a barrage of psychic bolts that can vaporize anything in its wake. This skill will enters a 120 hr. cooldown after use.</description>
+    <iconPath>Things/Misc/Skill_UI/PsychicStorm_UI</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+	<statBases>
+	  <!--<Ability_EffectRadius>4.9</Ability_EffectRadius>-->
+      <Ability_Duration>5</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetSelf>False</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+		<canTargetPawns>true</canTargetPawns>
+		<canTargetLocations>False</canTargetLocations>
+		<canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class="EccentricMilitors.CompProperties_AbilityPsychicstorm">
+        <goodwillImpact>-35</goodwillImpact>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>FlashstormAreaEffect</fleckDef>
+        <sound>Psycast_Skip_Exit</sound>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  
+  
+  <FleckDef ParentName="FleckBase">
+    <defName>BlastEMPGreenz</defName>
+    <graphicData>
+      <texPath>Things/Mote/BlastEMP</texPath>
+      <shaderType>TransparentPostLight</shaderType>
+      <renderInstanced>true</renderInstanced>
+	  <color>(0.1,1.0,0.1)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <solidTime>0</solidTime>
+    <fadeOutTime>0.2</fadeOutTime>
+  </FleckDef>
+  
+  <EffecterDef>
+    <defName>PsiThunderBlast_Effecter</defName>
+    <children>
+	  <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>PsycastPsychicEffect_Large</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+	  <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_PsiThunderBlast</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_HeatWaveDistortion</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_HeatDiffusion</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>	  
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_VaporizeCenterFlash</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+  
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Fleck_PsiThunderBlast</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <solidTime>0.6</solidTime>
+	<growthRate>1.25</growthRate>
+    <graphicData>
+      <texPath>Things/Misc/Flecks/ThunderBlastz_Fleck</texPath>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <shaderParameters>
+        <_ExtraTex>/Things/Mote/Sparks_Radial_B</_ExtraTex>
+        <_texScale>0.2</_texScale>
+        <_texAScrollSpeed>-0.75</_texAScrollSpeed>
+        <_texBScrollSpeed>1.25</_texBScrollSpeed>
+        <_Intensity>1</_Intensity>
+      </shaderParameters>
+      <drawSize>(4, 4)</drawSize>
+    </graphicData>
+  </FleckDef>
+  
+  <FleckDef ParentName="FleckGlowDistortBackground">
+    <defName>PsycastPsychicEffect_Large</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <fadeOutTime>0.05</fadeOutTime>
+    <solidTime>0.15</solidTime>
+    <growthRate>1.5</growthRate>
+    <graphicData>
+      <texPath>Things/Mote/Black</texPath>
+      <shaderParameters>
+        <_distortionIntensity>0.050</_distortionIntensity>
+        <_brightnessMultiplier>1.1</_brightnessMultiplier>
+      </shaderParameters>
+      <drawSize>5</drawSize>
+    </graphicData>
+  </FleckDef>
+  
+  <!--=================================== Easter Bunny Militor ========================================-->
+  
+  <!-- Easter Egg Grenade -->
+  
+  <AbilityDef>
+    <defName>EasterEggGrenade_Militor</defName>
+    <label>easter egg grenade</label>
+    <description>Throw three hot potatos disguised as easter eggs. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/EasterEggGrenade_UI</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15.9</range>
+	  <minRange>3.9</minRange>
+      <warmupTime>0.5</warmupTime>
+	  <forcedMissRadius>1.0</forcedMissRadius>
+      <soundCast>ThrowGrenade</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>EasterEggProj</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>EasterEggProj</defName>
+    <label>easter egg grenade</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/EasterEgg_Grenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+	  <explosionDelay>100</explosionDelay>
+	  <explosionRadius>3.9</explosionRadius>
+	  <arcHeightFactor>4</arcHeightFactor>
+      <shadowSize>0.4</shadowSize>
+      <speed>12</speed>
+    </projectile>
+  </ThingDef>
+  
+  <!-- Easter bunny Chocolate -->
+  
+  <AbilityDef>
+    <defName>DispenseChocoBunny_Militor</defName>
+    <label>dispense chocolate bunny</label>
+    <description>Dispense some delicious chocolate bunnies to consume. The user will have a maximum of 3 charges before the ability enters a 120 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/EasterBunnyChocolate_UI</iconPath>
+    <cooldownTicksRange>300000</cooldownTicksRange>	
+	<charges>3</charges>
+    <displayOrder>100</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>1.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilitySpawn">
+        <thingDef>ChocoBunny</thingDef>
+        <allowOnBuildings>False</allowOnBuildings>
+      </li>
+	  <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>Skip_Exit</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDefs>
+          <li>PsycastSkipInnerExit</li>
+          <li>PsycastSkipOuterRingExit</li>
+        </fleckDefs>
+        <sound>Psycast_Skip_Exit</sound>
+        <preCastTicks>5</preCastTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <ThingDef Name="MealChocoBunny" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <tradeability>None</tradeability>
+    <selectable>true</selectable>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+      <Mass>0.44</Mass>
+      <DeteriorationRate>10</DeteriorationRate>
+    </statBases>
+    <altitudeLayer>Item</altitudeLayer>
+    <stackLimit>1</stackLimit>
+    <tickerType>Rare</tickerType>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <thingCategories>
+      <li>FoodMeals</li>
+    </thingCategories>
+    <alwaysHaulable>true</alwaysHaulable>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+    <pathCost>14</pathCost>
+    <resourceReadoutPriority>Last</resourceReadoutPriority>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <uiIconForStackCount>1</uiIconForStackCount>
+    <ingestible>
+      <foodType>Meal</foodType>
+      <maxNumToIngestAtOnce>1</maxNumToIngestAtOnce>
+      <optimalityOffsetHumanlikes>16</optimalityOffsetHumanlikes>
+    </ingestible>
+  </ThingDef>
+  
+  <ThingDef Name="MealChocoBunnyBase" ParentName="MealChocoBunny" Abstract="True">
+    <description>A delicious chocolate treat that was molded in a form of a bunny.</description>
+    <statBases>
+      <MarketValue>40</MarketValue>
+      <WorkToMake>800</WorkToMake>
+      <Nutrition>1</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+      <tasteThought>AteChocoBunny</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+    </ingestible>
+  </ThingDef>
+  
+  <ThingDef ParentName="MealChocoBunnyBase">
+    <defName>ChocoBunny</defName>
+    <label>chocolate bunny</label>
+    <graphicData>
+      <texPath>Things/ThingDefs_Items/EasterBunny_Chocolate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+    </comps>
+  </ThingDef>
+  
+  <ThoughtDef>
+    <defName>AteChocoBunny</defName>
+    <durationDays>5</durationDays>
+    <stages>
+      <li>
+        <label>ate chocolate bunny</label>
+        <description>That was the most delicious treat I've ever tasted!!.</description>
+        <baseMoodEffect>30</baseMoodEffect>
+      </li>
+    </stages>
+    <replaceThoughts>
+      <li>AteFineMeal</li>
+    </replaceThoughts>
+  </ThoughtDef>
+  
+  <!--=================================== Guardian Knight Militor ========================================-->
+  
+  <!-- Guardian Blast -->
+  
+  <AbilityDef>
+    <defName>GuardianBlast</defName>
+    <label>guardian blast</label>
+    <description>Cast an ethereal holy blade to decimate groups of enemies, and harm any survivors by emitting holy aura. The ability enters a 120 hr. cooldown after use.
+	
+CAUTION: The holy blade doesn't descriminate friends of foes, meaning, its aura can harm both friends and foes.</description>
+    <iconPath>Things/Misc/Skill_UI/GuardianBlade_UI</iconPath>
+    <charges>1</charges>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>35.9</range>
+	  <forcedMissRadius>1.0</forcedMissRadius>
+	  <minRange>3.9</minRange>
+      <warmupTime>0.5</warmupTime>
+      <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>HolyBladeProj</projectileDef>
+      </li>
+	  <li Class="CompProperties_AbilitySpawn">
+        <thingDef>HolyBlade_Ethereal</thingDef>
+        <allowOnBuildings>True</allowOnBuildings>
+      </li>
+	  <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>Fleck_BladeBlast</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>HolyBladeProj</defName>
+    <label>holy blade projectile</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/Projectile_Swords</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<thingClass>Projectile_HellsphereCannon</thingClass>
+    <projectile>
+      <damageDef>Flame</damageDef>
+	  <damageAmountBase>150</damageAmountBase>
+	  <armorPenetrationBase>0.60</armorPenetrationBase>
+	  <explosionRadius>5.9</explosionRadius>
+      <speed>1000</speed>
+    </projectile>
+  </ThingDef>
+  
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Fleck_BladeBlast</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <solidTime>0.6</solidTime>
+	<growthRate>1.25</growthRate>
+    <graphicData>
+      <texPath>Things/Misc/Flecks/SwordWave_Fleck</texPath>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <shaderParameters>
+        <_ExtraTex>/Things/Mote/Sparks_Radial_B</_ExtraTex>
+        <_texScale>0.2</_texScale>
+        <_texAScrollSpeed>-0.75</_texAScrollSpeed>
+        <_texBScrollSpeed>1.25</_texBScrollSpeed>
+        <_Intensity>1</_Intensity>
+      </shaderParameters>
+      <drawSize>(4, 4)</drawSize>
+    </graphicData>
+  </FleckDef>
+  
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>HolyBlade_Ethereal</defName>
+    <label>holy blade</label>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <category>PsychicEmitter</category>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Misc/Motes/SwordMote</texPath>
+      <shaderType>MoteGlowDistorted</shaderType>
+	  <drawSize>(8, 8)</drawSize>
+      <shaderParameters>
+        <_DistortionTex>/Things/Mote/SmokeTiled</_DistortionTex>
+        <_distortionIntensity>0.01</_distortionIntensity>
+        <_DistortionScale>0.02</_DistortionScale>
+        <_distortionScrollSpeed>(0.07, 0.07, 0.0)</_distortionScrollSpeed>
+		<_PulseInterval>0.5</_PulseInterval>
+        <_MinAlpha>0.1</_MinAlpha>
+        <_MaxAlpha>0.3</_MaxAlpha>
+      </shaderParameters>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>15</glowRadius>
+        <glowColor>(217,217,208,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>10</heatPerSecond>
+        <heatPushMaxTemperature>20</heatPushMaxTemperature>
+      </li>
+      <li Class="CompProperties_DestroyAfterDelay">
+        <delayTicks>7000</delayTicks>
+      </li>
+	  <li Class="CompProperties_ThrownFleckEmitter">
+        <fleck>HolyAuraLensFlare</fleck>
+        <offsetMin>(-0.3,0,-0.7)</offsetMin>
+        <offsetMax>(0.3,0,-0.7)</offsetMax>
+        <emissionInterval>90</emissionInterval>
+        <scale>1~1.1</scale>
+        <colorA>(0.42, 0.6, 0.57, 0.9)</colorA>
+        <colorB>(0.42, 0.6, 0.57, 0.9)</colorB>
+      </li>
+	  <li Class="CompProperties_CauseHediff_AoE">
+        <range>4.9</range>
+        <onlyTargetMechs>false</onlyTargetMechs>
+        <hediff>Holyfire</hediff>
+        <activeSound>MechBooster_Working</activeSound>
+      </li>
+    </comps>
+  </ThingDef> 
+  
+  <FleckDef ParentName="FleckBase">
+    <defName>HolyAuraLensFlare</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <!--<color>(255, 255, 255, 255)</color>-->
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <texPath>Things/Mote/TerminalScreenLensFlare</texPath>
+      <drawSize>(3, 3)</drawSize>
+    </graphicData>
+    <altitudeLayer>LightingOverlay</altitudeLayer>
+    <fadeInTime>1.5</fadeInTime>
+    <solidTime>0.1</solidTime>
+    <fadeOutTime>1.5</fadeOutTime>
+  </FleckDef>
+  
+  <!-- Throw Holy Blade -->
+  
+  <AbilityDef>
+    <defName>HolyBladeThrow_Militor</defName>
+    <label>holy blade throw</label>
+    <description>Throw holy blades at enemies. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/HolyBladeThrow_UI</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+	  <forcedMissRadius>1.0</forcedMissRadius>
+	  <minRange>3.9</minRange>
+      <warmupTime>0.5</warmupTime>
+      <soundCast>HolySwordThrow</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>HolyBlade</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <ThingDef ParentName="BaseBullet">
+    <defName>HolyBlade</defName>
+    <label>holy blade</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/Sword_Libera_Projectile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+	  <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>HolyFire_Greater</damageDef>
+	  <damageAmountBase>25</damageAmountBase>
+	  <armorPenetrationBase>0.65</armorPenetrationBase>
+      <speed>65</speed>
+    </projectile>
+  </ThingDef> 
+  
+  <!--=================================== Santa Militor ========================================-->
+  
+  <!-- Spawn PMC Christmas Tree -->
+  
+  <AbilityDef>
+      <defName>SpawnPMCChristmasTree_Militor</defName>
+      <label>spawn christmas tree</label>
+      <description>Spawn a tall mech booster designed as a christmas tree, which buffs nearby mech allies temporarily. The ability will enter a 240 hr. cooldown after use.</description>
+      <iconPath>Things/Misc/Skill_UI/ChristmasTree_UI</iconPath>
+      <cooldownTicksRange>600000</cooldownTicksRange>	
+	  <charges>1</charges>
+      <displayOrder>100</displayOrder>
+      <verbProperties>
+        <verbClass>Verb_CastAbility</verbClass>
+        <range>1.9</range>
+        <warmupTime>0.5</warmupTime>
+	    <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </verbProperties>
+      <comps>
+        <li Class="CompProperties_AbilitySpawn">
+          <thingDef>ChristmasTree_Ethereal</thingDef>
+          <allowOnBuildings>False</allowOnBuildings>
+        </li>
+	    <li Class="CompProperties_AbilityEffecterOnTarget">
+          <effecterDef>Skip_Exit</effecterDef>
+          <maintainForTicks>60</maintainForTicks>
+        </li>
+        <li Class="CompProperties_AbilityFleckOnTarget">
+          <fleckDefs>
+            <li>PsycastSkipInnerExit</li>
+            <li>PsycastSkipOuterRingExit</li>
+          </fleckDefs>
+          <sound>Psycast_Skip_Exit</sound>
+          <preCastTicks>5</preCastTicks>
+        </li>
+      </comps>
+    </AbilityDef>
+	
+	<ThingDef ParentName="EtherealThingBase">
+    <defName>ChristmasTree_Ethereal</defName>
+    <label>christmas tree</label>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <category>PsychicEmitter</category>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/ThingDefs_Buildings/ChristmasTree</texPath>
+	  <drawSize>(4, 4)</drawSize>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>10</glowRadius>
+        <glowColor>(217,217,208,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>10</heatPerSecond>
+        <heatPushMaxTemperature>20</heatPushMaxTemperature>
+      </li>
+      <li Class="CompProperties_DestroyAfterDelay">
+        <delayTicks>7000</delayTicks>
+      </li>
+	  <li Class="CompProperties_ThrownFleckEmitter">
+        <fleck>HolyAuraLensFlare</fleck>
+        <offsetMin>(-0.3,0,-0.7)</offsetMin>
+        <offsetMax>(0.3,0,-0.7)</offsetMax>
+        <emissionInterval>90</emissionInterval>
+        <scale>1~1.1</scale>
+        <colorA>(0.42, 0.6, 0.57, 0.9)</colorA>
+        <colorB>(0.42, 0.6, 0.57, 0.9)</colorB>
+      </li>
+	  <li Class="CompProperties_CauseHediff_AoE">
+        <range>5.0</range>
+        <onlyTargetMechs>true</onlyTargetMechs>
+        <hediff>ChristmasTreeBoost</hediff>
+        <activeSound>MechBooster_Working</activeSound>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- Spawn Christmas Double Turret -->
+  
+  <AbilityDef>
+      <defName>SpawnPMCChristmasDoubleTurret_Militor</defName>
+      <label>spawn christmas double turret</label>
+      <description>Spawns two permanent dual-barreled turrets, though it requires electricity to run. The user will have a maximum of 4 charges before the ability enters a 120 hr. cooldown.</description>
+      <iconPath>Things/Misc/Skill_UI/ChristmasTurret_UI</iconPath>
+      <cooldownTicksRange>300000</cooldownTicksRange>	
+	  <charges>4</charges>
+      <displayOrder>100</displayOrder>
+      <verbProperties>
+        <verbClass>Verb_CastAbility</verbClass>
+        <range>1.9</range>
+        <warmupTime>0.5</warmupTime>
+	    <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </verbProperties>
+      <comps>
+        <li Class="EccentricMilitors.CompProperties_AbilitySpawnFriendlyStructures">
+          <thingDef>Turret_DualBarreledChristmasTurret</thingDef>
+          <allowOnBuildings>False</allowOnBuildings>
+        </li>
+	    <li Class="CompProperties_AbilityEffecterOnTarget">
+          <effecterDef>Skip_Exit</effecterDef>
+          <maintainForTicks>60</maintainForTicks>
+        </li>
+        <li Class="CompProperties_AbilityFleckOnTarget">
+          <fleckDefs>
+            <li>PsycastSkipInnerExit</li>
+            <li>PsycastSkipOuterRingExit</li>
+          </fleckDefs>
+          <sound>Psycast_Skip_Exit</sound>
+          <preCastTicks>5</preCastTicks>
+        </li>
+      </comps>
+    </AbilityDef>
+	
+  <ThingDef ParentName="BuildingBase">
+    <defName>Turret_DualBarreledChristmasTurret</defName>
+    <label>dual-barrelled christmas turret</label>
+    <description>Military-grade auto turret spawned by the santa militor.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/ThingDefs_Buildings/ChristmasTurret_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.27,0.25,0.27)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+	<minifiedDef>MinifiedThing</minifiedDef>
+	<thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Mass>8</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>240</wickTicks>
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+      </li>
+	  <!--<li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>80</basePowerConsumption>
+      </li>-->
+	  <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter><thingDefs><li>Steel</li></thingDefs></fuelFilter>
+        <fuelCapacity>60</fuelCapacity>       <!-- 30 bursts -->
+        <fuelMultiplier>0.75</fuelMultiplier> <!-- 1.333 steel per burst, 80 per full rearm -->
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <building>
+      <combatPower>75</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Gun_DualBarrelledTurret</turretGunDef>
+	  <expandHomeArea>false</expandHomeArea>
+      <turretBurstCooldownTime>4.8</turretBurstCooldownTime>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <designationHotKey>Misc2</designationHotKey>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Gun_DualBarrelledTurret</defName>
+    <label>dual-barrelled gun</label>
+    <description>A dual-barrelled gun that was meant to be placed on top of a turret base.</description>
+    <graphicData>
+      <texPath>Things/ThingDefs_Buildings/ChristmasTurret_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.77</AccuracyTouch>
+      <AccuracyShort>0.70</AccuracyShort>
+      <AccuracyMedium>0.45</AccuracyMedium>
+      <AccuracyLong>0.24</AccuracyLong>
+      <RangedWeapon_Cooldown>4.8</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>15</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>Bullet_DualBarrelledTurret</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>28.9</range>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <burstShotCount>6</burstShotCount>
+        <soundCast>DualTurret_Shot</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+      </li>
+    </verbs>
+  </ThingDef>
+  
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_DualBarrelledTurret</defName>
+    <label>pulse bullet</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/Projectile_Santa_Pellet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+	  <drawSize>(0.75, 2)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <speed>70</speed>
+	  <extraDamages>
+		<li>
+			<def>Flame</def>
+			<amount>12</amount>
+			<chance>0.5</chance>
+		</li>
+	  </extraDamages>
+    </projectile>
+  </ThingDef>
+  
+  <!-- Santa Grenade Launcher -->
+  
+  <AbilityDef>
+    <defName>JollyLauncher_Militor</defName>
+    <label>jolly launcher</label>
+    <description>Spread joy to your enemies by blasting them into the afterlife. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/ChristmasGrenade_UI</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+	  <forcedMissRadius>1.0</forcedMissRadius>
+	  <minRange>3.9</minRange>
+      <warmupTime>0.5</warmupTime>
+      <soundCast>InfernoCannon_Fire</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>JollyProj</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <ThingDef ParentName="BaseBullet">
+    <defName>JollyProj</defName>
+    <label>Grenade warhead</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/ChristmasGrenade_Projectile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+	  <damageAmountBase>150</damageAmountBase>
+	  <armorPenetrationBase>0.65</armorPenetrationBase>
+	  <explosionRadius>5.9</explosionRadius>
+      <speed>65</speed>
+    </projectile>
+  </ThingDef>
+  
+  <!-- Deploy Present Mine -->
+  
+  <AbilityDef>
+    <defName>DeployPresentMines_Militor</defName>
+    <label>deploy land mines</label>
+    <description>Deploy permanent military-grade present mines. The user will have a maximum of 20 charges before the ability enters a 360 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/SummonMinePresent_UI</iconPath>
+    <cooldownTicksRange>900000</cooldownTicksRange>	
+	<charges>20</charges>
+    <displayOrder>100</displayOrder>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>2.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="EccentricMilitors.CompProperties_AbilitySpawnFriendlyStructures">
+        <thingDef>PresentMine</thingDef>
+        <allowOnBuildings>False</allowOnBuildings>
+      </li>
+	  <li Class="CompProperties_AbilityEffecterOnTarget">
+        <effecterDef>Skip_Exit</effecterDef>
+        <maintainForTicks>60</maintainForTicks>
+        <scale>0.80</scale>
+      </li>
+	  <li Class="CompProperties_AbilityFleckOnTarget">
+		<fleckDefs>
+		  <li>PsycastSkipInnerExit</li>
+          <li>PsycastSkipOuterRingExit</li>
+        </fleckDefs>
+		<scale>0.80</scale>
+        <sound>Psycast_Skip_Exit</sound>
+        <preCastTicks>5</preCastTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <ThingDef Name="PresentMineBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>EccentricMilitors.Building_FactionTrapExplosive</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <damageData>
+        <rect>(0.1,0,0.8,0.3)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconOffset>(0,-0.14)</uiIconOffset>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <stealable>false</stealable>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <uiOrder>40</uiOrder>
+	<minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <statBases>
+      <Mass>2</Mass>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>-4</Beauty>
+      <TrapSpringChance>1.0</TrapSpringChance>
+    </statBases>
+    <building>
+      <isTrap>true</isTrap>
+      <trapPeacefulWildAnimalsSpringChanceFactor>0.25</trapPeacefulWildAnimalsSpringChanceFactor>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_NeverAdjacentTrap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PresentMineBase">
+    <defName>PresentMine</defName>
+    <label>present mine</label>
+    <description>A military-grade high explosive trap that was disguised as a christmas present.</description>
+    <graphicData>
+      <texPath>Things/ThingDefs_Buildings/Presents</texPath>
+	  <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <designationHotKey>Misc7</designationHotKey>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <startWickHitPointsPercent>0.2</startWickHitPointsPercent>
+        <wickTicks>15</wickTicks>
+        <startWickOnDamageTaken>
+          <li>Bullet</li>
+          <li>Arrow</li>
+          <li>ArrowHighVelocity</li>
+        </startWickOnDamageTaken>
+      </li>
+    </comps>
+    <specialDisplayRadius>3.9</specialDisplayRadius>
+  </ThingDef>
+  
+  <!--=================================== Joris Militor ========================================-->
+  
+  <!-- I like build base -->
+  
+  <AbilityDef>
+    <defName>ILikeBuildBase_Militor</defName>
+    <label>I like build base</label>
+    <description>Temporarily raise the user's global work speed, allowing them to finish their building task faster. The skill will enter a 24 hr. cooldown after use.</description>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <iconPath>Things/Misc/Skill_UI/BuildBase_UI</iconPath>
+    <showPsycastEffects>False</showPsycastEffects>
+	<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <charges>1</charges>
+	<statBases>
+	  <Ability_Duration>1000</Ability_Duration>
+    </statBases>
+    <verbProperties>
+	  <verbClass>Verb_CastAbilityTouch</verbClass>
+	  <drawAimPie>False</drawAimPie>
+	  <range>-1</range>
+      <warmupTime>0.1</warmupTime>
+	  <targetable>false</targetable>
+	  <soundCast>PsychicInsanityLanceCast</soundCast>
+	  <targetParams>
+		 <canTargetSelf>true</canTargetSelf>
+	  </targetParams>
+    </verbProperties>
+    <comps>
+	   <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>ILikeBuildBasez</hediffDef>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+	
+	<!--=================================== Bocchi The Militor ========================================-->
+	
+	<!-- Inspiration -->
+  
+  <AbilityDef>
+    <defName>Inspiration_Militor</defName>
+    <label>inspiration</label>
+    <description>Inspire neary allies with the power of rock. The ability enters a 48 hr. cooldown after use.</description>
+    <iconPath>Things/Misc/Skill_UI/Bocchi_Inspire_UI</iconPath>
+    <charges>1</charges>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+	<statBases>
+	  <Ability_Duration>800</Ability_Duration>
+	  <Ability_EffectRadius>2.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>30.9</range>
+      <warmupTime>0.5</warmupTime>
+	  <soundCast>Cast_BocchiInspire</soundCast>
+	  <targetParams>
+        <canTargetSelf>True</canTargetSelf>
+        <canTargetAnimals>True</canTargetAnimals>
+        <canTargetItems>True</canTargetItems>
+		<canTargetPawns>true</canTargetPawns>
+		<canTargetLocations>True</canTargetLocations>
+		<onlyTargetPsychicSensitive>true</onlyTargetPsychicSensitive>
+        <neverTargetIncapacitated>true</neverTargetIncapacitated>
+		<canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+	  <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>Inspiration</hediffDef>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>BocchiTheSlug</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>BocchiTheSlug</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <solidTime>0.4</solidTime>
+    <growthRate>0.9</growthRate>
+    <graphicData>
+      <texPath>Things/Misc/Skill_UI/Bocchi_Inspire_UI</texPath>
+      <drawSize>(3, 3)</drawSize>
+    </graphicData>
+  </FleckDef> 
+	
+  <!--=================================== Desperado Militor ========================================-->
+
+  <AbilityDef>
+		<defName>SummonWeapon_SuperLMG</defName>
+		<label>Summon Weapon: Super LMG</label>
+		<description>Summon a full auto light machinegun in your mechanical hands. The ability will enter a cooldown for a few hours before it can be used.\n\nHAHA BBRRRRTTTTT!!!!</description>
+		<jobDef>CastAbilityOnThing</jobDef>
+		<!--<aiCanUse>true</aiCanUse>-->
+        <cooldownTicksRange>7500</cooldownTicksRange>
+		<targetRequired>False</targetRequired>
+		<canUseAoeToGetTargets>False</canUseAoeToGetTargets>
+		<iconPath>Things/Misc/Skill_UI/SummonLMG_UI</iconPath>
+		<stunTargetWhileCasting>True</stunTargetWhileCasting>
+		<showPsycastEffects>False</showPsycastEffects>
+		<displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+		<hotKey>Misc12</hotKey>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>0</warmupTime>
+			<range>-1</range>
+			<drawAimPie>False</drawAimPie>
+			<requireLineOfSight>False</requireLineOfSight>
+			<soundCast>Cast_Desperado</soundCast>
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetHumans>false</canTargetHumans>
+				<canTargetMechs>false</canTargetMechs>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="BM_WeaponSummon.CompProperties_SummonWeapon">
+				<weapon>Gun_SuperLMG</weapon>
+			</li>
+			<li Class="CompProperties_AbilityFleckOnTarget">
+                <fleckDef>ActivatorCountdownFlash</fleckDef>
+            </li>
+		</comps>
+	</AbilityDef>
+
+    <!-- Throw Dynamite -->
+  
+  <AbilityDef>
+    <defName>ThrowDynamite_Militor</defName>
+    <label>Throw dynamite</label>
+    <description>Throw a stick of dynamite. The user will gain a maximum number of 3 charges before the ability enters a 24 hr. cooldown.</description>
+    <iconPath>Things/Misc/Skill_UI/ThrowDynamite_UI</iconPath>
+    <charges>3</charges>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <displayOrder>100</displayOrder>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15.9</range>
+	  <minRange>3.9</minRange>
+      <warmupTime>0.5</warmupTime>
+	  <forcedMissRadius>1.0</forcedMissRadius>
+      <soundCast>Cast_Dynamite</soundCast>
+	  <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+		<canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>DynamiteProj</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>DynamiteProj</defName>
+    <label>dynamite</label>
+    <graphicData>
+      <texPath>Things/Misc/Projectiles/Dynamite_Proj</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+	<thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+	  <explosionDelay>100</explosionDelay>
+	  <explosionRadius>3.9</explosionRadius>
+	  <arcHeightFactor>4</arcHeightFactor>
+      <shadowSize>0.4</shadowSize>
+      <speed>12</speed>
+    </projectile>
+  </ThingDef>
+
+  <!--=================================== Priest Militor ========================================-->
+  
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Blessing_Fleck</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <solidTime>0.4</solidTime>
+    <growthRate>0.9</growthRate>
+    <graphicData>
+      <texPath>Things/Misc/Flecks/Aura_Fleck</texPath>
+      <drawSize>(1, 1)</drawSize>
+	  <shaderType>MoteGlow</shaderType>
+    </graphicData>
+  </FleckDef> 
+  
+  <AbilityDef>
+    <defName>BlessingOfFirstAid</defName>
+    <label>blessing of first aid</label>
+    <description>Grant a wounded target with a powerful miracle that immediately mend their wounds and increase their healing rate. The user will gain a maximum number of 10 charges before the ability enters a 24 hr. cooldown.</description>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <iconPath>Things/Misc/Skill_UI/BlessingOfFirstAid_UI</iconPath>
+	<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <charges>10</charges>
+	<statBases>
+    </statBases>
+    <verbProperties>
+	  <verbClass>Verb_CastAbilityTouch</verbClass>
+	  <range>1</range>
+      <warmupTime>1</warmupTime>
+	  <soundCast>Cast_Blessing</soundCast>
+	  <targetParams>
+		<canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+	  </targetParams>
+    </verbProperties>
+    <comps>
+	   <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>FirstAidBlessing</hediffDef>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+	  <li Class="CompProperties_AbilityCoagulate">
+        <tendQualityRange>0.8~1.5</tendQualityRange>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>Blessing_Fleck</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>BlessingOfRegeneration</defName>
+    <label>blessing of regeneration</label>
+    <description>Grant a wounded target with a powerful miracle that immediately regenerate fatal wounds. The user will gain a maximum number of 3 charges before the ability enters a 120 hr. cooldown.</description>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <iconPath>Things/Misc/Skill_UI/BlessingOfRegeneration_UI</iconPath>
+	<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <charges>3</charges>
+	<statBases>
+	  <Ability_Duration>10</Ability_Duration>
+    </statBases>
+    <verbProperties>
+	  <verbClass>Verb_CastAbilityTouch</verbClass>
+	  <range>1</range>
+      <warmupTime>1</warmupTime>
+	  <soundCast>Cast_Blessing</soundCast>
+	  <targetParams>
+		<canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+	  </targetParams>
+    </verbProperties>
+    <comps>
+	   <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>RegenerationBlessing</hediffDef>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>Blessing_Fleck</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>BlessingOfImmunity</defName>
+    <label>blessing of immunity</label>
+    <description>Grant an afflicted patient an increased immunity against diseases. The user will gain a maximum number of 10 charges before the ability enters a 24 hr. cooldown.</description>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <iconPath>Things/Misc/Skill_UI/BlessingOfGoodHealth_UI</iconPath>
+	<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <charges>3</charges>
+	<statBases>
+    </statBases>
+    <verbProperties>
+	  <verbClass>Verb_CastAbilityTouch</verbClass>
+	  <range>1</range>
+      <warmupTime>1</warmupTime>
+	  <soundCast>Cast_Blessing</soundCast>
+	  <targetParams>
+		<canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+	  </targetParams>
+    </verbProperties>
+    <comps>
+	   <li Class = "CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>ImmunityBlessing</hediffDef>
+        <applicableToMechs>False</applicableToMechs>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>Blessing_Fleck</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>  
+
+</Defs>
