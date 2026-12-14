@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+	<!-- stardust bracelets -->
+	<IncidentDef>
+		<defName>RotR_MeteorShower</defName>
+		<label>meteor shower</label>
+		<targetTags>
+			<li>Map_PlayerHome</li>
+		</targetTags>
+		<workerClass>RomanceOnTheRim.IncidentWorker_MeteorShower</workerClass>
+		<questScriptDef>RotR_Quest_MeteorShower</questScriptDef>
+		<category>Special</category>
+		<baseChance>0.05</baseChance>
+		<earliestDay>30</earliestDay>
+		<requireColonistsPresent>true</requireColonistsPresent>
+		<layerWhitelist>
+			<li>Surface</li>
+		</layerWhitelist>
+	</IncidentDef>
+
+	<QuestScriptDef>
+		<defName>RotR_Quest_MeteorShower</defName>
+		<autoAccept>true</autoAccept>
+		<defaultHidden>false</defaultHidden>
+		<isRootSpecial>true</isRootSpecial>
+		<sendAvailableLetter>true</sendAvailableLetter>
+		<questNameRules>
+			<rulesStrings>
+				<li>questName->Meteor Shower</li>
+			</rulesStrings>
+		</questNameRules>
+		<questDescriptionRules>
+			<rulesStrings>
+				<li>questDescription->You witness a spectacular meteor shower blazing across the sky. Several meteors slam into a nearby site, carving smoking impact craters—perhaps we can find something useful there.</li>
+			</rulesStrings>
+		</questDescriptionRules>
+		<root Class="RomanceOnTheRim.QuestNode_Root_MeteorShower">
+			<worldObjectDef>RotR_MeteoriteImpactSite</worldObjectDef>
+			<minDistanceFromColony>1</minDistanceFromColony>
+			<maxDistanceFromColony>3</maxDistanceFromColony>
+			<timeoutTicks>30000~60000</timeoutTicks>
+		</root>
+	</QuestScriptDef>
+    
+	<DutyDef>
+		<defName>RotR_Duty_StealBracelet</defName>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+		<thinkNode Class="ThinkNode_Priority">
+			<subNodes>
+				<li Class="JobGiver_TakeCombatEnhancingDrug"/>
+				<li Class="ThinkNode_Subtree">
+					<treeDef>Abilities_Aggressive</treeDef>
+				</li>
+				<li Class="JobGiver_AIFightEnemies">
+					<targetAcquireRadius>65</targetAcquireRadius>
+					<targetKeepRadius>72</targetKeepRadius>
+				</li>
+				<li Class="JobGiver_AIGotoNearestHostile"/>
+				<li Class="RomanceOnTheRim.JobGiver_StealBracelet"/>
+			</subNodes>
+		</thinkNode>
+		<constantThinkNode Class="ThinkNode_ConditionalCanPickupOpportunisticWeapon">
+			<subNodes>
+				<li Class="JobGiver_PickUpOpportunisticWeapon"/>
+			</subNodes>
+		</constantThinkNode>
+	</DutyDef>
+    
+</Defs>
