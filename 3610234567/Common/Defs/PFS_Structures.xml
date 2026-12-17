@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--ドア共通事項。必要材料を削って、建築タブ、並び順を指定し、研究項目を追加-->
+  <ThingDef ParentName="BuildingBase" Name="PFSDoorBase" Abstract="True">
+    <thingClass>Building_Door</thingClass>
+    <category>Building</category>
+    <altitudeLayer>DoorMoveable</altitudeLayer>
+    <fillPercent>1</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <!--
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+      <li>Stony</li>
+    </stuffCategories>
+-->
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <useStuffTerrainAffordance>true</useStuffTerrainAffordance>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <blockWind>true</blockWind>
+    <uiOrder>13010</uiOrder>
+    <holdsRoof>true</holdsRoof>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <blockLight>true</blockLight>
+    <drawerType>RealtimeOnly</drawerType>
+    <forceMoveItemsBeforeConstruction>true</forceMoveItemsBeforeConstruction>
+    <building>
+      <isInert>true</isInert>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <soundDoorOpenPowered>Door_OpenPowered</soundDoorOpenPowered>
+      <soundDoorClosePowered>Door_ClosePowered</soundDoorClosePowered>
+      <soundDoorOpenManual>Door_OpenManual</soundDoorOpenManual>
+      <soundDoorCloseManual>Door_CloseManual</soundDoorCloseManual>
+      <blueprintClass>Blueprint_Door</blueprintClass>
+      <blueprintGraphicData>
+        <texPath>Things/Building/Door/Door_Blueprint</texPath>
+      </blueprintGraphicData>
+      <ai_chillDestination>false</ai_chillDestination>
+      <paintable>false</paintable>
+      <canExchangeVacuum>true</canExchangeVacuum>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable">
+        <allowNonPlayer>true</allowNonPlayer>
+      </li>
+    </comps>
+    <replaceTags>
+      <li>Door</li>
+    </replaceTags>
+    <placeWorkers>
+      <li>PlaceWorker_DoorLearnOpeningSpeed</li>
+    </placeWorkers>
+    <designationCategory>PonpecoFurniture</designationCategory>
+    <researchPrerequisites>
+      <li>PFS_ResearchProject</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+
+  <!--錆びたドア。建築必要作業量と必要材料が多い代わりにちょっとだけ頑丈-->
+  <ThingDef ParentName="PFSDoorBase">
+    <defName>PFS_SteelDoor</defName>
+    <label>PFS steel door</label>
+    <description>A heavy steel door.\nIts reddish rusted surface evokes the look of an old, well-worn starship, though it doesn’t affect opening speed.\n\nCosts more resources and labor than a standard door, but offers greater durability.</description>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <!--バニラドアの２倍-->
+      <WorkToBuild>1700</WorkToBuild>
+      <!--バニラドアの２倍-->
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/PFSDoor/PFS_SteelDoor_Mover</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <damageData>
+        <!--  no damage marks because they don't move with the door  -->
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/PFSDoor/PFS_SteelDoor_MenuIcon</uiIconPath>
+    <costList>
+      <Steel>50</Steel>
+      <!--バニラドアの２倍-->
+    </costList>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+    <designationHotKey>Misc1</designationHotKey>
+    <building>
+    <isAirtight>true</isAirtight>
+    </building>
+  </ThingDef>
+
+
+
+  <ThingDef ParentName="PFSDoorBase">
+    <defName>PFS_AutodoorB</defName>
+    <label>PFS autodoorB</label>
+    <description>A metallic autodoor.\nIts yellow-and-black stripes lend the atmosphere of a quarantine block or research facility.\n\nMostly paintable. Functions the same as a vanilla autodoor.</description>
+    <statBases>
+      <WorkToBuild>1100</WorkToBuild>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/PFSDoor/PFS_AutodoorB_Mover</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+      <drawSize>(1.15)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/PFSDoor/PFS_AutodoorB_MenuIcon</uiIconPath>
+    <stuffCategories Inherit="False">
+      <li>Metallic</li>
+    </stuffCategories>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <costStuffCount>25</costStuffCount>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+        <!--
+        <powerUpgrades>
+      <li>
+        <researchProject>ColoredLights</researchProject>
+        <factor>0.5</factor>
+      </li>
+      </powerUpgrades>
+-->
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <!--      <li Class="CompProperties_Styleable" />-->
+    </comps>
+    <designationHotKey>Misc2</designationHotKey>
+    <researchPrerequisites>
+      <li>Autodoors</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+     <paintable>true</paintable>
+      <isStuffableAirtight>true</isStuffableAirtight>
+    </building>
+  </ThingDef>
+
+
+  <ThingDef ParentName="PFSDoorBase">
+    <defName>PFS_AutodoorC</defName>
+    <label>PFS autodoorC</label>
+    <description>A white metallic autodoor.\nNumber markings and bold black-and-white striping give it a sleek, cyber-industrial vibe.\n\nNot paintable. Functions the same as a vanilla autodoor.</description>
+    <statBases>
+      <WorkToBuild>1100</WorkToBuild>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/PFSDoor/PFS_AutodoorC_Mover</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+      <drawSize>(1.15)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/PFSDoor/PFS_AutodoorC_MenuIcon</uiIconPath>
+    <stuffCategories Inherit="False">
+      <li>Metallic</li>
+    </stuffCategories>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <costStuffCount>25</costStuffCount>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+        <!--
+        <powerUpgrades>
+      <li>
+        <researchProject>ColoredLights</researchProject>
+        <factor>0.5</factor>
+      </li>
+      </powerUpgrades>
+-->
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <!--      <li Class="CompProperties_Styleable" />-->
+    </comps>
+    <designationHotKey>Misc2</designationHotKey>
+    <researchPrerequisites>
+      <li>Autodoors</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <isStuffableAirtight>true</isStuffableAirtight>
+    </building>
+  </ThingDef>
+  
+  
+  <ThingDef ParentName="PFSDoorBase">
+    <defName>PFS_HoloGlassAutodoor</defName>
+    <label>PFS Holo Glass Autodoor</label>
+    <description>A pale blue, translucent automatic door. Made of plasteel, it seems sturdier than it looks. Room numbers and decorations are faintly visible.\n\nIt lights up a very small area, but requires additional power.</description>
+    <statBases>
+     <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Building/PFSDoor/PFS_Autodoor_Mover</texPath>
+<!--テクスチャ名はホログラスと入れていないので注意-->
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/PFSDoor/PFS_Autodoor_MenuIcon</uiIconPath>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>55</basePowerConsumption>
+        <!--
+        <powerUpgrades>
+      <li>
+        <researchProject>ColoredLights</researchProject>
+        <factor>0.5</factor>
+      </li>
+      </powerUpgrades>
+-->
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <!--      <li Class="CompProperties_Styleable" />-->
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(129,193,248,0)</glowColor>
+        <colorPickerEnabled>false</colorPickerEnabled>
+        <darklightToggle>true</darklightToggle>
+      </li>
+    </comps>
+    <designationHotKey>Misc2</designationHotKey>
+    <researchPrerequisites>
+      <li>Autodoors</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <isAirtight>true</isAirtight>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_GlowRadius</li>
+    </placeWorkers>
+    <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
+  </ThingDef>
+
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PFS_ColumnA</defName>
+    <label>PFS Column A</label>
+    <description>A column capable of supporting roofs.\nA small accent area can be recolored to add a point of color.</description>
+    <graphicData>
+      <drawSize>(1.7)</drawSize>
+      <drawOffset>(0,0,0.4)</drawOffset>
+      <texPath>Things/Building/PFSFurniture/PFS_Column/PFS_Column</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <shadowData>
+        <volume>(0.3, 0.5, 0.3)</volume>
+        <offset>(0,0,-0.23)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+    </graphicData>
+    <uiOrder>13040</uiOrder>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>40</pathCost>
+    <uiIconScale>0.8</uiIconScale>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>750</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>5</Beauty>
+      <StyleDominance MayRequire="Ludeon.RimWorld.Ideology">10</StyleDominance>
+    </statBases>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <holdsRoof>true</holdsRoof>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <fertility>0</fertility>
+    <specialDisplayRadius>6.9</specialDisplayRadius> <!-- must be kept in sync with roof hold-up radius -->
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <paintable>true</paintable>
+    </building>
+    <designationCategory>PonpecoFurniture</designationCategory>
+    <researchPrerequisites>
+      <li>PFS_ResearchProject</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PFS_ColumnB</defName>
+    <label>PFS column B</label>
+    <description>A column capable of supporting roofs.\nWhen supplied with power, it provides light within a very small area.</description>
+    <graphicData>
+      <texPath>Things/Building/PFSFurniture/PFS_Column/PFS_ColumnB</texPath>
+      <drawSize>(1.7)</drawSize>
+      <drawOffset>(0,0,0.4)</drawOffset>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <shadowData>
+        <volume>(0.3, 0.5, 0.3)</volume>
+        <offset>(0,0,-0.23)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+    </graphicData>
+    <uiOrder>13040</uiOrder>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>40</pathCost>
+    <uiIconScale>0.8</uiIconScale>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>750</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>5</Beauty>
+      <StyleDominance MayRequire="Ludeon.RimWorld.Ideology">10</StyleDominance>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <holdsRoof>true</holdsRoof>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <fertility>0</fertility>
+    <specialDisplayRadius>6.9</specialDisplayRadius> <!-- must be kept in sync with roof hold-up radius -->
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <!--      <paintable>true</paintable>-->
+    </building>
+
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>5</basePowerConsumption>
+        <powerUpgrades>
+      <li>
+        <researchProject>ColoredLights</researchProject>
+        <factor>0.5</factor>
+      </li>
+      </powerUpgrades>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(129,193,248,0)</glowColor>
+        <colorPickerEnabled>false</colorPickerEnabled>
+        <darklightToggle>true</darklightToggle>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <designationCategory>PonpecoFurniture</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+      <li>PFS_ResearchProject</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PFS_ColumnC</defName>
+    <label>PFS column C</label>
+    <description>A column capable of supporting roofs.\nWhen supplied with power, it provides light within a very small area.</description>
+    <graphicData>
+      <texPath>Things/Building/PFSFurniture/PFS_Column/PFS_ColumnC</texPath>
+      <drawSize>(1.7)</drawSize>
+      <drawOffset>(0,0,0.4)</drawOffset>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <renderQueue>2901</renderQueue>
+      <shadowData>
+        <volume>(0.3, 0.5, 0.3)</volume>
+        <offset>(0,0,-0.23)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+    </graphicData>
+    <uiOrder>13040</uiOrder>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>40</pathCost>
+    <uiIconScale>0.8</uiIconScale>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>750</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>5</Beauty>
+      <StyleDominance MayRequire="Ludeon.RimWorld.Ideology">10</StyleDominance>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <holdsRoof>true</holdsRoof>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <fertility>0</fertility>
+    <specialDisplayRadius>6.9</specialDisplayRadius> <!-- must be kept in sync with roof hold-up radius -->
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+      <!--      <paintable>true</paintable>-->
+    </building>
+
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>5</basePowerConsumption>
+        <powerUpgrades>
+      <li>
+        <researchProject>ColoredLights</researchProject>
+        <factor>0.5</factor>
+      </li>
+      </powerUpgrades>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(190,208,190,0)</glowColor>
+        <colorPickerEnabled>false</colorPickerEnabled>
+        <darklightToggle>true</darklightToggle>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <designationCategory>PonpecoFurniture</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+      <li>PFS_ResearchProject</li>
+    </researchPrerequisites>
+  </ThingDef>
+  
+  
+
+</Defs>

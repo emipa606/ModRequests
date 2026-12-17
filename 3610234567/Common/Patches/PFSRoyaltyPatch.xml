@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--ロイヤリティの貴族部屋の必要建築物、柱をPFS柱でも条件満たせるようにするパッチ-->
+<!--Utility Columnsさんのパッチをそのまま参考にさせていただきました。この場を借りてお礼申し上げます-->
+<!--https://steamcommunity.com/sharedfiles/filedetails/?id=2013476665-->
+
+
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Royalty</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/RoyalTitleDef[defName="Knight"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>Defs/RoyalTitleDef[defName="Knight"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+            <value>
+        <li Class="RoomRequirement_ThingAnyOfCount">
+          <things>
+        <li>Column</li>
+        </things>
+        <count>2</count>
+        </li>
+        </value>
+    </match>
+    </li>
+    <li Class="PatchOperationConditional">
+      <xpath>Defs/RoyalTitleDef[defName="Praetor" or defName="Baron"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+      <match Class="PatchOperationReplace">
+        <xpath>Defs/RoyalTitleDef[defName="Praetor" or defName="Baron"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Column</li>
+    </things>
+    <count>4</count>
+    </li>
+    </value>
+    </match>
+    </li>
+    <li Class="PatchOperationConditional">
+      <xpath>Defs/RoyalTitleDef[defName="Count" or @Name="BaseEmpireTitleNPC"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+      <match Class="PatchOperationReplace">
+        <xpath>Defs/RoyalTitleDef[defName="Count" or @Name="BaseEmpireTitleNPC"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Column</li>
+    </things>
+    <count>6</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+    <li Class="PatchOperationInsert" MayRequire="Ludeon.RimWorld.Royalty">
+      <xpath>Defs/RoyalTitleDef/throneRoomRequirements//li[@Class='RoomRequirement_ThingAnyOfCount']/things/li[text()="Column"]</xpath>
+      <order>Append</order>
+      <value>
+    <li>PFS_ColumnA</li>
+    <li>PFS_ColumnB</li>
+    <li>PFS_ColumnC</li>
+    </value>
+    </li>
+
+    </operations>
+    </match>
+  </Operation>
+
+
+
+
+
+
+
+  <!--ダブルベッド、タンス、エンドテーブルなどが爵位部屋要件を満たせるように、リストに追加する-->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Royalty</li>
+    </mods>
+    <!--ロイヤリティあるんやったら-->
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <!--ダブルベッドを指定していて、なおかつPFSダブルベッドを指定していない場合のみAdd -->
+        <li Class="PatchOperationAdd">
+          <xpath>
+            Defs/RoyalTitleDef
+            /bedroomRequirements
+            /li[@Class="RoomRequirement_ThingAnyOf"]
+            /things[
+            li[text()="DoubleBed"]
+            and not(li[text()="PFS_DoubleBed"])
+            ]
+          </xpath>
+          <value>
+        <li>PFS_DoubleBed</li>
+        </value>
+        </li>
+
+        <!--ダブルベッドBも -->
+        <li Class="PatchOperationAdd">
+          <xpath>
+            Defs/RoyalTitleDef
+            /bedroomRequirements
+            /li[@Class="RoomRequirement_ThingAnyOf"]
+            /things[
+            li[text()="DoubleBed"]
+            and not(li[text()="PFS_DoubleBedB"])
+            ]
+          </xpath>
+          <value>
+        <li>PFS_DoubleBedB</li>
+        </value>
+        </li>
+
+        <!--豪華なベッドも -->
+        <li Class="PatchOperationAdd">
+          <xpath>
+            Defs/RoyalTitleDef
+            /bedroomRequirements
+            /li[@Class="RoomRequirement_ThingAnyOf"]
+            /things[
+            li[text()="RoyalBed"]
+            and not(li[text()="PFS_RoyalBed"])
+            ]
+          </xpath>
+          <value>
+        <li>PFS_RoyalBed</li>
+        </value>
+        </li>
+
+        <!--同じ要領でエンドテーブルも-->
+        <!--まず、RoomRequirement_ThingをRoomRequirement_ThingAnyOfへ置換（EndTable 専用） 単体指定からand指定になってない場合のみReplaceする。-->
+        <li Class="PatchOperationConditional">
+          <xpath>
+            Defs/RoyalTitleDef
+            /bedroomRequirements
+            /li[@Class="RoomRequirement_Thing"
+            and count(thingDef)=1
+            and thingDef[text()="EndTable"]]
+          </xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>
+              Defs/RoyalTitleDef
+              /bedroomRequirements
+              /li[@Class="RoomRequirement_Thing"
+              and count(thingDef)=1
+              and thingDef[text()="EndTable"]]
+            </xpath>
+            <value>
+        <li Class="RoomRequirement_ThingAnyOf">
+          <things>
+        <li>EndTable</li>
+        </things>
+        </li>
+        </value>
+    </match>
+    </li>
+
+
+    <!--AnyOfにPFS_EndTableを追加（未追加の場合のみやで） -->
+    <li Class="PatchOperationAdd">
+      <xpath>
+        Defs/RoyalTitleDef
+        /bedroomRequirements
+        /li[@Class="RoomRequirement_ThingAnyOf"]
+        /things[li[text()="EndTable"]
+        and not(li[text()="PFS_EndTable"])
+        ]
+      </xpath>
+      <value>
+    <li>PFS_EndTable</li>
+    </value>
+    </li>
+
+
+    <!--同じ要領でドレッサーABも -->
+    <!--まず、単体指定からand指定になってない場合のみReplaceする。RoomRequirement_ThingをRoomRequirement_ThingAnyOfへ置換（Dresser 専用） -->
+    <li Class="PatchOperationConditional">
+      <xpath>
+        Defs/RoyalTitleDef
+        /bedroomRequirements
+        /li[@Class="RoomRequirement_Thing"
+        and count(thingDef)=1
+        and thingDef[text()="Dresser"]]
+      </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath>
+          Defs/RoyalTitleDef
+          /bedroomRequirements
+          /li[@Class="RoomRequirement_Thing"
+          and count(thingDef)=1
+          and thingDef[text()="Dresser"]]
+        </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOf">
+      <things>
+    <li>Dresser</li>
+    </things>
+    </li>
+    </value>
+    </match>
+    </li>
+
+
+
+    <li Class="PatchOperationAdd">
+      <xpath>
+        Defs/RoyalTitleDef
+        /bedroomRequirements
+        /li[@Class="RoomRequirement_ThingAnyOf"]
+        /things[li[text()="Dresser"]
+        and not(li[text()="PFS_DresserA"])
+        and not(li[text()="PFS_DresserB"])
+        ]
+      </xpath>
+      <value>
+    <li>PFS_DresserA</li>
+    <li>PFS_DresserB</li>
+    </value>
+    </li>
+
+
+
+    <!--    同じ要領でホログラスパネルもドレープとしてカウントされるように-->
+    <!--    しかしドレープの場合、ThingCountをThingAnyOfCountにReplaceしたいとき、子の<count>まで置き換えてしまう。<count>1</count>のときは<count>1</count>用、<count>2</count>のときは<count>2</count>用、それぞれ別のパッチを当てる-->
+
+    <li Class="PatchOperationConditional">
+      <!-- <count>1</count>用-->
+      <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="1"] ] </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="1"] ] </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Drape</li>
+    <li>PFS_HoloGlassPanel</li>
+    </things>
+    <count>1</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+    <!--<count>2</count>用-->
+    <li Class="PatchOperationConditional">
+      <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="2"] ] </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="2"] ] </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Drape</li>
+    <li>PFS_HoloGlassPanel</li>
+    </things>
+    <count>2</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+    <!--<count>3</count>用-->
+    <li Class="PatchOperationConditional">
+      <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="3"] ] </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="3"] ] </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Drape</li>
+    <li>PFS_HoloGlassPanel</li>
+    </things>
+    <count>3</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+    <!--<count>4</count>用-->
+    <li Class="PatchOperationConditional">
+      <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="4"] ] </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="4"] ] </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Drape</li>
+    <li>PFS_HoloGlassPanel</li>
+    </things>
+    <count>4</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+    <!--<count>5</count>用-->
+    <li Class="PatchOperationConditional">
+      <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="5"] ] </xpath>
+      <match Class="PatchOperationReplace">
+        <xpath> Defs/RoyalTitleDef //li[ @Class="RoomRequirement_ThingCount" and thingDef[text()="Drape"] and count[text()="5"] ] </xpath>
+        <value>
+    <li Class="RoomRequirement_ThingAnyOfCount">
+      <things>
+    <li>Drape</li>
+    <li>PFS_HoloGlassPanel</li>
+    </things>
+    <count>5</count>
+    </li>
+    </value>
+    </match>
+    </li>
+
+
+    <!--すでに ThingAnyOfCount なら Panel だけ追加-->
+    <li Class="PatchOperationConditional">
+      <xpath>
+        Defs/RoyalTitleDef//li[
+        @Class="RoomRequirement_ThingAnyOfCount"
+        and things/li[text()="Drape"]
+        and not(things/li[text()="PFS_HoloGlassPanel"])
+        ]/things
+      </xpath>
+
+      <match Class="PatchOperationAdd">
+        <xpath>
+          Defs/RoyalTitleDef//li[
+          @Class="RoomRequirement_ThingAnyOfCount"
+          and things/li[text()="Drape"]
+          and not(things/li[text()="PFS_HoloGlassPanel"])
+          ]/things
+        </xpath>
+        <value>
+    <li>PFS_HoloGlassPanel</li>
+    </value>
+    </match>
+    </li>
+
+
+    </operations>
+    </match>
+  </Operation>
+
+
+</Patch>

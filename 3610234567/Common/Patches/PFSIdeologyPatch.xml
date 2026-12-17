@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+<!--イデオロギーの儀式部屋必要建築物、柱をPFS柱でも条件満たせるようにするパッチ-->
+<!--Utility Columnsさんのパッチをそのまま参考にさせていただきました。-->
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>
+            Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+          <match Class="PatchOperationReplace">
+            <xpath>
+              Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements//li[@Class="RoomRequirement_ThingCount"][thingDef="Column"]</xpath>
+            <value>
+        <li Class="RoomRequirement_ThingAnyOfCount">
+          <things>
+        <li>Column</li>
+        </things>
+        <count>4</count>
+        </li>
+        </value>
+    </match>
+    </li>
+
+    <li Class="PatchOperationInsert" MayRequire="Ludeon.RimWorld.Ideology">
+      <xpath>
+        Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements//li[@Class='RoomRequirement_ThingAnyOfCount']/things/li[text()="Column"]</xpath>
+      <order>Append</order>
+      <value>
+    <li>PFS_ColumnA</li>
+    <li>PFS_ColumnB</li>
+    <li>PFS_ColumnC</li>
+    </value>
+    </li>
+    </operations>
+    </match>
+  </Operation>
+
+
+
+</Patch>
