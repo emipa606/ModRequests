@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef Name="LTF_MindcontrolBenchBase" ParentName="BenchBase" Abstract="True">
+		
+		<thingClass>Building_WorkTable</thingClass>
+
+		<drawerType>MapMeshAndRealTime</drawerType>
+
+		<graphicData>
+			<texPath>Things/Building/MindcontrolBench/MindcontrolBench</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(3.5,1.5)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<surfaceType>Item</surfaceType>
+		<rotatable>false</rotatable>
+
+		<size>(3,1)</size>
+		
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1</fillPercent>
+		<useHitPoints>True</useHitPoints>
+		<statBases>
+			<WorkToBuild>12000</WorkToBuild>
+			<MaxHitPoints>180</MaxHitPoints>
+			<Flammability>1.1</Flammability>
+			<Cleanliness>.1</Cleanliness>
+			<Mass>70</Mass>
+		</statBases>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		
+		<designationCategory>Security</designationCategory>
+		<!-- <specialDisplayRadius>35</specialDisplayRadius> -->
+		
+		<passability>Impassable</passability>
+		<canOverlapZones>false</canOverlapZones>
+		
+		<hasInteractionCell>True</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		
+		<tickerType>Normal</tickerType>
+		
+		<thingCategories>
+			<li>BuildingsSecurity</li>
+		</thingCategories>
+
+		<resourcesFractionWhenDeconstructed>.3</resourcesFractionWhenDeconstructed>
+
+		<costStuffCount>100</costStuffCount>
+		<stuffCategories>
+			<li>Metallic</li>
+			<li>Woody</li>
+			<li>Stony</li>
+		</stuffCategories>
+
+		<comps>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="CompProperties_Forbiddable"/>
+			<li Class="CompProperties_Flickable"/>
+			<li>
+				<compClass>CompQuality</compClass>
+			</li>
+			
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>350</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(138,43,226,0)</glowColor>
+			</li>
+
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>4.9</explosiveRadius>
+				<explosiveDamageType>Bomb</explosiveDamageType>
+			</li>
+			
+			<!-- Allows to target something -->
+			<li Class="CompProperties_Targetable">
+				<compClass>CompTargetable_SinglePawn</compClass>
+				<!-- Should filter out mechanoids -->
+				<psychicSensitiveTargetsOnly>true</psychicSensitiveTargetsOnly>
+				<nonDownedPawnOnly>true</nonDownedPawnOnly>
+				
+				<fleckOnTarget>PsycastPsychicEffect</fleckOnTarget>
+				<fleckOnUsed>PsycastAreaEffect</fleckOnUsed>
+				<fleckOnUsedScale>10</fleckOnUsedScale>
+
+			</li>
+			<!-- Associates object to effects -->
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>Register victim</useLabel>
+			</li>
+			<!-- masterMind effect -->
+			<li Class="CompProperties_UseEffect">
+				<compClass>LTF_MindControl.CompUseEffect_LTF_MindcontrolRegister</compClass>
+			</li>
+			<!-- target effect -->
+			<li>
+				<compClass>LTF_MindControl.CompTargetEffect_LTF_MindcontrolRegister</compClass>
+			</li>
+			
+		</comps>
+		
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+		
+	</ThingDef>
+	
+	<ThingDef Name="LTF_MindcontrolBench" ParentName="LTF_MindcontrolBenchBase">
+		<defName>LTF_T1MindcontrolBench</defName>
+		<label>MindBench-T1</label>
+			
+		<description>A work station meant to mind control living beings.
+
+Allows to :
+- take control for a short time over an outlander.
+- make an animal go manhunter.
+
+Howto:
+First, right click the bench with a colonist to register a victim.
+Secondly, a warden assigned colonist(the mastermind) will have to mind mine behind the bench until the green bar is filled, and the work is done. A green orb will appear on the right of the bench once it's done.
+Finally, by left clicking the bench, you will see the available capacities that you can inflict upon the victim.
+Enjoy.
+
+Mastermind:
+To be a good mastermind, your colonist needs social, research and/or medical skills.
+
+Downsides:
+Each time you use the bench, thoughts are applied to both the victim and the mastermind. The mastermind may have a twisted enough mind to take proud of his crime, but there is still a chance that he will be empathetic towards his victim.
+Sometimes, your crimes wont be witnessed by the victim faction, but most of the times, you will get a goodwill malus. The more wealthy your victim is, the more chances you will have to get caught.</description>
+
+		<graphicData>
+			<texPath>Things/Building/MindcontrolBench/MindcontrolBench</texPath>
+		</graphicData>
+		
+		<costList>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<PsychoidLeaves>15</PsychoidLeaves>
+			<SmokeleafLeaves>15</SmokeleafLeaves>
+			<Uranium>20</Uranium>
+			<Steel>90</Steel>
+			<Meat_Human>100</Meat_Human>
+			<Meat_Megaspider>50</Meat_Megaspider>
+		</costList>
+
+		
+		<comps>
+			<!-- Main -->
+			<li Class="LTF_MindControl.CompProperties_LTF_MindControl">
+				<compClass>LTF_MindControl.Comp_LTF_MindControl</compClass>
+				<benchTier>1</benchTier>
+				<baseRadius>20</baseRadius>
+				<buildingQualityRadiusFactor>.08</buildingQualityRadiusFactor>
+			</li>
+		</comps>
+		
+		<researchPrerequisites><li>LTF_Research_T1Mindcontrol</li></researchPrerequisites>
+	</ThingDef>
+	
+	
+	<!-- T2 bench -->
+	<ThingDef Name="LTF_T2MindcontrolBench" ParentName="LTF_MindcontrolBenchBase">
+			<defName>LTF_T2MindcontrolBench</defName>
+			<label>MindBench-T2</label>
+			
+			<description>A tier 2 work station meant to mind control living beings.
+
+Allows to :
+- take control over an outlander for a longer time and apply T2 frenzy.
+- make an animal go manhunter and apply frenzy.
+- drive an outlander crazy.
+
+T2 Frenzy buffs move speed, manipulation, melee DPS by 15% and reduces incoming damage by 15%.
+All the T1 mindbench options are also available.
+
+Howto:
+First, right click the bench with a colonist to register a victim.
+Secondly, a warden assigned colonist(the mastermind) will have to mind mine behind the bench until the green bar is filled, and the work is done. A green orb will appear on the right of the bench once it's done.
+Finally, by left clicking the bench, you will see the available capacities that you can inflict upon the victim.
+Enjoy.
+
+Mastermind:
+To be a good mastermind, your colonist needs social, research and/or medical skills.
+
+Downsides:
+Each time you use the bench, thoughts are applied to both the victim and the mastermind. The mastermind may have a twisted enough mind to take proud of his crime, but there is still a chance that he will be empathetic towards his victim.
+Sometimes, your crimes wont be witnessed by the victim faction, but most of the times, you will get a goodwill malus. The more wealthy your victim is, the more chances you will have to get caught.</description>
+
+			<graphicData>
+				<texPath>Things/Building/MindcontrolBench/MindcontrolBenchT2</texPath>
+			</graphicData>
+			
+			<costList>
+				<ComponentIndustrial>4</ComponentIndustrial>
+				<PsychoidLeaves>25</PsychoidLeaves>
+				<SmokeleafLeaves>25</SmokeleafLeaves>
+				<Uranium>25</Uranium>
+				<Steel>120</Steel>
+				<Heart>1</Heart>
+				<Meat_Human>50</Meat_Human>
+				<Meat_Megaspider>50</Meat_Megaspider>
+			</costList>
+
+			<comps>
+				<!-- Main -->
+				<li Class="LTF_MindControl.CompProperties_LTF_MindControl">
+					<compClass>LTF_MindControl.Comp_LTF_MindControl</compClass>
+					<benchTier>2</benchTier>
+					<baseRadius>25</baseRadius>
+					<buildingQualityRadiusFactor>.07</buildingQualityRadiusFactor>
+				</li>
+			</comps>
+			<!-- Todo : create T2 research -->
+			<researchPrerequisites><li>LTF_Research_T2Mindcontrol</li></researchPrerequisites>
+			
+	</ThingDef>
+	
+	<!-- T3 bench -->
+	<ThingDef Name="LTF_T3MindcontrolBench" ParentName="LTF_MindcontrolBenchBase">
+			<defName>LTF_T3MindcontrolBench</defName>
+			<label>MindBench-T3</label>
+			
+			<description>A tier 3 work station meant to mind control living beings.
+
+Allows to :
+- take control over an outlander for even longer and apply T3 frenzy.
+- make an animal go manhunter for even longer and apply T3 frenzy.
+- confuse an outlander and reduce some of his statistics.
+
+T3 Frenzy buffs move speed, manipulation, melee DPS by 30% and reduces incoming damage by 30%.
+All the T1 and T2 mindbench options are also available.
+
+Howto:
+First, right click the bench with a colonist to register a victim.
+Secondly, a warden assigned colonist(the mastermind) will have to mind mine behind the bench until the green bar is filled, and the work is done. A green orb will appear on the right of the bench once it's done.
+Finally, by left clicking the bench, you will see the available capacities that you can inflict upon the victim.
+Enjoy.
+
+Mastermind:
+To be a good mastermind, your colonist needs social, research and/or medical skills.
+
+Downsides:
+Each time you use the bench, thoughts are applied to both the victim and the mastermind. The mastermind may have a twisted enough mind to take proud of his crime, but there is still a chance that he will be empathetic towards his victim.
+Sometimes, your crimes wont be witnessed by the victim faction, but most of the times, you will get a goodwill malus. The more wealthy your victim is, the more chances you will have to get caught.</description>
+
+			<graphicData>
+				<texPath>Things/Building/MindcontrolBench/MindcontrolBenchT3</texPath>
+			</graphicData>
+			
+			<costList>
+				<ComponentIndustrial>4</ComponentIndustrial>
+				<PsychoidLeaves>35</PsychoidLeaves>
+				<SmokeleafLeaves>35</SmokeleafLeaves>
+				<Uranium>30</Uranium>
+				<Steel>150</Steel>
+				<AIPersonaCore>1</AIPersonaCore>
+				<Heart>1</Heart>
+				<Meat_Human>100</Meat_Human>
+				<Meat_Megaspider>70</Meat_Megaspider>
+			</costList>
+			
+			<comps>
+				<!-- Main -->
+				<li Class="LTF_MindControl.CompProperties_LTF_MindControl">
+					<compClass>LTF_MindControl.Comp_LTF_MindControl</compClass>
+					<benchTier>3</benchTier>
+					<baseRadius>30</baseRadius>
+					<buildingQualityRadiusFactor>.06</buildingQualityRadiusFactor>
+				</li>
+			</comps>
+			<!-- Todo : create T3 research -->
+			<researchPrerequisites><li>LTF_Research_T3Mindcontrol</li></researchPrerequisites>
+			
+	</ThingDef>
+
+</Defs>
