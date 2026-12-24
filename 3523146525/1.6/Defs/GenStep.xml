@@ -1,0 +1,168 @@
+<Defs>
+    <SitePartDef ParentName="SpaceSiteBase">
+    <defName>Opportunity_AbandonedMechanitorPlatform</defName>
+    <description>An abandoned orbital platform containing valuable mechanitor resources.</description>
+    <expandingIconTexture>Site/MechanitorPlatform</expandingIconTexture>
+    <tags>
+      <li>Opportunity_AbandonedMechanitorPlatform</li>
+    </tags>
+    <minMapSize>(200, 0, 200)</minMapSize>
+    <copyQuestName>true</copyQuestName>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+  </SitePartDef>
+  
+  <GenStepDef>
+    <defName>Opportunity_AbandonedMechanitorPlatform</defName>
+    <linkWithSite>Opportunity_AbandonedMechanitorPlatform</linkWithSite>
+    <order>200</order>
+    <genStep Class="GenStep_OrbitalPlatform">
+      <factionDef>AncientsHostile</factionDef>
+      <platformTerrain>OrbitalPlatform</platformTerrain>
+      <layoutDef>SpaceMechanitor</layoutDef>
+      <orbitalDebrisDef>Mechanoid</orbitalDebrisDef>
+      <temperature>20</temperature>
+      <exteriorPrefabs>
+        <CrashedShuttle>0~1</CrashedShuttle>
+        <BaricadeTurret>2~5</BaricadeTurret>
+      </exteriorPrefabs>
+    </genStep>
+  </GenStepDef>
+
+  <QuestScriptDef>
+    <defName>OpportunitySite_AbandonedMechanitorPlatform</defName>
+    <randomlySelectable>false</randomlySelectable>
+    <givenBy>
+      <li>OrbitalScanner</li>
+    </givenBy>
+    <rootSelectionWeight>1</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>true</autoAccept>
+    <questAvailableLetterTextIsDescription>true</questAvailableLetterTextIsDescription>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName(p=3)->[ancientPlatAdj] [mechAdj] [platform]</li>
+        <li>questName->[PlaceOutlander] [mechAdj] [platform]</li>
+        <li>questName->[mechAdj] [platform] [greekLetter]</li>
+        <li>questName->[platAdj] [mechAdj] [platform] [RomanNumeral]</li>
+
+        <li>mechAdj -> mechanitor</li>
+
+        <li>ancientPlatAdj->abandoned</li>
+        <li>ancientPlatAdj->ancient</li>
+        <li>ancientPlatAdj->[platAdj]</li>
+
+        <li>platAdj->starlight</li>
+        <li>platAdj->nebula</li>
+        <li>platAdj->horizon</li>
+        <li>platAdj->eclipse</li>
+        <li>platAdj->zenith</li>
+        <li>platAdj->aurora</li>
+        <li>platAdj->corona</li>
+        <li>platAdj->nova</li>
+        <li>platAdj->eon</li>
+        <li>platAdj->solace</li>
+        <li>platAdj->lumina</li>
+        <li>platAdj->ion</li>
+        <li>platAdj->astralis</li>
+        
+        <li>platAdj->apollo</li>
+        <li>platAdj->ares</li>
+        <li>platAdj->hades</li>
+        <li>platAdj->ajax</li>
+        <li>platAdj->eos</li>
+        <li>platAdj->eros</li>
+        <li>platAdj->chronos</li>
+        <li>platAdj->zephyrus</li>
+        <li>platAdj->argos</li>
+        <li>platAdj->orion</li>
+        <li>platAdj->hermes</li>
+        <li>platAdj->atlas</li>
+        <li>platAdj->helios</li>
+        <li>platAdj->hephaestus</li>
+        <li>platAdj->talos</li>
+
+        <li>platAdj->vanguard</li>
+        <li>platAdj->aegis</li>
+        <li>platAdj->halcyon</li>
+        <li>platAdj->skyforge</li>
+        <li>platAdj->titan</li>
+
+        <li>platform(p=2)->station</li>
+        <li>platform->platform</li>
+        <li>platform->orbital platform</li>
+        <li>platform->orbital hub</li>
+        <li>platform(p=0.5)->skygate</li>
+        <li>platform(p=0.5)->spacedock</li>
+        <li>platform(p=0.5)->gateway</li>
+
+        <li>greekLetter->alpha</li>
+        <li>greekLetter->beta</li>
+        <li>greekLetter->theta</li>
+        <li>greekLetter->delta</li>
+        <li>greekLetter->zeta</li>
+        <li>greekLetter->sigma</li>
+        <li>greekLetter->omega</li>
+
+        <li>PlaceOutlander(p=3)->[SylE][place_end]</li>
+        <li>PlaceOutlander->[SylE][SylE][place_end]</li>
+      </rulesStrings>
+      <rulesFiles>
+        <li>place_end->WordParts/PlaceEndings</li>
+      </rulesFiles>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[discoveryMethod] the location of an abandoned orbital mechanitor platform. You don't detect any signs of life. However electronic signals are detected.\n\nYou can break in to obtain the loot inside, but the platform has defense systems. Do not come unprepared the mechanoids will not let it go without a fight.\n\nYou can travel to orbital locations using gravships, shuttles, or transport pods.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_IsSet">
+          <name>discoveryMethod</name>
+          <elseNode Class="QuestNode_RandomNode">
+            <nodes>
+              <li Class="QuestNode_Set">
+                <name>discoveryMethod</name>
+                <value>You have discovered</value>
+              </li>
+            </nodes>
+          </elseNode>
+        </li>
+        
+        <li Class="QuestNode_Root_Site">
+          <layerWhitelist>
+            <li>Orbit</li>
+          </layerWhitelist>
+          <canBeSpace>true</canBeSpace>
+          <sitePartDef>Opportunity_AbandonedMechanitorPlatform</sitePartDef>
+          <worldObjectDef>ClaimableSpaceSite</worldObjectDef>
+          <distanceFromColonyRange>1~3</distanceFromColonyRange> <!-- distance is in on the orbital layer tiles -->
+        </li>
+
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(45,60)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label TKey="LetterLabelQuestExpired">Quest expired: [resolvedQuestName]</label>
+                <text TKey="LetterTextQuestExpired">Intercepted communications indicate the platform has been claimed by others. The quest [resolvedQuestName] has expired.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>
