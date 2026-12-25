@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- =================== Sigmar Faith =================== -->
+
+	<SickAbilityUserAI.AbilityUserAIProfileDef  ParentName="RH_TET_Faith_SigmarAI">
+		<defName>RH_TET_Faith_SigmarFaithAbilityAI</defName>
+		<matchingTraits>
+			<li>RH_TET_SigmarTrait</li>
+		</matchingTraits>
+		<abilities>
+			<li>RH_TET_Sigmar_ThunderboltAI</li>
+			<li>RH_TET_Sigmar_CometAI</li>
+			<li>RH_TET_Sigmar_ShieldAI</li>
+		</abilities>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+	
+	<SickAbilityUserAI.AbilityUserAIProfileDef  Name="RH_TET_Faith_SigmarAI" Abstract="True">
+		<compAbilityUserClass>TheEndTimes_Magic.CompFaithUser</compAbilityUserClass>
+		<decisionTree>
+			<subNodes>
+				<!-- Not in combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<invert>true</invert>
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+							<tags>
+								<li>SigmarShield</li>
+							</tags>
+						</li>
+					</subNodes>
+				</li>
+				<!-- In combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_HasEnemyTarget">
+							<subNodes>
+								<li Class="TheEndTimes_Magic.AbilityDecisionConditionalNode_EnemyTargetIsBuilding">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>45.0</maxDistance>
+											<minDistance>20.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SigmarComet</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using ranged weapon -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingRangedWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>45.0</maxDistance>
+											<minDistance>10.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SigmarThunderbolt</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SigmarComet</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using melee weapon, agressive ability use. -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingMeleeWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>45.0</maxDistance>
+											<minDistance>10.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SigmarComet</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SigmarThunderbolt</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+							</subNodes>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</decisionTree>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+	
+	<SickAbilityUserAI.AbilityAIDef Name="RH_TET_Faith_BaseFaithAbilityAI" Abstract="True">
+		<maxRange>50.0</maxRange>
+		<tags>
+			<li>RH_TET_FaithAI</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Sigmar_ThunderboltAI</defName>
+		<ability>RH_TET_Sigmar_Thunderbolt</ability>
+		<power>65.0</power>
+		<maxRange>45.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>SigmarThunderbolt</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Sigmar_CometAI</defName>
+		<ability>RH_TET_Sigmar_Comet</ability>
+		<power>85.0</power>
+		<maxRange>40.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>SigmarComet</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Sigmar_ShieldAI</defName>
+		<ability>RH_TET_Sigmar_Shield</ability>
+		<power>35.0</power>
+		<maxRange>25.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>SigmarShield</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+
+	<!-- =================== Ulric Faith =================== -->
+
+	<SickAbilityUserAI.AbilityUserAIProfileDef  ParentName="RH_TET_Faith_UlricAI">
+		<defName>RH_TET_Faith_UlricFaithAbilityAI</defName>
+		<matchingTraits>
+			<li>RH_TET_UlricTrait</li>
+		</matchingTraits>
+		<abilities>
+			<li>RH_TET_Ulric_WolfAI</li>
+			<li>RH_TET_Ulric_WarhammerAI</li>
+		</abilities>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+	
+	<SickAbilityUserAI.AbilityUserAIProfileDef  Name="RH_TET_Faith_UlricAI" Abstract="True">
+		<compAbilityUserClass>TheEndTimes_Magic.CompFaithUser</compAbilityUserClass>
+		<decisionTree>
+			<subNodes>
+				<!-- In combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_HasEnemyTarget">
+							<subNodes>
+								<li Class="TheEndTimes_Magic.AbilityDecisionConditionalNode_EnemyTargetIsBuilding">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>30.0</maxDistance>
+											<minDistance>15.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>UlricWarhammer</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using ranged weapon -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingRangedWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>30.0</maxDistance>
+											<minDistance>15.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>UlricWolf</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>UlricWarhammer</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using melee weapon, agressive ability use. -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingMeleeWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>30.0</maxDistance>
+											<minDistance>15.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>UlricWolf</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>UlricWarhammer</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+							</subNodes>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</decisionTree>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Ulric_WarhammerAI</defName>
+		<ability>RH_TET_Ulric_Warhammer</ability>
+		<power>40.0</power>
+		<maxRange>45.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>UlricWolf</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Ulric_WolfAI</defName>
+		<ability>RH_TET_Ulric_Wolf</ability>
+		<power>60.0</power>
+		<maxRange>30.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>UlricWarhammer</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+
+	<!-- =================== Shallya Faith =================== -->
+
+	<SickAbilityUserAI.AbilityUserAIProfileDef  ParentName="RH_TET_Faith_ShallyaAI">
+		<defName>RH_TET_Faith_ShallyaFaithAbilityAI</defName>
+		<matchingTraits>
+			<li>RH_TET_ShallyaTrait</li>
+		</matchingTraits>
+		<abilities>
+			<li>RH_TET_Shallya_FortuneAI</li>
+			<li>RH_TET_Shallya_LightAI</li>
+		</abilities>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+
+	<SickAbilityUserAI.AbilityUserAIProfileDef  Name="RH_TET_Faith_ShallyaAI" Abstract="True">
+		<compAbilityUserClass>TheEndTimes_Magic.CompFaithUser</compAbilityUserClass>
+		<decisionTree>
+			<subNodes>
+				<!-- Not in combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<invert>true</invert>
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_CasterHealth">
+							<maxHealth>.8</maxHealth>
+							<subNodes>
+								<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+									<tags>
+										<li>ShallyaShallyaFortune</li>
+										<li>ShallyaLight</li>
+									</tags>
+								</li>
+							</subNodes>
+						</li>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_CasterHealth">
+							<maxHealth>.5</maxHealth>
+							<subNodes>
+								<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+									<tags>
+										<li>ShallyaFortune</li>
+										<li>ShallyaShallyaFortune</li>
+									</tags>
+								</li>
+							</subNodes>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</decisionTree>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Shallya_LightAI</defName>
+		<ability>RH_TET_Shallya_Light</ability>
+		<power>25.0</power>
+		<maxRange>10.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>ShallyaLight</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Faith_BaseFaithAbilityAI">
+		<defName>RH_TET_Shallya_FortuneAI</defName>
+		<ability>RH_TET_Shallya_Fortune</ability>
+		<power>50.0</power>
+		<maxRange>0.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>ShallyaFortune</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+</Defs>

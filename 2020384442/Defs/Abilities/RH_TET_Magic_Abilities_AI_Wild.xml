@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- =================== Wild Magic =================== -->
+
+	<SickAbilityUserAI.AbilityUserAIProfileDef  ParentName="RH_TET_Magic_WildWizardAI">
+		<defName>RH_TET_Magic_WildWizardAbilityAI</defName>
+		<matchingTraits>
+			<li>RH_TET_LoreOfWildTrait</li>
+		</matchingTraits>
+		<abilities>
+			<li>RH_TET_WildBrayScream_MageAI</li>
+			<li>RH_TET_WildBrayScream_WizardAI</li>
+			<li>RH_TET_WildBrayScream_WarlockAI</li>
+			<li>RH_TET_WildBrayScream_MasterAI</li>
+
+			<li>RH_TET_WildSavageDominion_MageAI</li>
+			<li>RH_TET_WildSavageDominion_WizardAI</li>
+			<li>RH_TET_WildSavageDominion_WarlockAI</li>
+			<li>RH_TET_WildSavageDominion_MasterAI</li>
+			
+			<li>RH_TET_WildMantleGhorok_MageAI</li>
+			<li>RH_TET_WildMantleGhorok_WizardAI</li>
+			<li>RH_TET_WildMantleGhorok_WarlockAI</li>
+			<li>RH_TET_WildMantleGhorok_MasterAI</li>
+			
+			<li>RH_TET_WildDevolve_MageAI</li>
+			<li>RH_TET_WildDevolve_WizardAI</li>
+			<li>RH_TET_WildDevolve_WarlockAI</li>
+			<li>RH_TET_WildDevolve_MasterAI</li>
+			
+			<li>RH_TET_WildBestialSurge_MageAI</li>
+			<li>RH_TET_WildBestialSurge_WizardAI</li>
+			<li>RH_TET_WildBestialSurge_WarlockAI</li>
+			<li>RH_TET_WildBestialSurge_MasterAI</li>
+		</abilities>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+	
+	<SickAbilityUserAI.AbilityUserAIProfileDef  Name="RH_TET_Magic_WildWizardAI" Abstract="True">
+		<compAbilityUserClass>TheEndTimes_Magic.CompMagicUser</compAbilityUserClass>
+		<decisionTree>
+			<subNodes>
+				<!-- Not in combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<invert>true</invert>
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_CasterHealth">
+							<subNodes>
+								<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+									<tags>
+										<li>Mantle</li>
+									</tags>
+								</li>
+							</subNodes>
+						</li>
+						<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+							<tags>
+								<li>Surge</li>
+							</tags>
+						</li>
+						<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+							<tags>
+								<li>Mantle</li>
+							</tags>
+						</li>
+					</subNodes>
+				</li>
+				<!-- In combat -->
+				<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_InCombat">
+					<subNodes>
+						<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_HasEnemyTarget">
+							<subNodes>
+								<li Class="TheEndTimes_Magic.AbilityDecisionConditionalNode_EnemyTargetIsBuilding">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>10.0</maxDistance>
+											<minDistance>5.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>BrayScream</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using ranged weapon -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingRangedWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>32.0</maxDistance>
+											<minDistance>10.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>Devolve</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>15.0</maxDistance>
+											<minDistance>5.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SavageDominion</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>Devolve</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>10.0</maxDistance>
+											<minDistance>5.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>BrayScream</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SavageDominion</li>
+													</tags>
+												</li>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>Devolve</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+								<!-- Using melee weapon, agressive ability use. -->
+								<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_UsingMeleeWeapon">
+									<subNodes>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>10.0</maxDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>BrayScream</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>15.0</maxDistance>
+											<minDistance>5.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>SavageDominion</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+										<li Class="SickAbilityUserAI.AbilityDecisionConditionalNode_EnemyTargetDistance">
+											<maxDistance>32.0</maxDistance>
+											<minDistance>5.0</minDistance>
+											<subNodes>
+												<li Class="SickAbilityUserAI.AbilityDecisionNode_PickAbilityWithMatchingTags">
+													<tags>
+														<li>Devolve</li>
+													</tags>
+												</li>
+											</subNodes>
+										</li>
+									</subNodes>
+								</li>
+							</subNodes>
+						</li>
+					</subNodes>
+				</li>
+			</subNodes>
+		</decisionTree>
+	</SickAbilityUserAI.AbilityUserAIProfileDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBrayScream_MageAI</defName>
+		<ability>RH_TET_WildBrayScream_Mage</ability>
+		<power>33.0</power>
+		<needSeeingTarget>true</needSeeingTarget>
+		<maxRange>10.0</maxRange>
+		<tags>
+			<li>BrayScream</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBrayScream_WizardAI</defName>
+		<ability>RH_TET_WildBrayScream_Wizard</ability>
+		<power>33.0</power>
+		<needSeeingTarget>true</needSeeingTarget>
+		<maxRange>10.0</maxRange>
+		<tags>
+			<li>BrayScream</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBrayScream_WarlockAI</defName>
+		<ability>RH_TET_WildBrayScream_Warlock</ability>
+		<power>33.0</power>
+		<needSeeingTarget>true</needSeeingTarget>
+		<maxRange>10.0</maxRange>
+		<tags>
+			<li>BrayScream</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBrayScream_MasterAI</defName>
+		<ability>RH_TET_WildBrayScream_Master</ability>
+		<power>33.0</power>
+		<needSeeingTarget>true</needSeeingTarget>
+		<maxRange>10.0</maxRange>
+		<tags>
+			<li>BrayScream</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildSavageDominion_MageAI</defName>
+		<ability>RH_TET_WildSavageDominion_Mage</ability>
+		<power>35.0</power>
+		<maxRange>15.0</maxRange>
+		<needSeeingTarget>true</needSeeingTarget>
+		<tags>
+			<li>SavageDominion</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildSavageDominion_WizardAI</defName>
+		<ability>RH_TET_WildSavageDominion_Wizard</ability>
+		<power>35.0</power>
+		<maxRange>15.0</maxRange>
+		<needSeeingTarget>true</needSeeingTarget>
+		<tags>
+			<li>SavageDominion</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildSavageDominion_WarlockAI</defName>
+		<ability>RH_TET_WildSavageDominion_Warlock</ability>
+		<power>35.0</power>
+		<maxRange>15.0</maxRange>
+		<needSeeingTarget>true</needSeeingTarget>
+		<tags>
+			<li>SavageDominion</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildSavageDominion_MasterAI</defName>
+		<ability>RH_TET_WildSavageDominion_Master</ability>
+		<power>35.0</power>
+		<maxRange>15.0</maxRange>
+		<needSeeingTarget>true</needSeeingTarget>
+		<tags>
+			<li>SavageDominion</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildMantleGhorok_MageAI</defName>
+		<ability>RH_TET_WildMantleGhorok_Mage</ability>
+		<power>13.0</power>
+		<maxRange>10.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Mantle</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildMantleGhorok_WizardAI</defName>
+		<ability>RH_TET_WildMantleGhorok_Wizard</ability>
+		<power>13.0</power>
+		<maxRange>10.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Mantle</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildMantleGhorok_WarlockAI</defName>
+		<ability>RH_TET_WildMantleGhorok_Warlock</ability>
+		<power>13.0</power>
+		<maxRange>10.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Mantle</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildMantleGhorok_MasterAI</defName>
+		<ability>RH_TET_WildMantleGhorok_Master</ability>
+		<power>13.0</power>
+		<maxRange>10.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Mantle</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildDevolve_MageAI</defName>
+		<ability>RH_TET_WildDevolve_Mage</ability>
+		<power>30.0</power>
+		<maxRange>32.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>Devolve</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildDevolve_WizardAI</defName>
+		<ability>RH_TET_WildDevolve_Wizard</ability>
+		<power>30.0</power>
+		<maxRange>32.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>Devolve</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildDevolve_WarlockAI</defName>
+		<ability>RH_TET_WildDevolve_Warlock</ability>
+		<power>30.0</power>
+		<maxRange>32.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>Devolve</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildDevolve_MasterAI</defName>
+		<ability>RH_TET_WildDevolve_Master</ability>
+		<power>30.0</power>
+		<maxRange>32.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<tags>
+			<li>Devolve</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBestialSurge_MageAI</defName>
+		<ability>RH_TET_WildBestialSurge_Mage</ability>
+		<power>25.0</power>
+		<maxRange>3.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Surge</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBestialSurge_WizardAI</defName>
+		<ability>RH_TET_WildBestialSurge_Wizard</ability>
+		<power>25.0</power>
+		<maxRange>3.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Surge</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBestialSurge_WarlockAI</defName>
+		<ability>RH_TET_WildBestialSurge_Warlock</ability>
+		<power>25.0</power>
+		<maxRange>3.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Surge</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+	<SickAbilityUserAI.AbilityAIDef ParentName="RH_TET_Magic_BaseMagicAbilityAI">
+		<defName>RH_TET_WildBestialSurge_MasterAI</defName>
+		<ability>RH_TET_WildBestialSurge_Master</ability>
+		<power>25.0</power>
+		<maxRange>3.0</maxRange>
+		<needSeeingTarget>false</needSeeingTarget>
+		<usedOnCaster>true</usedOnCaster>
+		<tags>
+			<li>Surge</li>
+		</tags>
+	</SickAbilityUserAI.AbilityAIDef>
+
+</Defs>
