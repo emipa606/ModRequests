@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<QuestScriptDef>
+		<defName>RH_TET_Empire_SigmarHammer</defName>
+		<autoAccept>true</autoAccept>
+		<defaultChallengeRating>4</defaultChallengeRating>
+		<isRootSpecial>true</isRootSpecial>
+		<questNameRules>
+			<rulesStrings>
+				<li>questName->Claim Hammer of Sigmar</li>
+			</rulesStrings>
+		</questNameRules>
+		<questDescriptionRules>
+			<rulesStrings>
+				<li>questDescription->Word has reached you that Ghal Maraz has been returned to the world, and has been found. Unfortunately, that word has reached others as well.\n\nThe warhammer is inside a temple of Sigmar that is not too far away.\n\nMany beastmen have flocked to the location, in order to capture and destroy this most valuable of weapons. They've set up an encampment surrounding the temple, and intend to smash everything at the location to bits. They're working on defeating the magic of the warhammer so that they may breach the temple, and acquire the precious artifact.\n\nThere are many of them! Arm yourselves well, and seek the warhammer. Reclaim it for the glory of Sigmar.\n\nGhal Maraz is sacred. Don't lose it, for it will be needed to accomplish the end game goal of the Empire. This quest can be attempted multiple times without it going away should you fail. However once the warhammer is gained, you're entrusted with its safety.\n\nWith this warhammer a person may stand before an Effigy of Sigmar, and release it's power. This power will destroy all foes in a large radius of the planet. Each Empire settlement must do their part, and unleash this power to save the world from the End Times. Do your part for the glory of the Empire, and the future of mankind!</li>
+			</rulesStrings>
+		</questDescriptionRules>
+		<root Class="QuestNode_Sequence">
+			<nodes>
+				<li Class="QuestNode_QuestUnique">
+					<tag>RH_TET_Empire_SigmarHammer</tag>
+				</li>
+        
+				<li Class="TheEndTimes_Empire.QuestNode_GetSiteTileHammer">
+					<storeAs>tile</storeAs>
+				</li>
+				<li Class="QuestNode_GenerateWorldObject">
+					<def>RH_TET_Empire_SigmarHammerWorldObject</def>
+					<storeAs>hammerSite</storeAs>
+				</li>
+				<li Class="QuestNode_SpawnWorldObjects">
+					<worldObjects>$hammerSite</worldObjects>
+					<tile>$tile</tile>
+				</li>
+
+				<li Class="QuestNode_Signal">
+					<inSignal>site.AllEnemiesDefeated</inSignal>
+				</li>
+		
+				<li Class="QuestNode_End">
+					<inSignal>site.AllEnemiesDefeated</inSignal>
+					<outcome>Success</outcome>
+				</li>
+			</nodes>
+		</root>
+	</QuestScriptDef>
+
+	<IncidentDef ParentName="GiveQuestBase">
+		<defName>RH_TET_Empire_SigmarHammer</defName>
+		<label>Acquire Ghal Maraz</label>
+		<letterLabel>Ghal Maraz</letterLabel>
+		<questScriptDef>RH_TET_Empire_SigmarHammer</questScriptDef>
+		<baseChance>0</baseChance>
+	</IncidentDef>
+
+	<WorldObjectDef>
+		<defName>RH_TET_Empire_SigmarHammerWorldObject</defName>
+		<label>Ghal Maraz Location</label>
+		<description>The location of Sigmar's legendary warhammer Ghal Maraz. The place is lousy with beastmen trying to get the warhammer. They're currently working on dampening the warhammer's magic enough to take it.</description>
+		<worldObjectClass>TheEndTimes_Empire.SigmarHammerSite</worldObjectClass>
+		<texture>World/SigmarHammer</texture>
+		<expandingIcon>true</expandingIcon>
+		<expandingIconTexture>World/SigmarHammer</expandingIconTexture>
+		<expandingIconPriority>50</expandingIconPriority>
+		<comps>
+			<li Class="WorldObjectCompProperties_Abandon"/>
+			<li Class="WorldObjectCompProperties_FormCaravan"/>
+			<li Class="WorldObjectCompProperties_EnterCooldown"/>
+			<li Class="TheEndTimes_Empire.SigmarHammerSiteCompMain"/>
+			<li Class="WorldObjectCompProperties_TimedDetectionRaids"/>
+		</comps>
+		<IncidentTargetTags>
+			<li>Map_Misc</li>
+		</IncidentTargetTags>
+	</WorldObjectDef>
+
+</Defs>
