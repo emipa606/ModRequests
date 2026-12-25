@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  ========================================
+  [DISABLED - WEAPON-BASED APPROACH]
+  ========================================
+  
+  This file contains the WEAPON-based implementation for Hydralisk ranged attacks.
+  Currently DISABLED in favor of the ABILITY-based approach (MUSC_Zerg_Abilities.xml).
+  
+  [현재 상태]
+  - 이 파일은 주석 처리되어 비활성화되어 있습니다.
+  - 히드라리스크는 현재 Ability 방식(MUSC_Ability_HydraliskSpine)을 사용합니다.
+  
+  ========================================
+  [무기 방식으로 전환하려면]
+  [TO USE THIS WEAPON-BASED APPROACH]
+  ========================================
+  
+  1. 이 파일의 주석을 해제하세요 (아래 <Defs> 부분)
+     Uncomment the <Defs> section below
+  
+  2. MUSC_Zerg_Abilities.xml 파일을 비활성화하세요
+     Disable MUSC_Zerg_Abilities.xml
+  
+  3. MUSC_Zerg_Pawns.xml에서 다음 변경:
+     In MUSC_Zerg_Pawns.xml, make these changes:
+     
+     A) <abilities> 섹션 제거:
+        Remove the <abilities> section:
+        <abilities>
+          <li>MUSC_Ability_HydraliskSpine</li>
+        </abilities>
+     
+     B) PawnKindDef에 무기 태그 추가:
+        Add weapon tags to PawnKindDef:
+        <weaponTags>
+          <li>ZergHydraliskGun</li>
+        </weaponTags>
+     
+     C) (선택사항) Race에 ToolUser 설정 확인:
+        (Optional) Ensure Race has ToolUser:
+        <race>
+          <intelligence>ToolUser</intelligence>
+          ...
+        </race>
+  
+  4. Zerg_CombatThink.xml에서 다음 변경:
+     In Zerg_CombatThink.xml, make these changes:
+     
+     A) JobGiver_AIAbilityFight 노드 제거:
+        Remove the JobGiver_AIAbilityFight node:
+        <li Class="JobGiver_AIAbilityFight">
+          <ability>MUSC_Ability_HydraliskSpine</ability>
+        </li>
+     
+     B) JobGiver_AIFightEnemies가 무기를 자동으로 사용합니다
+        JobGiver_AIFightEnemies will automatically use the weapon
+  
+  ========================================
+  [무기 방식 vs Ability 방식 비교]
+  [WEAPON vs ABILITY COMPARISON]
+  ========================================
+  
+  무기 방식 장점:
+  - 바닐라 시스템과 일관성
+  - 무기 드랍/습득 가능 (다른 폰이 사용 가능)
+  - 무기 품질/내구도 시스템 활용 가능
+  
+  무기 방식 단점:
+  - 생체 유닛이 "무기를 들고" 있는 것이 부자연스러움
+  - 무기 장착/해제 로직 필요
+  - 근접 전환 시 무기 교체 복잡
+  
+  Ability 방식 장점 (현재 사용 중):
+  - 생체 능력으로 더 자연스러움
+  - 무기 관리 불필요
+  - 근접/원거리 전환이 유연함
+  - AI 제어가 더 직관적
+  
+  Ability 방식 단점:
+  - 다른 폰이 능력을 "습득"할 수 없음
+  - 바닐라 무기 시스템과 다름
+  
+  ========================================
+-->
+<Defs>
+
+  <!-- DISABLED: Uncomment to use weapon-based approach
+  <ThingDef ParentName="BaseGun">
+    <defName>Gun_HydraliskSpines</defName>
+    <label>hydralisk spines</label>
+    <description>Spines launched from the hydralisk's upper carapace plates. Capable of penetrating armor.</description>
+    <graphicData>
+      <texPath>Things/Projectile/Charge_Small</texPath> 
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>0</Mass>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.85</AccuracyMedium>
+      <AccuracyLong>0.80</AccuracyLong>
+      <RangedWeapon_Cooldown>2.0</RangedWeapon_Cooldown>
+    </statBases>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <weaponTags>
+      <li>ZergHydraliskGun</li>
+    </weaponTags>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>MUSC_Spine</defaultProjectile>
+        <warmupTime>1.0</warmupTime>
+        <range>31</range>
+        <minRange>4.9</minRange>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_NeedleGun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+  -->
+
+  <!-- ========== 감염된 해병 무기: 녹슨 구식 전자기소총 ========== -->
+  <!-- 
+    [Infested Marine's Rusted Charge Rifle]
+    - 구식이고 부식된 전자기 탄 라이플
+    - 버스트 사격 (10발)
+    - 명중률 낮지만 무시 못할 정도
+    - 사거리 11칸 (짧음)
+    - 관통력 0.18
+    - drawSize 활성화: 무기가 화면에 보임
+    
+    감염된 해병: 저그 감염체에 의해 감염된 우주해병들입니다. 한때 메카노이드들과 용맹하게 싸우던 
+    우주해병들은 이제는 저그군락의 노예가 되어 저그군락을 위해 싸웁니다.
+  -->
+  
+  <!-- 커스텀 탄환: 관통력 0.18 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>MUSC_Bullet_CorrodedChargeRifle</defName>
+    <label>corroded charge rifle bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Charge_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>6</damageAmountBase>  <!-- 8차 밸런스: 감염해병 탄 데미지 하향 -->
+      <armorPenetrationBase>0.18</armorPenetrationBase>  <!-- 관통력 -->
+      <stoppingPower>0.5</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+  
+  <ThingDef ParentName="BaseGun">
+    <defName>MUSC_Gun_CorrodedChargeRifle</defName>
+    <label>rusted charge rifle</label>
+    <!-- 한국어 번역: 녹슨 구형 전자기소총 -->
+    <description>A decrepit electromagnetic rifle salvaged from fallen space marines. Heavily corroded and barely functional, it sprays charged projectiles with poor but noticeable accuracy. In the hands of an infested marine, it serves as a crude suppression weapon before they close for the kill.</description>
+    <!-- 한국어 번역: 낡은 구형 전자기 라이플. 한때 우주해병들의 표준 제식장비로 쓰였던 소총으로 내부의 AI가 조준보정을 해줘 강력한 반동을 상쇄해줬지만, 지금은 심하게 부식고 관리되지않아서 무의미한 탄막 형성만 가능한무기입니다. -->
+    <!-- 낡은 전자기 라이플. 심하게 부식되어 거의 작동하지 않지만 무시하기엔 거슬리는 명중률. -->
+    
+    <graphicData>
+      <texPath>Things/Weapon/Zergrifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.9</drawSize>  <!-- 8차 피드백: 무기 가시성 강화 (기존 1.05 대비 약 1.7배) -->
+    </graphicData>
+    
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>3</Mass>
+      <!-- 7차 피드백 반영: 명중률을 형편없게 하향 (제압사격 느낌) -->
+      <AccuracyTouch>0.02</AccuracyTouch>
+      <AccuracyShort>0.02</AccuracyShort>
+      <AccuracyMedium>0.02</AccuracyMedium>
+      <AccuracyLong>0.01</AccuracyLong>
+      <RangedWeapon_Cooldown>3.8</RangedWeapon_Cooldown>  <!-- 바닐라보다 +1.6초 느림 -->
+    </statBases>
+    
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    
+    <weaponTags>
+      <li>MUSC_InfestedMarineGun</li>
+    </weaponTags>
+    
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>MUSC_Bullet_CorrodedChargeRifle</defaultProjectile>  <!-- 커스텀 탄환 -->
+        <warmupTime>0.3</warmupTime>  <!-- 조준은 하되 과도한 선딜은 제거 -->
+        <range>14</range>            <!-- 요청 반영: 사거리 +2 -->
+        <minRange>2.0</minRange>  <!-- 요청 반영: 최소사거리 2칸 -->
+        <burstShotCount>8</burstShotCount>  <!-- 8차 밸런스: 버스트 횟수 너프 -->
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 
+    저그 상시 ThinkTree (살덩이 FleshbeastConstant 참고)
+    Lord 지시를 상시 실행하여 공격 명령 즉시 반영
+  -->
+  <ThinkTreeDef>
+    <defName>Zerg_SimpleThinkConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- Despawned -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+
+        <li Class="ThinkNode_ConditionalCanDoLordJobNow">
+          <subNodes>
+            <!-- 전투(폰/구조물 교전) 중에는 Constant LordDuty 개입을 막아
+                 "때리다 복귀" 왕복을 줄인다. -->
+            <li Class="MUSC_Zerg.ThinkNode_ConditionalNoHostileNearby">
+              <radius>45</radius>
+              <subNodes>
+                <!-- Lord directives (비전투 시) -->
+                <li Class="ThinkNode_Subtree">
+                  <treeDef>LordDutyConstant</treeDef>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- 
+    저그 메인 ThinkTree (살덩이 Fleshbeast 참고)
+    핵심: 극도로 공격적, 도망 안 함, 건물도 공격
+  -->
+  <ThinkTreeDef>
+    <defName>Zerg_SimpleThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- Downed -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <!-- 불 반응 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <!-- 치명적 정신상태 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <!-- Do a queued job -->
+        <li Class="ThinkNode_QueuedJob" />
+
+        <!-- 비치명적 정신상태 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 근접 경로가 아군으로 막히면 측면 재배치/대체 타겟 전환 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergEmergencyMelee" />
+
+        <!-- 전투 타겟 우선순위 강제 포커스 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <!-- 전투: 적 탐색 반경 축소 (맵 끝 어그로 방지) -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>30</targetAcquireRadius>
+          <targetKeepRadius>36</targetKeepRadius>
+        </li>
+
+        <!-- 납치 우선순위 상향: 쓰러진 인간형을 먼저 군락으로 운반 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+        <!-- 브루들링 전용: 다운된 적대 flesh 직접 감염 -->
+        <li Class="MUSC_Zerg.JobGiver_BroodlingInfectDowned" />
+
+        <!-- 주변에 본전투 대상이 없으면 중립/야생 동물도 공격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 구조물 파괴, 길찾기 등 완벽한 바닐라 공성 로직 연계 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <!-- 배회 (전투 대상 없을 때) -->
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
+
+
+

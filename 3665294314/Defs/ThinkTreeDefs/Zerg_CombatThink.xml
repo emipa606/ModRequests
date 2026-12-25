@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 
+    히드라리스크 전용 전투 ThinkTree
+    - JobGiver_AIAbilityFight에 Hydralisk Ability를 명시해 NRE를 방지
+  -->
+  <ThinkTreeDef>
+    <defName>Hydralisk_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- Downed -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <!-- 불 반응 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <!-- 치명적 정신상태 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <!-- Do a queued job -->
+        <li Class="ThinkNode_QueuedJob" />
+
+        <!-- 비치명적 정신상태 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 근접 위협 즉시 반격: 붙으면 거리벌리기보다 근접 우선 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergEmergencyMelee" />
+
+        <!-- 전투 타겟 우선순위 강제 포커스 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <!-- Ability 원거리 공격 (히드라: 스파인, 워킹스커지: 담즙) -->
+        <li Class="JobGiver_AIAbilityFight">
+          <ability>MUSC_Ability_HydraliskSpine</ability>
+          <targetAcquireRadius>55</targetAcquireRadius>
+          <targetKeepRadius>61</targetKeepRadius>
+        </li>
+
+        <!-- 능력 쿨다운 중 원거리 자세 유지(무지성 근접 돌격 억제) -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedHoldLine" />
+
+        <!-- 공병/돌격 상황: 적 폰 부재 시 벽/문을 원거리로 우선 타격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedBreach" />
+
+        <!-- 전투: 반경 축소 (맵 끝 어그로 방지) -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>55</targetAcquireRadius>
+          <targetKeepRadius>61</targetKeepRadius>
+        </li>
+
+
+        <!-- 납치 우선순위 상향 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+        <!-- 주변에 본전투 대상이 없으면 중립/야생 동물도 공격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 문 부수기, 벽 넘기, 적/건물 타격 등 바닐라의 안정적인 핵심 로직 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <!-- 배회 -->
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- 
+    워킹스커지 전용 전투 ThinkTree
+    - JobGiver_AIAbilityFight에 WalkingScourge Ability를 명시해 NRE를 방지
+  -->
+  <ThinkTreeDef>
+    <defName>WalkingScourge_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <li Class="ThinkNode_QueuedJob" />
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 근접 위협 즉시 반격: 붙으면 거리벌리기보다 근접 우선 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergEmergencyMelee" />
+
+        <!-- 전투 타겟 우선순위 강제 포커스 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <li Class="JobGiver_AIAbilityFight">
+          <ability>MUSC_Ability_WalkingScourge_Bile</ability>
+          <targetAcquireRadius>50</targetAcquireRadius>
+          <targetKeepRadius>56</targetKeepRadius>
+        </li>
+
+        <!-- 능력 쿨다운 중 원거리 자세 유지(무지성 근접 돌격 억제) -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedHoldLine" />
+
+        <!-- 공병/돌격 상황: 적 폰 부재 시 벽/문을 원거리로 우선 타격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedBreach" />
+
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>50</targetAcquireRadius>
+          <targetKeepRadius>56</targetKeepRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+
+        <!-- 주변에 본전투 대상이 없으면 중립/야생 동물도 공격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 구조물 파괴, 길찾기 등 완벽한 바닐라 공성 로직 연계 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- 
+    감염된 해병 전용 ThinkTree
+    살덩이 Fleshbeast 참고
+    Ability로 가우스 소총 발사, 5칸 이내 근접 즉시 전환
+  -->
+  <ThinkTreeDef>
+    <defName>InfestedMarine_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- Downed -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <!-- 불 반응 (살덩이 참고) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <!-- 치명적 정신상태 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <!-- Do a queued job -->
+        <li Class="ThinkNode_QueuedJob" />
+
+        <!-- 비치명적 정신상태 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 탄약 소진 시: 무조건 근접 전투만 수행 -->
+        <li Class="MUSC_Zerg.JobGiver_InfestedMarineNoAmmoMelee" />
+
+        <!-- 전투 타겟 우선순위 강제 포커스 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <!-- 감염해병 전용: 사격 가능한 순간은 이동/근접보다 먼저 발사 -->
+        <li Class="MUSC_Zerg.JobGiver_InfestedMarineForceRangedShot" />
+
+        <!-- 감염해병 전용: 적 포착 시 즉시 사격/추격으로 연결 -->
+        <li Class="MUSC_Zerg.JobGiver_InfestedMarineImmediateEngage" />
+
+        <!-- 감염해병 전용: 사격 밴드 유지 압박 -->
+        <li Class="MUSC_Zerg.JobGiver_InfestedMarinePressEnemy" />
+
+        <!-- 능력 쿨다운/재배치 구간에서 원거리 자세 유지 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedHoldLine" />
+
+        <!-- 공병/돌격 상황: 적 폰 부재 시 벽/문/주요 구조물을 원거리로 우선 타격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergRangedBreach" />
+
+        <!-- 기본 교전은 바닐라 전술 흐름으로 처리(사격 우선, 조건 충족 시 접근/추격) -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>45</targetAcquireRadius>
+          <targetKeepRadius>51</targetKeepRadius>
+        </li>
+
+        <!-- 아주 근접 위협일 때만 보조 개입 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergEmergencyMelee" />
+
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+        <!-- 바닐라 습격 전략(LordDuty) 복구: 목표 지점까지 전진/공성 진행 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- Ulari boss combat think -->
+  <ThinkTreeDef>
+    <defName>Ulari_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <!-- Ulari: 불 반응 패닉 비활성화 (ignores BurningResponse) -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 전투 타겟 우선순위 강제 포커스 -->
+        <li Class="MUSC_Zerg.JobGiver_UlariRoar" />
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>50</targetAcquireRadius>
+          <targetKeepRadius>57</targetKeepRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 구조물 파괴, 길찾기 등 완벽한 바닐라 공성 로직 연계 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
+

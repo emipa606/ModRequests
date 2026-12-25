@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  [파일 개요]
+  저그 건물 정의 파일입니다.
+  - MUSC_ZergHatchery: 저그 해처리 (유닛 스폰, 지면 오염, 확산)
+  - MUSC_InfestedPod: 감염된 드랍포드 (나중에 추가)
+  
+  [File Summary]
+  Zerg buildings definition file.
+  - MUSC_ZergHatchery: Zerg Hatchery (unit spawn, ground corruption, propagation)
+  - MUSC_InfestedPod: Infested Drop Pod (to be added later)
+-->
+<Defs>
+
+  <!-- ========== 감염된 드랍포드 Skyfaller (낙하 연출) ========== -->
+  <!-- 
+    하늘에서 떨어지는 드랍포드 연출용 Skyfaller
+    - 착륙 후 MUSC_InfestedPod 건물로 변환
+    - 바닐라 드랍포드와 유사한 감속 착륙
+  -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>MUSC_InfestedPod_Incoming</defName>
+    <label>incoming infested pod</label>
+    <graphicData>
+      <texPath>Things/Building/MUSC_Infestedpod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowCircle</shadow>
+      <shadowSize>(2,2)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <speed>1.0</speed>
+      <ticksToImpactRange>120~200</ticksToImpactRange>
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <impactSound>DropPod_Impact</impactSound>
+      <explosionRadius>1.4</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.325</explosionDamageFactor>
+      <cameraShake>1</cameraShake>
+    </skyfaller>
+  </ThingDef>
+
+
+  <!-- ========== 저그 해처리 (MUSC_ZergHatchery) ========== -->
+  <!-- 
+    [저그 해처리]
+    - 크기: 2x2
+    - 체력: 350
+    - 가연성: 0.8 (불에 취약)
+    - 5시간마다 7마리 스폰 (저그 70%, 곤충 20%, 살덩이 10%)
+    - 반경 12칸 Flesh 지형 확산 (2일)
+    - 인시던트 해처리는 2일마다 최대 3회 추가 확산 (맵 전체 최대 8개)
+    - 파괴 시: 브루들링 8마리, 생체강 20, 곤충젤리 50, 뒤틀린고기 30, 화학연료 10
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MUSC_ZergHatchery</defName>
+    <label>zerg hatchery</label>
+    <!-- 한국어 번역: 저그 해처리 -->
+    <description>A grotesque organic structure that serves as the spawning center of the Zerg swarm. This pulsating mass of flesh and chitin continuously births various Zerg creatures, corrupts the surrounding terrain into creep, and spreads its influence across the map. Highly flammable and devastating when destroyed.</description>
+    <!-- 한국어 번역: 변방계에 걸맞게 소형화된 저그의 부화장(해처리)입니다. 내부의 수많은 자궁들이 끊임없이 저그를 생산하며, 주변 지형에 '크립'이라는 혈관과 점막으로 이루어진 조직을 확산시켜 주변의 영양분을 빨아드립니다. 고칼로리의 영양분을 내부의 자궁에 공급하기위해 영양분을 정제해 화학연료로 바꾸는 기능이 내재되어 있어 불에 취약합니다. 
+    또한 파괴시 내부의 공생충(브루들링)을 방출합니다.-->
+    
+    <thingClass>MUSC_Zerg.Building_ZergHatcheryPulse</thingClass>
+    <category>Building</category>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <blockLight>false</blockLight>
+    <fillPercent>0.8</fillPercent>
+    <pathCost>70</pathCost>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <canOverlapZones>false</canOverlapZones>
+    
+    <graphicData>
+      <texPath>Things/Building/MUSC_hatchery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <drawOffset>(0,0.02,0)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 0.8, 1.8)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Flammability>0.8</Flammability>  <!-- 불에 취약 -->
+      <Beauty>-80</Beauty>
+      <WorkToBuild>0</WorkToBuild>
+      <Mass>500</Mass>
+    </statBases>
+
+    <!-- 생체 구조물 피격음 -->
+    <soundImpactDefault>BulletImpact_Flesh</soundImpactDefault>
+    
+    <!-- 건물 기본 전투 수치 -->
+    <building>
+      <combatPower>600</combatPower>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+    </building>
+    
+    <!-- 데미지 취약성: 아머 낮음 -->
+    <stuffCategories />
+    
+    <killedLeavings>
+      <!-- 파괴 시 드랍 -->
+      <MUSC_KeratinShell>20</MUSC_KeratinShell>
+      <Chemfuel>10</Chemfuel>
+      <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">30</Meat_Twisted>
+      <InsectJelly>50</InsectJelly>
+    </killedLeavings>
+    
+    <comps>
+      <!-- 바닐라 Hive 스타일: 슬라임 분출 -->
+      <li Class="CompProperties_SpawnerFilth">
+        <filthDef>Filth_Slime</filthDef>
+        <spawnCountOnSpawn>10</spawnCountOnSpawn>
+        <spawnMtbHours>4</spawnMtbHours>
+        <spawnRadius>5</spawnRadius>
+      </li>
+      
+      <!-- 바닐라 Hive 스타일: 자가 치유 -->
+      <li Class="CompProperties_SelfhealHitpoints">
+        <ticksPerHeal>6000</ticksPerHeal>
+      </li>
+
+      <!-- 유닛 스폰 -->
+      <li Class="MUSC_Zerg.CompProperties_HatcherySpawner">
+        <spawnIntervalTicks>27500</spawnIntervalTicks>  <!-- 11시간 -->
+        <spawnCount>5</spawnCount>  <!-- 8차 밸런스: 기존 대비 약 25% 감소 -->
+        <maxWavesBeforeDormant>4</maxWavesBeforeDormant> <!-- 개별 해처리 웨이브 제한 -->
+        <dormantCooldownTicks>120000</dormantCooldownTicks> <!-- 웨이브 소진 후 휴면 쿨다운 (2일) -->
+        <filthRadius>3</filthRadius>
+        <filthCount>8</filthCount>
+        <meatCount>45</meatCount>
+        <jellyCount>30</jellyCount>
+        <chemfuelCount>10</chemfuelCount>
+      </li>
+      
+      <!-- 지면 오염 (Zerg Creep) -->
+      <li Class="MUSC_Zerg.CompProperties_HatcheryCreep">
+        <spreadRadius>16</spreadRadius>
+        <spreadDurationTicks>120000</spreadDurationTicks>
+        <fleshTerrainDefName>MUSC_ZergCreep</fleshTerrainDefName>
+      </li>
+
+      <!-- 바닐라 Defoliator 방식 식생 고사 -->
+      <li Class="CompProperties_PlantHarmRadius">
+        <harmFrequencyPerArea>0.008</harmFrequencyPerArea> <!-- 기존 대비 1/4 속도 -->
+        <leaflessPlantKillChance>0.3</leaflessPlantKillChance>
+        <messageOnCropDeath>false</messageOnCropDeath>
+        <radiusPerDayCurve>
+          <points>
+            <li>0,10</li>
+            <li>1,20</li>
+            <li>4,30</li>
+            <li>10,60</li>
+            <li>12,80</li> <!-- 상한 80 -->
+          </points>
+        </radiusPerDayCurve>
+      </li>
+      
+      <!-- 해처리 확산 -->
+      <li Class="MUSC_Zerg.CompProperties_HatcherySpawnerRoot">
+        <spawnIntervalTicks>120000</spawnIntervalTicks> <!-- 2일 -->
+        <incidentOnly>true</incidentOnly>
+        <incidentPropagationCount>3</incidentPropagationCount>
+        <retryIntervalTicks>2500</retryIntervalTicks>
+        <maxRetryCount>12</maxRetryCount>
+        <maxHatcheriesOnMap>8</maxHatcheriesOnMap>
+        <minDistanceBetween>15</minDistanceBetween>
+        <searchRadius>30</searchRadius>
+      </li>
+      
+      <!-- 파괴 시 스폰 (브루들링 8마리) -->
+      <li Class="MUSC_Zerg.CompProperties_SpawnOnDeath">
+        <pawnKindToSpawn>MUSC_Broodling</pawnKindToSpawn>
+        <spawnCount>4</spawnCount>
+        <spawnFaction>MUSC_ZergFaction</spawnFaction>
+        <spawnRadius>3</spawnRadius>
+      </li>
+      
+      <!-- 파괴 시 이펙터(사운드 포함): 저그 커스텀 파괴음 사용 -->
+      <li Class="CompProperties_SpawnEffecterOnDestroy">
+        <effect>MUSC_HatcheryDestroyed</effect>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 야생 저그 해처리: 게임 시작/정착 맵의 중립 군락 ========== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MUSC_WildZergHatchery</defName>
+    <label>wild zerg hatchery</label>
+    <description>A dormant Zerg hatchery that has slipped free of the Swarm's control. It slowly corrupts the nearby ground into creep and shelters feral Zerg predators, but it does not launch organized assaults like a Legion hatchery.</description>
+    <thingClass>MUSC_Zerg.Building_ZergHatcheryPulse</thingClass>
+    <category>Building</category>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <blockLight>false</blockLight>
+    <fillPercent>0.8</fillPercent>
+    <pathCost>70</pathCost>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <canOverlapZones>false</canOverlapZones>
+    <graphicData>
+      <texPath>Things/Building/MUSC_hatchery</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <drawOffset>(0,0.02,0)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 0.8, 1.8)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <Beauty>-60</Beauty>
+      <WorkToBuild>0</WorkToBuild>
+      <Mass>500</Mass>
+    </statBases>
+    <soundImpactDefault>BulletImpact_Flesh</soundImpactDefault>
+    <building>
+      <combatPower>350</combatPower>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+    </building>
+    <killedLeavings>
+      <MUSC_KeratinShell>12</MUSC_KeratinShell>
+      <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">20</Meat_Twisted>
+      <InsectJelly>25</InsectJelly>
+    </killedLeavings>
+    <comps>
+      <li Class="CompProperties_SpawnerFilth">
+        <filthDef>Filth_Slime</filthDef>
+        <spawnCountOnSpawn>6</spawnCountOnSpawn>
+        <spawnMtbHours>8</spawnMtbHours>
+        <spawnRadius>4</spawnRadius>
+      </li>
+      <li Class="CompProperties_SelfhealHitpoints">
+        <ticksPerHeal>9000</ticksPerHeal>
+      </li>
+      <li Class="MUSC_Zerg.CompProperties_WildHatchery">
+        <initialGuardCount>3</initialGuardCount>
+        <maxGuardCount>5</maxGuardCount>
+        <minGuardCountBeforeRegen>1</minGuardCountBeforeRegen>
+        <guardRegenDelayTicks>300000</guardRegenDelayTicks>
+        <checkIntervalTicks>2500</checkIntervalTicks>
+        <foodSpawnIntervalTicks>85000</foodSpawnIntervalTicks>
+        <jellyCount>15</jellyCount>
+        <meatCount>15</meatCount>
+        <chemfuelCount>10</chemfuelCount>
+        <propagationIntervalTicks>1200000</propagationIntervalTicks>
+        <maxPropagationCount>3</maxPropagationCount>
+        <maxWildHatcheriesOnMap>4</maxWildHatcheriesOnMap>
+        <searchRadius>30</searchRadius>
+        <minDistanceBetween>4</minDistanceBetween>
+        <immediateIntruderRadius>3</immediateIntruderRadius>
+      </li>
+      <li Class="MUSC_Zerg.CompProperties_HatcheryCreep">
+        <spreadRadius>8</spreadRadius>
+        <spreadDurationTicks>120000</spreadDurationTicks>
+        <fleshTerrainDefName>MUSC_ZergCreep</fleshTerrainDefName>
+      </li>
+      <li Class="CompProperties_PlantHarmRadius">
+        <harmFrequencyPerArea>0.006</harmFrequencyPerArea>
+        <leaflessPlantKillChance>0.2</leaflessPlantKillChance>
+        <messageOnCropDeath>false</messageOnCropDeath>
+        <radiusPerDayCurve>
+          <points>
+            <li>0,5</li>
+            <li>1,10</li>
+            <li>4,15</li>
+            <li>10,22</li>
+            <li>12,22</li>
+          </points>
+        </radiusPerDayCurve>
+      </li>
+      <li Class="CompProperties_SpawnEffecterOnDestroy">
+        <effect>MUSC_HatcheryDestroyed</effect>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 저그 해처리 지반 출현 스포너 (곤충군락 출현 파이프라인) ========== -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>MUSC_HatcheryGroundSpawner</defName>
+    <label>underground emergence</label>
+    <!-- 한글 번역: 지하 출현 -->
+    <thingClass>MUSC_Zerg.GroundSpawner_ZergHatchery</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <alwaysFlee>true</alwaysFlee>
+    <size>(2,2)</size>
+    <building>
+      <groundSpawnerSustainedEffecter>EmergencePointSustained2X2</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete2X2</groundSpawnerCompleteEffecter>
+      <groundSpawnerSpawnDelay>840~840</groundSpawnerSpawnDelay>
+    </building>
+  </ThingDef>
+
+  <!-- ========== 감염된 드랍포드 (MUSC_InfestedPod) ========== -->
+  <!-- 
+    [감염된 드랍포드]
+    - 크기: 2x2
+    - 체력: 1000
+    - 가연성: 0.7 (불에 취약)
+    - 6~8시간마다 4~6마리 스폰 (감염된 해병 우선)
+    - 맵 전역 무드 -10 정신파동
+    - 스폰된 유닛은 플레이어 기지로 돌격
+    - 파괴 시: 브루들링 4마리, 생체강 10, 뒤틀린고기 30, 인육 10, 부품 5, 고철 잔해
+    
+    저그에 감염된 지상낙하용 착륙선. 안에서 기분나쁜 구조요청신호와 기분나쁜 소리가 새어나옴.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MUSC_InfestedPod</defName>
+    <label>infested drop pod</label>
+    <!-- 한국어 번역: 감염된 드랍포드 -->
+    <description>A corrupted drop pod, once used by space marines for planetary landings. Now infested by Zerg parasites, it emits disturbing psychic signals and continuously spawns infected creatures. The eerie distress calls and unnatural sounds emanating from within severely affect the morale of all nearby colonists.</description>
+    <!-- 한국어 번역: 한때 승객들과 화물을 실어나르던 대형 드랍포드는 이제 역겨운 종양에 감싸져 저그의 이동식 생산기지로 변모했습니다. 내부에선 아직 인간의 이성이 남아있는 희생자들이 고통에찬 기분나쁜 비명소리와 함께 끊임없이 구조신호를 무전과 확성기를 통해 반복적으로 송출해 정착민들에게 좋지않은 영향을 미치고있습니다. -->
+    
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <blockLight>false</blockLight>
+    <fillPercent>0.9</fillPercent>
+    <pathCost>70</pathCost>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <canOverlapZones>false</canOverlapZones>
+    
+    <graphicData>
+      <texPath>Things/Building/MUSC_Infestedpod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+      <shadowData>
+        <volume>(1.5, 0.6, 1.5)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <Flammability>0.7</Flammability>
+      <Beauty>-60</Beauty>
+      <WorkToBuild>0</WorkToBuild>
+      <Mass>300</Mass>
+    </statBases>
+    
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+    </building>
+    
+    <killedLeavings>
+      <!-- 파괴 시 드랍 -->
+      <MUSC_KeratinShell>10</MUSC_KeratinShell>
+      <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">30</Meat_Twisted>
+      <Meat_Human>10</Meat_Human>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+    </killedLeavings>
+    
+    <comps>
+      <!-- 유닛 스폰 -->
+      <li Class="MUSC_Zerg.CompProperties_PodSpawner">
+        <spawnIntervalTicksRange>25000~25000</spawnIntervalTicksRange>  <!-- 10시간 고정 -->
+        <spawnCountRange>4~5</spawnCountRange>  <!-- 소폭 하향 -->
+        <infestedMarineChance>0.55</infestedMarineChance>  <!-- 감염해병 최다 스폰 -->
+        <hydraliskChance>0.03</hydraliskChance>            <!-- 히드라는 매우 희귀 -->
+        <maxWavesBeforeDormant>5</maxWavesBeforeDormant>
+        <dormantCooldownTicks>180000</dormantCooldownTicks> <!-- 3일 휴면 -->
+      </li>
+      
+      <!-- 정신파동 (무드 -10) -->
+      <li Class="MUSC_Zerg.CompProperties_PodPsychicDrone">
+        <moodOffset>-10</moodOffset>
+      </li>
+
+      <!-- 붉은 경고 점멸 연출 -->
+      <li Class="MUSC_Zerg.CompProperties_PodWarningBlink">
+        <blinkIntervalTicks>180</blinkIntervalTicks>
+      </li>
+      
+      <!-- 해처리 생성 (하루에 1개) -->
+      <li Class="MUSC_Zerg.CompProperties_PodHatcherySpawner">
+        <spawnIntervalTicks>45000</spawnIntervalTicks>
+        <spawnRadius>12</spawnRadius>
+      </li>
+      
+      <!-- 파괴 시 스폰 (브루들링 4마리) - Custom CompSpawnOnDeath -->
+      <li Class="MUSC_Zerg.CompProperties_SpawnOnDeath">
+        <pawnKindToSpawn>MUSC_Broodling</pawnKindToSpawn>
+        <spawnCount>2</spawnCount>
+        <spawnFaction>MUSC_ZergFaction</spawnFaction>
+        <spawnRadius>2</spawnRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 울라리 습격굴 (임시 출현/자동 폐쇄) ========== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MUSC_UlariRaidTunnel</defName>
+    <label>zerg tunnel</label>
+    <!-- 한글 번역: 울라리 땅굴 -->
+    <description>A temporary zerg tunnel that mirrors the pit gate emergence. It collapses after the Ulari vanguard has deployed.</description>
+    <!-- 한국어 번역: 울라리 선봉대가 배치된 후 폐쇄되는 울라리 땅굴입니다. -->
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <tickerType>Normal</tickerType>
+    <selectable>true</selectable>
+    <size>(5,5)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <holdsRoof>true</holdsRoof>
+    <fillPercent>1.0</fillPercent>
+    <graphicData>
+      <texPath>Things/Building/PitGate/PitGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0.0</Flammability>
+      <Beauty>-30</Beauty>
+      <Mass>500</Mass>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+      <isEdifice>true</isEdifice>
+    </building>
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_UlariRaidTunnel">
+        <closeAfterTicks>5000</closeAfterTicks>
+        <spawnDormantHatcheryOnCollapse>true</spawnDormantHatcheryOnCollapse>
+        <spawnedHatcheryDormantTicks>30000</spawnedHatcheryDormantTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 울라리 땅굴 생성기 (PitGate 오프닝 파이프라인) ========== -->
+  <ThingDef>
+    <defName>MUSC_UlariRaidTunnelSpawner</defName>
+    <label>underground emergence</label>
+    <!-- 한국어 번역: 울라리 땅굴 (생성중)-->
+    <description>Something massive is emerging from below.</description>
+    <!-- 한국어 번역: 아래에서 무언가 거대한 것이 모습을 드러내고 있습니다. -->
+    <thingClass>BuildingGroundSpawner</thingClass>
+    <destroyable>false</destroyable>
+    <holdsRoof>true</holdsRoof>
+    <selectable>false</selectable>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <drawerType>RealtimeOnly</drawerType>
+    <size>(5,5)</size>
+    <uiIconPath>UI/Icons/UndergroundEmergence</uiIconPath>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <alwaysDeconstructible>false</alwaysDeconstructible>
+      <groundSpawnerSustainedEffecter>EmergencePointSustained8X8</groundSpawnerSustainedEffecter>
+      <groundSpawnerCompleteEffecter>EmergencePointComplete8X8</groundSpawnerCompleteEffecter>
+      <groundSpawnerThingToSpawn>MUSC_UlariRaidTunnel</groundSpawnerThingToSpawn>
+      <groundSpawnerSpawnDelay>1200~1200</groundSpawnerSpawnDelay>
+      <groundSpawnerDestroyAdjacent>true</groundSpawnerDestroyAdjacent>
+      <groundSpawnerSustainerSound>PitGateOpening</groundSpawnerSustainerSound>
+    </building>
+  </ThingDef>
+
+</Defs>

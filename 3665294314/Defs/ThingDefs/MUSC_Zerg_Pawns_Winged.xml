@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  [파일 개요]
+  날개저글링(Winged Zergling) 신규 폰 타입 정의 파일입니다.
+  - 기존 저글링 변종: 더 가벼운 장갑/골격 + 도약 능력 보유
+  - 근접 돌격 특화: 점프로 빠르게 간격을 줄여 킬존 돌파를 보조
+
+  [File Summary]
+  Defines new Winged Zergling pawn type.
+  - Variant of Zergling with lighter armor/frame and leap ability
+  - Melee gap-closing specialist designed to pressure killzone setups
+-->
+<Defs>
+
+  <ThingDef ParentName="BaseInsect" Name="MUSC_WingedZerglingRaceTemplate">
+    <defName>MUSC_WingedZergling</defName>
+    <label>winged zergling</label>
+    <!--날개 저글링(랩터)-->
+    <description>A zergling mutation with insect-like wings protruding through the carapace. Its lighter armor and reduced frame lower direct durability, but the wing-assisted leap allows it to close distance instantly and overwhelm defensive lines.</description>
+
+    <statBases>
+      <MoveSpeed>5.4</MoveSpeed>
+      <ComfyTemperatureMin>-35</ComfyTemperatureMin>
+      <ComfyTemperatureMax>48</ComfyTemperatureMax>
+      <Flammability>0.935</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">55</MinimumContainmentStrength>
+      <PainShockThreshold>1.4</PainShockThreshold>
+      <MarketValue>240</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+
+    <uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/ZerglingW/ZerglingW</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/ZerglingW/ZerglingW</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>0.54</drawSize> <!-- 기존 저글링 0.60 대비 10% 축소 -->
+    </graphicData>
+
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.42, 0, .34)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.42, 0, .34)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.34, 0, -.38)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.34, 0, -.38)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>0.75</bioferriteDensity>
+      </li>
+    </comps>
+
+    <race>
+      <hasGenders>false</hasGenders>
+      <trainability>None</trainability>
+      <body>MUSC_Body_ZerglingWinged</body>
+      <thinkTreeMain>WingedZergling_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <baseHungerRate>1.05</baseHungerRate>
+      <baseBodySize>0.5</baseBodySize> <!-- 기존 0.49 대비 -0.05 -->
+      <baseHealthScale>0.65</baseHealthScale>
+      <lifeExpectancy>6</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>ZerglingAdult</def>
+          <minAge>0</minAge>
+          <!-- 사운드는 기존 저글링과 동일 -->
+          <soundWounded>MUSC_Zergling_Wounded</soundWounded>
+          <soundDeath>MUSC_Zergling_Death</soundDeath>
+          <soundCall>MUSC_Zergling_Idle</soundCall>
+          <soundAngry>MUSC_Zergling_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+    </race>
+
+    <tools>
+      <!-- 팔 공격 툴: 기존 저글링 대비 데미지 -2, 쿨다운 -0.1 -->
+      <li>
+        <label>scythe claws(stab)</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>4</power>
+        <armorPenetration>0.12</armorPenetration>
+        <cooldownTime>0.9</cooldownTime>
+        <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+        <chanceFactor>1.0</chanceFactor>
+      </li>
+      <li>
+        <label>winged scythe claws(cut)</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>3</power>
+        <armorPenetration>0.10</armorPenetration>
+        <cooldownTime>1.05</cooldownTime>
+        <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+        <chanceFactor>0.4</chanceFactor>
+      </li>
+      <!-- 헤드 공격은 기존 저글링과 동일 -->
+      <li>
+        <label>mandibles</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_WingedZergling_Wild</defName>
+    <label>wild winged zergling</label>
+    <defaultFactionType Inherit="False" />
+    <race>MUSC_WingedZergling_WildRace</race>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0.05</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>
+      <min>1</min>
+      <max>2</max>
+    </wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/ZerglingW/ZerglingW</texPath>
+          <drawSize>1.49</drawSize> <!-- 기존 저글링 1.65 대비 10% 축소 -->
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.42, 0, .34)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.42, 0, .34)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.34, 0, -.38)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.34, 0, -.38)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/ZerglingW/ZerglingWDessicated</texPath>
+          <drawSize>1.49</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.40, 0, .30)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.40, 0, .30)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.34, 0, -.36)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.34, 0, -.36)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_WingedLeap</li>
+    </abilities>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_WingedZergling</defName>
+    <label>winged zergling</label>
+    <race>MUSC_WingedZergling</race>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/ZerglingW/ZerglingW</texPath>
+          <drawSize>1.49</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.42, 0, .34)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.42, 0, .34)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.34, 0, -.38)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.34, 0, -.38)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/ZerglingW/ZerglingWDessicated</texPath>
+          <drawSize>1.49</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.40, 0, .30)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.40, 0, .30)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.34, 0, -.36)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.34, 0, -.36)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_WingedLeap</li>
+    </abilities>
+  </PawnKindDef>
+
+</Defs>
+
+
+
+

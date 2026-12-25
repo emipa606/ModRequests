@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    [파일 개요]
+    저그 유닛이 사용하는 특수 능력(Ability)을 정의하는 문서입니다.
+    - Burrow: 잠복 능력 (현재 구현 예정/진행 중)
+    - 기타 특수 스킬 정의용
+
+    [File Summary]
+    Defines special abilities used by Zerg units.
+    - Burrow: Burrow ability (Planned/WIP)
+    - Other special skills
+  -->
+<Defs>
+
+  <AbilityDef>
+    <defName>MUSC_Ability_HydraliskSpine</defName>
+    <label>hydralisk spines</label>
+    <description>Launch armored spines at a target.</description>
+    <cooldownTicksRange>120</cooldownTicksRange> <!-- 2 seconds -->
+    <aiCanUse>true</aiCanUse>
+    <displayOrder>300</displayOrder>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <iconPath>Things/Projectile/ZergSpine</iconPath>
+    <verbProperties>
+      <verbClass>Verb_AbilityShoot</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>27</range>
+      <minRange>3.0</minRange>
+      <soundCast>MUSC_Hydralisk_Shoot</soundCast>
+      <defaultProjectile>MUSC_Spine</defaultProjectile>
+      <burstShotCount>2</burstShotCount>
+      <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+      <ai_IsWeapon>false</ai_IsWeapon>
+      <accuracyTouch>0.48</accuracyTouch>
+      <accuracyShort>0.52</accuracyShort>
+      <accuracyMedium>0.55</accuracyMedium>
+      <accuracyLong>0.5</accuracyLong>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetPlants>true</canTargetPlants>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityRequiresTrainable" MayRequire="Ludeon.RimWorld.Odyssey">
+        <trainableDef>MUSC_Trainable_HydraliskSpine</trainableDef>
+        <aiCanCastWithoutTrainable>true</aiCanCastWithoutTrainable>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!--
+    [파일: MUSC_Zerg_Abilities.xml]
+    
+    워킹스커지 담즙 공격 능력 정의
+    - 히드라리스크보다 느리고 부정확함 (민병대급)
+    - 사거리 14 (히드라 28보다 짧음)
+    - 최소 사거리 5.0 (5칸 이내에서 근접 강제)
+    - 쿨다운 4.5초 (히드라 2초보다 느림)
+    
+    Walking Scourge bile attack ability definition
+    - Slower and less accurate than Hydralisk (militia-grade)
+    - Range 14 (shorter than Hydralisk 28)
+    - minRange 5.0 (forces melee within 5 cells)
+    - Cooldown 4.5 seconds (slower than Hydralisk 2 seconds)
+  -->
+  <AbilityDef>
+    <defName>MUSC_Ability_WalkingScourge_Bile</defName>
+    <label>bile glob</label>
+    <description>Launch a glob of corrosive bile at a target.</description>
+    <cooldownTicksRange>270</cooldownTicksRange> <!-- 4.5 seconds -->
+    <aiCanUse>true</aiCanUse>
+    <iconPath>Things/Projectile/ZergBile</iconPath>
+    <verbProperties>
+      <verbClass>Verb_AbilityShoot</verbClass>
+      <warmupTime>2.6</warmupTime> <!-- 요청 반영: 30% 감소 -->
+      <range>16</range> 
+      <minRange>3.0</minRange> <!-- Forces melee within 4 cells -->
+      <soundCast>MUSC_WalkingScourge_Shoot</soundCast>
+      <defaultProjectile>MUSC_WalkingScourge_BileGlob</defaultProjectile>
+      <ai_IsWeapon>false</ai_IsWeapon>
+      <accuracyTouch>0.15</accuracyTouch>
+      <accuracyShort>0.14</accuracyShort>
+      <accuracyMedium>0.12</accuracyMedium>
+      <accuracyLong>0.08</accuracyLong>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetPlants>true</canTargetPlants>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <!--
+    [감염된 해병 가우스 소총]
+    - 낮은 명중률 + 짧은 선딜 + 짧은 버스트 후 긴 쿨다운으로
+      "돌격하며 난사하고 다시 이동"하는 느낌을 만들기 위한 Ability 방식
+    - 2발 버스트, 낮은 명중률, 쿨다운 동안 재배치 유도
+  -->
+  <AbilityDef>
+    <defName>MUSC_Ability_InfestedGaussRifle</defName>
+    <label>infested gauss rifle</label>
+    <description>Fire a burst of spikes from the fused gauss rifle.</description>
+    <cooldownTicksRange>180</cooldownTicksRange> <!-- 3.0s: 쿨다운 동안 이동 유도 -->
+    <aiCanUse>true</aiCanUse>
+    <iconPath>Things/Weapon/Zergrifle</iconPath> <!-- 임시 아이콘 -->
+    <verbProperties>
+      <verbClass>Verb_AbilityShoot</verbClass>
+      <warmupTime>0.2</warmupTime> <!-- 선딜 최소화 -->
+      <range>26</range>
+      <minRange>2.0</minRange>
+      <soundCast>Shot_AssaultRifle</soundCast>
+      <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
+      <burstShotCount>2</burstShotCount>  <!-- 1~2발 느낌: 2발 버스트 -->
+      <ticksBetweenBurstShots>5</ticksBetweenBurstShots>  <!-- 매우 빠른 연사 -->
+      <ai_IsWeapon>true</ai_IsWeapon> <!-- 무기처럼 취급 -->
+      <accuracyTouch>0.24</accuracyTouch>
+      <accuracyShort>0.22</accuracyShort>
+      <accuracyMedium>0.16</accuracyMedium>
+      <accuracyLong>0.10</accuracyLong>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetPlants>true</canTargetPlants>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <!--
+    Ulari roar aura ability.
+    - Self-cast
+    - Applies MUSC_UlariRoarBuff to nearby Zerg pawns in radius 6
+  -->
+  <AbilityDef>
+    <defName>MUSC_Ability_UlariRoar</defName>
+    <label>ulari roar</label>
+    <description>The Ulari releases a deafening roar that drives nearby Zerg into a battle surge.</description>
+    <cooldownTicksRange>1800</cooldownTicksRange> <!-- 30 seconds -->
+    <aiCanUse>true</aiCanUse>
+    <targetRequired>false</targetRequired>
+    <displayOrder>310</displayOrder>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <iconPath>UI/Commands/WarTrumpet</iconPath>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <warmupTime>0.3</warmupTime>
+      <soundCast>MUSC_Ulari_Roar</soundCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityRequiresTrainable" MayRequire="Ludeon.RimWorld.Odyssey">
+        <trainableDef>MUSC_Trainable_UlariRoar</trainableDef>
+        <aiCanCastWithoutTrainable>true</aiCanCastWithoutTrainable>
+      </li>
+      <li Class="MUSC_Zerg.CompProperties_AbilityEffect_UlariRoar">
+        <radius>6</radius>
+        <durationTicks>600</durationTicks>
+      </li>
+      <li Class="CompProperties_AbilityEffecterOnCaster">
+        <effecterDef>MUSC_UlariRoarEffecter</effecterDef>
+        <maintainTicks>20</maintainTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>MUSC_Ability_UlariRoar_Wild</defName>
+    <label>ulari roar</label>
+    <description>The Ulari releases a deafening roar that drives nearby allied Zerg into a battle surge.</description>
+    <cooldownTicksRange>9000</cooldownTicksRange> <!-- 150 seconds -->
+    <aiCanUse>false</aiCanUse>
+    <targetRequired>false</targetRequired>
+    <displayOrder>310</displayOrder>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <iconPath>UI/Commands/WarTrumpet</iconPath>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <warmupTime>0.3</warmupTime>
+      <soundCast>MUSC_Ulari_Roar</soundCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityRequiresTrainable" MayRequire="Ludeon.RimWorld.Odyssey">
+        <trainableDef>MUSC_Trainable_UlariRoar_Wild</trainableDef>
+        <aiCanCastWithoutTrainable>true</aiCanCastWithoutTrainable>
+      </li>
+      <li Class="MUSC_Zerg.CompProperties_AbilityEffect_UlariRoar">
+        <radius>6</radius>
+        <durationTicks>600</durationTicks>
+      </li>
+      <li Class="CompProperties_AbilityEffecterOnCaster">
+        <effecterDef>MUSC_UlariRoarEffecter</effecterDef>
+        <maintainTicks>20</maintainTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>
+
+

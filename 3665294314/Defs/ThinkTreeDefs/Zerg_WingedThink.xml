@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  [파일 개요]
+  날개저글링 전용 전투 ThinkTree입니다.
+  - 기본 저글링 공격성은 유지
+  - 적과 거리가 벌어져 있을 때 도약 능력을 우선 시도해 빠르게 접근
+  - 벽 너머 과도 인식 방지를 위해 점프 타겟 검증은 바닐라 규칙을 따름
+
+  [File Summary]
+  Combat ThinkTree for Winged Zergling.
+  - Keeps base Zerg aggression
+  - Tries leap first to quickly close distance
+  - Uses vanilla jump target validation to avoid excessive through-wall detection
+-->
+<Defs>
+
+  <ThinkTreeDef>
+    <defName>WingedZergling_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <li Class="ThinkNode_QueuedJob" />
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <!-- 날개저글링 핵심: 접근 경로보다 도약이 유효하면 우선 도약 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergJumpToEnemy">
+          <ability>MUSC_Ability_WingedLeap</ability>
+          <targetAcquireRadius>30</targetAcquireRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>30</targetAcquireRadius>
+          <targetKeepRadius>36</targetKeepRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+        <!-- 주변에 본전투 대상이 없으면 중립/야생 동물도 공격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 구조물 파괴, 길찾기 등 완벽한 바닐라 공성 로직 연계 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
+

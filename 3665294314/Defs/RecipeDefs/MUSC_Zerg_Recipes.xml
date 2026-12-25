@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 
+    [파일 개요]
+    브루들링 기생충 진단 및 제거를 위한 수술 레시피를 정의합니다.
+    - 외과적 수술(Inspection)을 통해 숨겨진 Hediff를 발견하고 제거합니다.
+    - 실제 수술 결과(유충 스폰, 데미지 등)는 workerClass(C#)에서 처리합니다.
+
+    [File Summary]
+    Defines the surgery recipe for diagnosing and removing the Broodling parasite.
+    - Uses surgical inspection to detect and remove the hidden Hediff.
+    - Actual outcome logic(Larva spawn, damage) is handled by the workerClass(C#).
+  -->
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>MUSC_InspectBroodling</defName>
+    <label>diagnose broodling parasite</label>
+    <description>Perform a surgical inspection to detect and remove a gestating broodling parasite. If a parasite is found, it will be forcefully extracted, spawning a hostile larva. This removal surgery always succeeds.</description>
+    
+    <!-- 
+      [C# 연동] 
+      Class: MUSC_Zerg.Recipe_InspectBroodling
+      File: Source/Recipe_InspectBroodling.cs
+      Role: Handles logic for detecting the parasite, removing the Hediff, spawning a hostile larva, and damaging the host.
+      역할: 기생충 감지, Hediff 제거, 적대적 유충 스폰, 숙주 피해 부여 처리.
+      (Must inherit from Recipe_Surgery or RecipeWorker)
+    -->
+    <workerClass>MUSC_Zerg.Recipe_InspectBroodling</workerClass>
+    <jobString>Diagnosing broodling parasite.</jobString>
+    <workAmount>60</workAmount>
+    
+    <!-- targetsBodyPart=false일 때 hideBodyPartNames는 불필요하므로 삭제함 -->
+    <targetsBodyPart>false</targetsBodyPart>
+    <isViolation>false</isViolation>
+    
+    <!-- 수술 대상은 정착민뿐 아니라 동물/엔티티 포함 모든 생체 유기체에 Harmony 주입으로 표시됩니다. -->
+
+    <skillRequirements>
+      <Medicine>4</Medicine>
+    </skillRequirements>
+    
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_MUSC_SynthChitinsteel</defName>
+    <label>make synth-chitinsteel</label>
+    <description>Make 8 synth-chitinsteel from 5 zerg chitin, 2 bioferrite, and 2 plasteel.</description>
+    <jobString>Making synth-chitinsteel.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workAmount>5500</workAmount>
+    <targetCountAdjustment>8</targetCountAdjustment>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MUSC_KeratinShell</li>
+          </thingDefs>
+        </filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <products>
+      <MUSC_SynthChitinsteel>8</MUSC_SynthChitinsteel>
+    </products>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <researchPrerequisites>
+      <li>BioferriteShaping</li>
+      <li>Fabrication</li>
+    </researchPrerequisites>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_MUSC_SynthChitinsteelBulk</defName>
+    <label>make synth-chitinsteel in bulk</label>
+    <description>Make 32 synth-chitinsteel from 20 zerg chitin, 6 bioferrite, and 8 plasteel.</description>
+    <jobString>Making synth-chitinsteel in bulk.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workAmount>21000</workAmount>
+    <targetCountAdjustment>32</targetCountAdjustment>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MUSC_KeratinShell</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+    </ingredients>
+    <products>
+      <MUSC_SynthChitinsteel>32</MUSC_SynthChitinsteel>
+    </products>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <researchPrerequisites>
+      <li>BioferriteShaping</li>
+      <li>Fabrication</li>
+    </researchPrerequisites>
+  </RecipeDef>
+
+</Defs>

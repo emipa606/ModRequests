@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 
+    [파일 개요]
+    브루들링의 감염 공격을 위한 데미지와 도구(ToolCapacity) 정의 문서입니다.
+    - MUSC_BroodlingScratch: 긁힘 피해와 함께 기생충(Hediff)을 심는 특수 데미지 타입입니다.
+    - MUSC_InfectiousScratch: 위 데미지 타입을 사용하는 도구 능력(ToolCapacity/Maneuver)입니다.
+
+    [File Summary]
+    Defines Damage and ToolCapacity for the Broodling's infectious attack.
+    - MUSC_BroodlingScratch: Special damage type that applies parasite Hediff on hit.
+    - MUSC_InfectiousScratch: Tool capability/maneuver using this damage type.
+  -->
+<Defs>
+
+  <!-- 히드라 가시 원거리 피해: 건강탭 라벨 커스텀 -->
+  <DamageDef ParentName="Bullet">
+    <defName>MUSC_HydraliskSpineShot</defName>
+    <label>hydralisk acid spine</label>
+    <deathMessage>{0} has been impaled by hydralisk acid spines.</deathMessage>
+    <hediff>MUSC_HydraliskSpineWound</hediff>
+    <hediffSolid>Crack</hediffSolid>
+  </DamageDef>
+
+  <!-- ========== Damage Def ========== -->
+  <DamageDef ParentName="Scratch">
+    <defName>MUSC_BroodlingScratch</defName>
+    <label>broodling scratch</label>
+  </DamageDef>
+
+  <!-- ========== Tool Capacity Def ========== -->
+  <ToolCapacityDef>
+    <defName>MUSC_InfectiousScratch</defName>
+    <label>infectious scratch</label>
+  </ToolCapacityDef>
+
+  <!-- ========== Maneuver Def ========== -->
+  <ManeuverDef>
+    <defName>MUSC_InfectiousScratch</defName>
+    <requiredCapacity>MUSC_InfectiousScratch</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>MUSC_BroodlingScratch</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Scratch_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Scratch_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Scratch_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Scratch_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <!-- ========== Tool Capacity Def (Infested Marine Suicide Bomb) ========== -->
+  <ToolCapacityDef>
+    <defName>MUSC_InfestedSuicideBomb</defName>
+    <label>infested suicide bomb</label>
+  </ToolCapacityDef>
+
+  <!-- ========== Maneuver Def (Infested Marine Suicide Bomb) ========== -->
+  <!--
+    감염된 해병 자폭은 Tool chanceFactor로만 확률을 제어합니다.
+    - Tool chanceFactor = 0.05 -> 약 5% 선택
+    - 선택되면 Verb_SuicideBomb가 실행되어 지연 후 폭발
+  -->
+  <ManeuverDef>
+    <defName>MUSC_InfestedSuicideBomb</defName>
+    <requiredCapacity>MUSC_InfestedSuicideBomb</requiredCapacity>
+    <verb>
+      <verbClass>MUSC_Zerg.Verb_SuicideBomb</verbClass>
+      <meleeDamageDef>Blunt</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Smash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Smash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Smash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Smash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <!-- 
+    [파일: MUSC_Zerg_DamageDefs.xml]
+    
+    워킹스커지 담즙 폭발 데미지 정의
+    - 폭발 데미지를 입은 대상에게 자동으로 담즙 디버프 적용
+    - 독 저항으로 심각도 경감 가능
+    
+    Walking Scourge bile explosion damage definition
+    - Automatically applies bile debuff to targets hit by explosion
+    - Severity can be reduced by toxic resistance
+  -->
+  <DamageDef ParentName="Bomb">
+    <defName>MUSC_WalkingScourge_BileSplash</defName>
+    <label>bile splash</label>
+    <additionalHediffs>
+      <li>
+        <hediff>MUSC_WalkingScourge_BileDebuff</hediff>
+        <severityPerDamageDealt>0.08</severityPerDamageDealt>
+        <victimSeverityScaling>ToxicResistance</victimSeverityScaling>
+        <inverseStatScaling>true</inverseStatScaling>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+  <DamageDef ParentName="Bomb">
+    <defName>MUSC_PheromoneSplash</defName>
+    <label>pheromone splash</label>
+    <additionalHediffs>
+      <li>
+        <hediff>MUSC_WalkingScourge_BileDebuff</hediff>
+        <severityPerDamageDealt>0.08</severityPerDamageDealt>
+        <victimSeverityScaling>ToxicResistance</victimSeverityScaling>
+        <inverseStatScaling>true</inverseStatScaling>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+  <!-- ========== Ulari tool capacities and maneuvers ========== -->
+  <DamageDef ParentName="BluntBase">
+    <defName>MUSC_UlariSiegeHornDamage</defName>
+    <label>siege horn crush</label>
+  </DamageDef>
+
+  <DamageDef ParentName="BluntBase">
+    <defName>MUSC_UlariConcussiveKickDamage</defName>
+    <label>concussive kick</label>
+    <additionalHediffs>
+      <li>
+        <hediff>MUSC_UlariConcussion</hediff>
+        <severityPerDamageDealt>0.04</severityPerDamageDealt>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+  <DamageDef ParentName="CutBase">
+    <defName>MUSC_UlariKaiserBladeDamage</defName>
+    <label>kaiser blade slash</label>
+  </DamageDef>
+
+  <ToolCapacityDef>
+    <defName>MUSC_UlariSiegeHorn</defName>
+    <label>siege horn</label>
+  </ToolCapacityDef>
+
+  <ToolCapacityDef>
+    <defName>MUSC_UlariConcussiveKick</defName>
+    <label>concussive kick</label>
+  </ToolCapacityDef>
+
+  <ToolCapacityDef>
+    <defName>MUSC_UlariKaiserBlade</defName>
+    <label>kaiser blade</label>
+  </ToolCapacityDef>
+
+  <ManeuverDef>
+    <defName>MUSC_UlariSiegeHorn</defName>
+    <requiredCapacity>MUSC_UlariSiegeHorn</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <range>2.42</range>
+      <meleeDamageDef>MUSC_UlariSiegeHornDamage</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Smash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Smash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Smash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Smash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <ManeuverDef>
+    <defName>MUSC_UlariConcussiveKick</defName>
+    <requiredCapacity>MUSC_UlariConcussiveKick</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <range>2.42</range>
+      <meleeDamageDef>MUSC_UlariConcussiveKickDamage</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Smash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Smash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Smash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Smash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <ManeuverDef>
+    <defName>MUSC_UlariKaiserBlade</defName>
+    <requiredCapacity>MUSC_UlariKaiserBlade</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <range>2.42</range>
+      <meleeDamageDef>MUSC_UlariKaiserBladeDamage</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Slash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Slash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Slash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Slash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+</Defs>

@@ -1,0 +1,1936 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    [파일 개요]
+    저그 유닛(Pawn)의 종족(Race) 및 기본 능력치를 정의하는 문서입니다.
+    - Zergling: 빠른 근접 돌격 유닛
+    - Hydralisk: 원거리 가시 공격을 하는 중형 저그 유닛
+    - MUSC_Broodling: 감염을 유발하는 근접 공격 저그 유닛 (통합 LifeStage 방식)
+    - MUSC_WalkingScourge: 사망 시 폭발 + 브루들링 스폰하는 담즙 공격 유닛
+
+    [File Summary]
+    Defines the Race and base stats of Zerg units(Pawns).
+    - Zergling: Fast melee assault unit.
+    - Hydralisk: Medium Zerg unit with ranged spine attack.
+    - MUSC_Broodling: Melee Zerg unit that causes infection (Unified LifeStage approach).
+    - MUSC_WalkingScourge: Bile-spitting unit that explodes on death + spawns broodlings.
+    
+    ============================================
+    [브루들링 구조 변경 안내 / Broodling Structure Change Notes]
+    ============================================
+    
+    이전 분리형 방식 (DISABLED):
+      - MUSC_Broodling (성체 ThingDef)
+      - MUSC_Broodling_Larva (유충 ThingDef) ← 별도 종족
+      - 문제점: 유충→성체 변신 시 C# 코드로 삭제 후 재스폰 필요, 복잡하고 버그 발생 확률 높음
+    
+    현재 통합형 방식 (ACTIVE):
+      - MUSC_Broodling 하나의 ThingDef에 2개 LifeStage 포함
+      - LifeStage 0 (0~3일): 유충 단계 (drawSize 0.8, 낮은 스탯)
+      - LifeStage 1 (3일+): 성체 단계 (drawSize 1.4, 정상 스탯)
+      - 장점: 림월드 기본 성장 시스템 활용, XML만으로 자동 성장, 코드 불필요
+    
+    사용법: 기생충에서 스폰 시 AgeBiologicalTicks = 0 설정하면 유충으로 시작
+    
+    Old separated approach (DISABLED):
+      - MUSC_Broodling (Adult ThingDef)
+      - MUSC_Broodling_Larva (Larva ThingDef) ← Separate race
+      - Problem: Larva→Adult transformation requires C# code to delete and respawn, complex and bug-prone
+    
+    Current unified approach (ACTIVE):
+      - Single MUSC_Broodling ThingDef with 2 LifeStages
+      - LifeStage 0 (0~3 days): Larva (drawSize 0.8, low stats)
+      - LifeStage 1 (3+ days): Adult (drawSize 1.4, normal stats)
+      - Advantage: Uses RimWorld's built-in growth system, XML-only auto-growth, no code needed
+    
+    Usage: Set AgeBiologicalTicks = 0 when spawning from parasite to start as larva
+  -->
+<Defs>
+
+  <!-- ========== Zergling (Race) ========== -->
+  <ThingDef ParentName="BaseInsect" Name="MUSC_ZerglingRaceTemplate">
+    <defName>MUSC_Zergling</defName>
+    <label>zergling</label>
+    <!-- 한국어번역: 저글링-->
+    <description>The Zergling is the most fundamental yet lethal assault strain of the Zerg Swarm. A muscular monstrosity the size of a bull, it traverses the battlefield with unimaginable speed. Its scythe-like forelimbs are composed of a self-sharpening bio-steel alloy, boasting cutting power that easily shreds through standard power armor. The elasticity of its specialized musculature allows its strikes to reach supersonic speeds, delivering devastating impact. Encased in a hardened chitinous plating, it can withstand small-arms fire with ease. Typically operating in vast numbers, these creatures are the very embodiment of the Swarm's terror, specialized in flanking and annihilating their prey.</description>
+<!--저그 군단의 가장 기초적이면서도 치명적인 돌격병입니다. 황소와 맞먹는 크기의 근육질 몸구조를 가진 이 괴수는 상상을 초월하는 속도로 전장을 누빕니다.
+저글링의 낫과 같은 앞다리는 자가 첨예화되는 생체강 성분으로 이루어져, 표준 강화갑옷을 손쉽게 관통하는 절삭력을 자랑합니다.
+특히 공격 시 근육의 탄성을 이용한 타격은 음속에 도달할 정도로 빠르고 강력합니다. 단단한 키틴질 장갑 덕분에 소화기 사격으로는 저지하기 까다롭습니다. 이들은 주로 무리 지어 행동하며, 사냥감을 포위하고 섬멸하는 군단의 공포 그 자체입니다.-->
+    
+	 <statBases>
+      <MoveSpeed>4.9</MoveSpeed>
+      <ComfyTemperatureMin>-35</ComfyTemperatureMin>
+	  <ComfyTemperatureMax>48</ComfyTemperatureMax> <!--높은대사량과 지속적인 아드레날린분비로 근육조직이 열에 취약함 -->
+	  <Flammability>0.9</Flammability> <!-- 10% 상향: 불 취약성 증가 -->
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">55</MinimumContainmentStrength>
+	  <PainShockThreshold>1.4</PainShockThreshold>		 <!--아드레날린 분비로 고통한계 높음-->
+      <MarketValue>220</MarketValue>
+      <MeatAmount>30</MeatAmount>
+	  <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt> <!-- 몽둥이찜질에 약함-->
+      <ArmorRating_Sharp>0.39</ArmorRating_Sharp> <!-- 키틴질과 생체강으로 이루어진 외피로 단단한외피를 두름 -->
+      <MeleeHitChance>5</MeleeHitChance>
+      <!-- 독성 및 오염 면역 -->
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+	<uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/Zergling/Zergling</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/Zergling/Zergling</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <!-- 플레이테스트7 메모 반영: 저글링 스케일 25% 축소 -->
+      <drawSize>0.6</drawSize>
+    </graphicData>
+    <!-- 크립 버프 컴포넌트 (ThingDef 레벨) -->
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>0.75</bioferriteDensity>
+      </li>
+    </comps>
+    <race>
+      <hasGenders>false</hasGenders>
+	  <trainability>None</trainability>
+      <body >MUSC_Body_Zergling</body>
+      <thinkTreeMain>Zergling_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+	  <baseHungerRate>0.95</baseHungerRate> <!--높은대사량 반영: 야생저글링은 사냥을 자주함-->
+      <baseBodySize>0.55</baseBodySize> <!-- 인간 허리높이쯤 오는 사이즈로 큰 멧돼지만함-->
+      <baseHealthScale>0.95</baseHealthScale> 
+      <lifeExpectancy>6</lifeExpectancy>
+      <lifeStageAges>
+			<!--<li>
+				<def>Zergling Cacoon</def>
+				<minAge>0</minAge>
+			</li>
+			<li>
+				<def>Zergling Juvenile</def>
+				<minAge>0.03</minAge>
+			</li>-->
+			<li>
+				<def>ZerglingAdult</def>
+				<minAge>0</minAge>
+				<soundWounded>MUSC_Zergling_Wounded</soundWounded>
+				<soundDeath>MUSC_Zergling_Death</soundDeath>
+				<soundCall>MUSC_Zergling_Idle</soundCall>
+				<soundAngry>MUSC_Zergling_Angry</soundAngry>
+			</li>
+		</lifeStageAges>
+      <soundMeleeHitPawn>MUSC_Zergling_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_Zergling_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>MUSC_Zergling_MeleeMiss</soundMeleeMiss>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+		<!-- Anomaly: 뒤틀린 고기 -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">20</Meat_Twisted>
+        <MUSC_KeratinShell>8</MUSC_KeratinShell>
+      </butcherProducts>
+
+	<tools>
+        <li>
+          <label>scythe claws(stab)</label> <!-- 공격용 낫 발톱 -->
+          <capacities>
+			  <li>Stab</li>
+		  </capacities>
+          <power>6</power>
+		<armorPenetration>0.14</armorPenetration>
+          <cooldownTime>0.9</cooldownTime>
+			<linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup> <!-- 바디파트없으면 공격못함 어디연결되어있는지 -->
+			<chanceFactor>1.0</chanceFactor>
+		</li>
+		  <li>
+			  <label>scythe claws(cut)</label>
+			  <!-- 공격용 낫 발톱 -->
+			  <capacities>
+				  <li>Cut</li>
+			  </capacities>
+			  <power>5</power>
+			  <armorPenetration>0.11</armorPenetration>
+			  <cooldownTime>1.02</cooldownTime>
+			  <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+			  <!-- 바디파트없으면 공격못함 어디연결되어있는지 -->
+			  <chanceFactor>0.4</chanceFactor>
+		  </li>
+        <li>
+          <label>mandibles</label>
+          <capacities>
+			  <li>Cut</li>
+		  </capacities>
+          <power>5</power>
+          <cooldownTime>1.6</cooldownTime>
+			<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+			<chanceFactor>0.2</chanceFactor>
+        </li>
+		  <li>
+			  <label>head</label>
+			  <capacities>
+				  <li>Blunt</li>
+			  </capacities>
+			  <power>6</power>
+			  <cooldownTime>2</cooldownTime>
+			  <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+			  <chanceFactor>0.2</chanceFactor>
+		  </li>
+      </tools>  
+  </ThingDef>
+	<!-- ========== 저글링 폰카인드 야생 ========== -->
+	<PawnKindDef ParentName="AnimalKindBase">
+		<defName>MUSC_Zergling_Wild</defName>
+		<label>wild zergling</label>
+    <!-- 한국어 번역: 야생 저글링 -->
+		<race>MUSC_Zergling_WildRace</race>
+		<combatPower>75</combatPower>
+		<ecoSystemWeight>0.05</ecoSystemWeight>
+		<canArriveManhunter>true</canArriveManhunter>
+    <lifeStages>
+    <li>
+      <bodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Zergling/Zergling</texPath>
+        <!-- 플레이테스트7 메모 반영: 2.2 -> 1.65 (25% 축소) -->
+        <drawSize>1.65</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </bodyGraphicData>
+      <dessicatedBodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Zergling/ZerglingDessicated</texPath>
+        <drawSize>1.65</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.42, 0, .34)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.42, 0, .34)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </dessicatedBodyGraphicData>
+    </li>
+  </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_ZerglingLeap</li>
+    </abilities>
+	</PawnKindDef>
+	<!-- ========== 저글링 폰카인드 군단 ========== -->
+	<PawnKindDef ParentName="AnimalKindBase">
+		<defName>MUSC_Zergling</defName>
+		<label>zergling</label>
+		<race>MUSC_Zergling</race>
+		<defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+		<combatPower>75</combatPower>
+		<ecoSystemWeight>0</ecoSystemWeight>
+		<canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+    <li>
+      <bodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Zergling/Zergling</texPath>
+        <!-- 플레이테스트7 메모 반영: 2.2 -> 1.65 (25% 축소) -->
+        <drawSize>1.65</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </bodyGraphicData>
+      <dessicatedBodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Zergling/ZerglingDessicated</texPath>
+        <drawSize>1.65</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.42, 0, .34)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.42, 0, .34)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </dessicatedBodyGraphicData>
+    </li>
+  </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_ZerglingLeap</li>
+    </abilities>
+	</PawnKindDef>
+
+  <!-- ========== Hydralisk (Race) ========== -->
+  <ThingDef ParentName="BaseInsect" Name="MUSC_HydraliskRaceTemplate">
+    <defName>MUSC_Hydralisk</defName>
+    <label>hydralisk</label>
+    <!-- 한국어 번역: 히드라리스크 -->
+    <description>The Hydralisk is a terrifying ranged combat strain of the Zerg Swarm. Unlike the swarming Zergling, the Hydralisk is a serpent-like beast that fires armor-piercing spines from its upper carapace plates. Evolving from the peaceful slothien, it has been twisted into a biological killing machine. Its muscular structure allows it to launch volleys of spines with the force of a railgun, easily piercing plasteel armor.\n\nWhile primarily a sniper unit, it possesses massive scythe-like arms for close-quarters savagery. If an enemy closes the distance, the Hydralisk switches to these blades, using them as stabilizers for firing or as deadly melee weapons. Its regenerative carapace and high pain tolerance make it a durable threat on the battlefield.</description>
+    <!--히드라리스크는 저그 군단의 공포스러운 원거리 전투 개체입니다. 저글링과는 달리, 히드라리스크는 상부 갑피에서 철갑 관통 가시를 발사하는 뱀과 같은 괴수입니다. 온순한 초식동물이었던 슬로시엔에서 진화하여 생체 살인 병기로 뒤틀렸습니다. 강력한 근육 구조를 통해 가시를 레일건과 같은 위력으로 발사하여 플라스틸 장갑조차 쉽게 뚫어버립니다.\n\n주로 저격수 역할을 수행하지만, 근접 전투를 위한 거대한 낫과 같은 팔을 가지고 있습니다. 적이 접근하면 이 칼날을 휘둘러 치명적인 공격을 가합니다. 재생성 갑피와 높은 고통 내성을 지녀 전장에서 끈질기게 살아남습니다.-->
+
+    <statBases>
+      <MoveSpeed>2.6</MoveSpeed>
+      <ComfyTemperatureMin>-40</ComfyTemperatureMin>
+      <ComfyTemperatureMax>53</ComfyTemperatureMax>
+      <Flammability>0.7</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">60</MinimumContainmentStrength>
+      <PainShockThreshold>1.1</PainShockThreshold>
+      <MarketValue>650</MarketValue>
+      <MeatAmount>40</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.21</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.62</ArmorRating_Sharp>
+      <!-- 독성 및 오염 면역 -->
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+    <uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/Hydralisk/Hydralisk</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/Hydralisk/Hydralisk</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>2.34</drawSize> <!-- 요청 반영: 현재값(2.64) 대비 10% 축소 -->
+      <shadowData>
+        <volume>(0.5, 0.7, 0.5)</volume>
+        <offset>(0,0,-0.3)</offset>
+      </shadowData>
+    </graphicData>
+    <!-- 크립 버프 컴포넌트 (ThingDef 레벨) -->
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="MUSC_Zerg.CompProperties_ZergWaterAdaptationBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>1.5</bioferriteDensity>
+      </li>
+    </comps>
+    <race>
+      <hasGenders>false</hasGenders>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Hydralisk_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <body>MUSC_Body_Hydralisk</body>
+      <trainability>None</trainability>
+      <baseHungerRate>0.9</baseHungerRate>
+      <baseBodySize>2.4</baseBodySize> <!-- Centipede(3.0) * 0.8 -->
+      <baseHealthScale>3.4</baseHealthScale>
+      <lifeExpectancy>8</lifeExpectancy>
+      <lifeStageAges>
+			<!--<li>
+				<def>Zergling Cacoon</def>
+				<minAge>0</minAge>
+			</li>
+			<li>
+				<def>Zergling Juvenile</def>
+				<minAge>0.03</minAge>
+			</li>-->
+			<li>
+				<def>HydraliskAdult</def>
+				<minAge>0</minAge>
+				<soundWounded>MUSC_Hydralisk_Wounded</soundWounded>
+				<soundDeath>MUSC_Hydralisk_Death</soundDeath>
+				<soundCall>MUSC_Hydralisk_Idle</soundCall>
+				<soundAngry>MUSC_Hydralisk_Angry</soundAngry>
+			</li>
+		</lifeStageAges>
+      <soundMeleeHitPawn>MUSC_Hydralisk_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_Hydralisk_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+
+      <!-- 도축 드랍 -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">40</Meat_Twisted>
+        <MUSC_KeratinShell>24</MUSC_KeratinShell>
+        <Chemfuel>25</Chemfuel>
+      </butcherProducts>
+
+    <tools>
+      <!-- 근접 공격: 낫 (Scythe Arms) -->
+      <li>
+        <label>scythe arms</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>15</power>
+        <cooldownTime>2.5</cooldownTime>
+        <armorPenetration>0.10</armorPenetration>
+        <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+        <chanceFactor>1.2</chanceFactor>
+      </li>
+      <!-- 근접 공격: 낫 둔기피해(Scythe Arms) -->
+      <li>
+        <label>scythe arms</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>15</power>
+        <cooldownTime>3.5</cooldownTime>
+        <armorPenetration>0.10</armorPenetration>
+        <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+        <chanceFactor>0.5</chanceFactor>
+      </li>
+      <!-- 근접 공격: 턱 (Mandibles) -->
+      <li>
+        <label>mandibles</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>3.6</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+
+  </ThingDef>
+
+  <!-- ========== 히드라리스크 폰카인드 야생 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Hydralisk_Wild</defName>
+    <label>wild hydralisk</label>
+    <!-- 한국어 번역: 야생 히드라리스크 -->
+    <race>MUSC_Hydralisk_WildRace</race>
+    <combatPower>180</combatPower>
+    <ecoSystemWeight>0.05</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+     <lifeStages>
+    <li>
+      <bodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Hydralisk/Hydralisk</texPath>
+        <drawSize>2.38</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </bodyGraphicData>
+      <dessicatedBodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Hydralisk/HydraliskDessicated</texPath>
+        <drawSize>2.38</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </dessicatedBodyGraphicData>
+    </li>
+  </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_HydraliskSpine</li>
+    </abilities>
+	</PawnKindDef>
+  
+  <!-- ========== 히드라리스크 폰카인드 군단 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Hydralisk</defName>
+    <label>hydralisk</label>
+    <race>MUSC_Hydralisk</race>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <combatPower>180</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+     <lifeStages>
+    <li>
+      <bodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Hydralisk/Hydralisk</texPath>
+        <drawSize>2.38</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </bodyGraphicData>
+      <dessicatedBodyGraphicData>
+        <texPath>Things/Pawn/Zerg/Hydralisk/HydraliskDessicated</texPath>
+        <drawSize>2.38</drawSize>
+        <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </attachPoints>
+      </dessicatedBodyGraphicData>
+    </li>
+  </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_HydraliskSpine</li>
+    </abilities>
+  </PawnKindDef>
+
+  <!-- ========== Broodling (Race) ========== -->
+  <ThingDef ParentName="BaseInsect" Name="MUSC_BroodlingRaceTemplate">
+    <defName>MUSC_Broodling</defName>
+    <label>broodling</label>
+    <!-- 한국어 번역: 브루들링 -->
+    <description>Broodlings are small but vicious Zerg creatures that spawn from the corpses of biological hosts infected by the Swarm. Though fragile and short-lived, they possess incredible speed and aggression. Their twin scythe-arms can tear through flesh and light armor with surprising ease. They exist solely to sow chaos and spread the infection further before their inevitable rapid metabolic burnout.</description>
+    <!--브루들링은 군단에 감염된 생체 숙주의 시체에서 태어나는 작지만 흉포한 저그 생명체입니다. 비록 약하고 수명이 짧지만, 놀라운 속도와 공격성을 지니고 있습니다. 쌍낫 형태의 앞다리는 살점과 경장갑을 놀라울 정도로 쉽게 찢어발깁니다. 이들은 피할 수 없는 급격한 대사 붕괴로 죽기 전까지 혼란을 야기하고 감염을 확산시키는 목적만을 위해 존재합니다.-->
+    
+    <statBases>
+      <MoveSpeed>3.9</MoveSpeed>
+      <ComfyTemperatureMin>-25</ComfyTemperatureMin>
+      <ComfyTemperatureMax>65</ComfyTemperatureMax>
+      <Flammability>0.7</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">45</MinimumContainmentStrength>
+      <PainShockThreshold>1.2</PainShockThreshold>
+      <MarketValue>100</MarketValue>
+      <MeatAmount>15</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <!-- 독성 및 오염 면역 -->
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+    <uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/Broodling/Broodling</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>1.4</drawSize>
+      <shadowData>
+        <volume>(0.3, 0.4, 0.3)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <!-- 크립 버프 컴포넌트 (ThingDef 레벨) -->
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>0.75</bioferriteDensity>
+      </li>
+    </comps>
+    <race>
+      <hasGenders>false</hasGenders>
+      <trainability>None</trainability>
+      <thinkTreeMain>Zerg_SimpleThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <body>MUSC_Body_Broodling</body> <!-- 브루들링 전용 곤충형 바디 -->
+      <baseHungerRate>0.5</baseHungerRate>
+      <baseBodySize>0.54</baseBodySize>
+      <baseHealthScale>0.62</baseHealthScale>
+      <lifeExpectancy>5</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>BroodlingLarva</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>BroodlingAdult</def>
+          <minAge>0.0055</minAge> <!-- 2일 후 성체 (0.0055년 = 2일) -->
+          <soundWounded>MUSC_Broodling_Wounded</soundWounded>
+          <soundDeath>MUSC_Broodling_Death</soundDeath>
+          <soundCall>MUSC_Broodling_Idle</soundCall>
+          <soundAngry>MUSC_Broodling_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>MUSC_Broodling_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_Broodling_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">6</Meat_Twisted>
+        <MUSC_KeratinShell>4</MUSC_KeratinShell>
+      </butcherProducts>
+
+    <tools>
+    <li>
+        <label>Claws</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Scratch</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>BroodlingDigLeg</linkedBodyPartsGroup>
+        <chanceFactor>1</chanceFactor>
+      </li>
+      <li>
+        <label>Broodling Ovipositor</label>
+        <capacities>
+          <li>MUSC_InfectiousScratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>3.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.15</chanceFactor> <!-- 16차 피드백: 감염 툴 선택 확률 +5% -->
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>4</power>
+        <cooldownTime>2.0</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  
+
+  <!-- ========== 브루들링 폰카인드 (통합 - 유충→성체 자동 성장) ========== -->
+  <!-- 
+    [UNIFIED BROODLING PAWNKINDDEF]
+    
+    This PawnKindDef uses the unified MUSC_Broodling race.
+    Broodlings automatically grow from larva to adult after 3 days.
+    
+    [통합 브루들링 폰카인드]
+    
+    이 PawnKindDef는 통합된 MUSC_Broodling Race를 사용합니다.
+    브루들링은 3일 후 유충에서 성체로 자동 성장합니다.
+    
+    LifeStage 0 (0~3 days): Larva - Small, weak, fast
+    LifeStage 1 (3+ days): Adult - Full size, full power
+  -->
+  
+  <!-- ========== 브루들링 폰카인드 야생 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Broodling_Wild</defName>
+    <label>wild broodling</label>
+    <!-- 한국어 번역: 야생 브루들링 -->
+    <race>MUSC_Broodling_WildRace</race>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0.03</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <aiAvoidCover>true</aiAvoidCover>
+    <lifeStages>
+      <!-- Larva Stage (0~3 days) -->
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>0.86</drawSize>  <!-- Small size -->
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.32, 0, .25)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.32, 0, .25)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.28, 0, -.24)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.28, 0, -.24)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>0.86</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.34, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.34, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.32, 0, -.18)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.32, 0, -.18)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+      <!-- Adult Stage (3+ days) -->
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>1.48</drawSize>  <!-- Full size -->
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.42, 0, .26)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.42, 0, .26)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.44)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.44)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>1.48</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.50, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.50, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.46, 0, -.38)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.46, 0, -.38)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  
+  <!-- ========== 브루들링 폰카인드 군단 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Broodling</defName>
+    <label>broodling</label>
+    <race>MUSC_Broodling</race>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <aiAvoidCover>true</aiAvoidCover>
+    <lifeStages>
+      <!-- Larva Stage (0~3 days) -->
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>0.86</drawSize>  <!-- Small size -->
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.32, 0, .25)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.32, 0, .25)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.28, 0, -.24)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.28, 0, -.24)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>0.86</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.34, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.34, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.32, 0, -.18)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.32, 0, -.18)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+      <!-- Adult Stage (3+ days) -->
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>1.48</drawSize>  <!-- Full size -->
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.42, 0, .26)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.42, 0, .26)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.44)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.44)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>1.48</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.50, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.50, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.46, 0, -.38)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.46, 0, -.38)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ========== 브루들링 유충 폰카인드 (스폰풀 전용) ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Broodling_Larva</defName>
+    <label>broodling larva</label>
+    <race>MUSC_Broodling</race>
+    <combatPower>90</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>0.86</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.32, 0, .25)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.32, 0, .25)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.28, 0, -.24)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.28, 0, -.24)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>0.86</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.34, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.34, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.32, 0, -.18)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.32, 0, -.18)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/Broodling</texPath>
+          <drawSize>1.48</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.42, 0, .26)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.42, 0, .26)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.44)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.44)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Broodling/BroodlingDessicated</texPath>
+          <drawSize>1.48</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.50, 0, .18)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.50, 0, .18)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.46, 0, -.38)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.46, 0, -.38)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  
+  <!-- DISABLED: Old separate PawnKindDefs
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Broodling_Adult</defName>
+    ...
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Broodling_Larva</defName>
+    ...
+  </PawnKindDef>
+  -->
+
+  <!-- ========== Walking Scourge (Race) ========== -->
+
+   <!-- [파일: MUSC_Zerg_Pawns.xml]
+    
+    워킹스커지 종족 정의
+    - 근육질 살덩이 괴물, 화학연료 저장 종양 보유
+    - 사망 시 폭발 + 브루들링 유충 2마리 스폰
+    - 담즙 투사체 원거리 공격 (사거리 14, 최소 5)
+    - 빨간 피 (BaseInsect 상속)
+    
+    Walking Scourge race definition
+    - Muscular flesh monster with chemfuel storage tumors
+    - Explodes on death + spawns 2 broodling larvae
+    - Bile projectile ranged attack (range 14, min 5)
+    - Red blood (inherited from BaseInsect)
+  -->
+  <ThingDef ParentName="BaseInsect" Name="MUSC_WalkingScourgeRaceTemplate">
+    <defName>MUSC_WalkingScourge</defName>
+    <label>walking scourge</label>
+      <!-- 한국어 번역: 워킹 스커지 -->
+    <description>A grotesque Zerg bio-form designed for colony management and area denial. Unlike other Zerg strains, the Walking Scourge has minimal chitinous plating, instead sporting a muscular, membrane-covered body riddled with chemfuel-filled tumor sacs. Its oversized digestive system processes organic matter into volatile fuel, making it a living bomb. When threatened, it launches globs of corrosive bile that explode on impact, coating enemies in debilitating slime. Upon death, the creature's chemfuel reserves detonate violently, often spawning parasitic broodlings from its ruptured carcass.</description>
+    <!-- 
+      군락 관리와 지역 거부를 위해 설계된 기괴한 저그 생체 병기입니다. 
+      다른 저그 변종들과 달리 워킹 스커지는 키틴질 갑각이 최소화된 대신, 화학연료가 가득 찬 종양 주머니로 뒤덮인 근육질의 막질 몸체를 지니고 있습니다. 
+      비대해진 소화 기관은 유기물을 휘발성 연료로 변환하여 이 생명체를 살아있는 폭탄으로 만듭니다. 
+      위협을 느끼면 충돌 시 폭발하는 부식성 담즙 덩어리를 발사하여 적을 무력화시키는 점액으로 뒤덮습니다. 
+      사망 시 내부의 화학연료가 격렬하게 폭발하며, 종종 파열된 사체에서 기생 브루들링이 튀어나옵니다. 
+    -->
+    
+    <statBases>
+      <MoveSpeed>3.2</MoveSpeed>
+      <ComfyTemperatureMin>-20</ComfyTemperatureMin>
+      <ComfyTemperatureMax>55</ComfyTemperatureMax>
+      <Flammability>2.2</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">50</MinimumContainmentStrength>
+      <PainShockThreshold>0.9</PainShockThreshold>
+      <MarketValue>380</MarketValue>
+      <MeatAmount>20</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+      <!-- 독성 및 오염 면역 -->
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+    
+    <uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourge</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourge</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <!-- 8차 피드백: 워킹스커지 드로우사이즈 40% 축소 -->
+      <drawSize>1.78</drawSize> <!-- 요청 반영: 현재값(1.62) 대비 10% 확대 -->
+      <shadowData>
+        <volume>(0.4, 0.6, 0.4)</volume>
+        <offset>(0,0,-0.2)</offset>
+      </shadowData>
+    </graphicData>
+    
+    <!-- 크립 버프 컴포넌트 (ThingDef 레벨) -->
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>20</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>1.0</bioferriteDensity>
+      </li>
+    </comps>
+    
+    <race>
+      <hasGenders>false</hasGenders>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>WalkingScourge_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <!-- 번역팀 참고(한글): 워킹스커지 전용 종양/sac 바디 사용 -->
+      <body>MUSC_Body_WalkingScourge</body>
+      <trainability>None</trainability>
+      <baseHungerRate>0.85</baseHungerRate>
+      <baseBodySize>1.2</baseBodySize>
+      <baseHealthScale>1.65</baseHealthScale>
+      <lifeExpectancy>7</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>ZerglingAdult</def> <!-- Reuse existing -->
+          <minAge>0</minAge>
+          <soundWounded>MUSC_WalkingScourge_Wounded</soundWounded>
+          <soundDeath>MUSC_WalkingScourge_Death</soundDeath>
+          <soundCall>MUSC_WalkingScourge_Idle</soundCall>
+          <soundAngry>MUSC_WalkingScourge_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>MUSC_WalkingScourge_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_WalkingScourge_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+      
+      <!-- [Blood Settings - Fleshbeast Reference] -->
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+      
+      <!-- Butcher drops -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+      <!-- 사망 시 폭발 (RimWorld 1.5+ 구조) -->
+      <deathAction>
+        <workerClass>MUSC_Zerg.DeathActionWorker_WalkingScourge</workerClass>
+      </deathAction>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">50</Meat_Twisted>
+        <MUSC_KeratinShell>2</MUSC_KeratinShell>
+        <Chemfuel>25</Chemfuel>
+      </butcherProducts>
+    
+    
+    <!-- Melee tools -->
+    <tools>
+      <li>
+        <label>acidic appendage</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2.5</cooldownTime>
+        <linkedBodyPartsGroup>ZergScytheArm</linkedBodyPartsGroup>
+        <chanceFactor>0.8</chanceFactor>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ========== 워킹스커지 폰카인드 야생 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_WalkingScourge_Wild</defName>
+    <label>wild walking scourge</label>
+      <!-- 한국어 번역: 야생 워킹 스커지 -->
+    <race>MUSC_WalkingScourge_WildRace</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0.02</ecoSystemWeight>
+    <canArriveManhunter>true</canArriveManhunter>
+    <aiAvoidCover>true</aiAvoidCover>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourge</texPath>
+          <!-- 8차 피드백: 2.7 -> 1.62 (40% 축소) -->
+          <drawSize>1.78</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourgeDessicated</texPath>
+          <drawSize>1.78</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_WalkingScourge_Bile</li>
+    </abilities>
+  </PawnKindDef>
+  
+  <!-- ========== 워킹스커지 폰카인드 군단 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_WalkingScourge</defName>
+    <label>walking scourge</label>
+    <race>MUSC_WalkingScourge</race>
+    <combatPower>110</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <aiAvoidCover>true</aiAvoidCover>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourge</texPath>
+          <!-- 8차 피드백: 2.7 -> 1.62 (40% 축소) -->
+          <drawSize>1.78</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/WalkingScourge/WalkingScourgeDessicated</texPath>
+          <drawSize>1.78</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_WalkingScourge_Bile</li>
+    </abilities>
+  </PawnKindDef>
+
+  <!-- ========== 감염된 해병 (Infested Marine) ========== -->
+  <!-- 
+    [파일: MUSC_Zerg_Pawns.xml]
+    
+    감염된 해병 종족 정의
+    - 저그 감염체에 의해 감염된 우주해병
+    - 히드라보다 약하지만 저글링/브루들링/워킹스커지보다 강함
+    - 구식 차지라이플로 난사, 5칸 이내 접근 시 근접 돌격
+    - 근접 공격 중 10% 확률로 자폭 (수류탄 보단 약한급)
+    
+    Infested Marine race definition
+    - Space marines infected by Zerg parasites
+    - Weaker than Hydralisk but stronger than Zergling/Broodling/WalkingScourge
+    - Sprays with corroded charge rifle, switches to melee when enemy within 5 tiles
+    - 10% chance to suicide bomb during melee (grenade-level explosion)
+    
+    저그 감염체에의해 감염된 우주해병들입니다. 한때 메카노이드들과 용맹하게 싸우던 우주해병들은 
+    이제는 저그군락의 노예가되어 저그군락을 위해 싸웁니다. 몸에 솟아난 기괴한 팔과 종양은 
+    이들의 정신마저 좀먹어 흐릿한 의식으로 무의식적인 말만 반복할 뿐입니다.
+  -->
+  <ThingDef ParentName="BaseInsect">
+    <defName>MUSC_InfestedMarine</defName>
+    <label>infested marine</label>
+    <!-- 한국어 번역: 감염된 해병  -->
+    <description>Space marines once fought valiantly against mechanoids. Now, infected by Zerg parasites, they serve the Swarm as mindless slaves. Grotesque tumors and mutated limbs sprout from their corrupted bodies, while their shattered minds can only mumble incoherent words. They spray suppressive fire with corroded charge rifles, then charge into melee - sometimes detonating themselves in a final act of destruction.</description>
+    <!-- 한국어 번역:  한때 우주를 누비며 메카노이드와 맞서 싸웠던 우주해병들은 이제 저그에 감염되어 저그를위해 싸우는 충실한 저그의 노예로 변했습니다. 끔찍하고 기괴한 종양덩어리들이 피부를 튀어나와 꿈틀거리며, 한때 해병이었던 마지막 기억속 문장들을 의미없이 공허하게 외치고 있습니다. 이들은 장비한 노후화된 전자기 소총을 난사하며 탄약을 소진하고 나면 한손에 수류탄을 들고 최후의 돌격을 감행합니다.  -->
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <ComfyTemperatureMin>-30</ComfyTemperatureMin>
+      <ComfyTemperatureMax>50</ComfyTemperatureMax>
+      <Flammability>0.5</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">55</MinimumContainmentStrength>
+      <PainShockThreshold>0.9</PainShockThreshold>
+      <MarketValue>300</MarketValue>
+      <MeatAmount>40</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <!-- 방어: Sharp는 높게 (낡은 파워아머), Blunt/Heat는 중간 이하 -->
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>  <!-- 8차 밸런스: 샤프 아머 하향 -->
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <!-- 독성 및 오염 면역 -->
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+    
+    <uiIconScale>1.4</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/InfestedMarine/Infestedhu</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/InfestedMarine/Infestedhu</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>1.5</drawSize>
+      <shadowData>
+        <volume>(0.4, 0.5, 0.4)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    
+    <!-- 크립 버프 컴포넌트 (ThingDef 레벨) -->
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.45, 0, .38)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.45, 0, .38)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.38, 0, -.42)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.38, 0, -.42)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>0.75</bioferriteDensity>
+      </li>
+    </comps>
+    <race>
+      <hasGenders>false</hasGenders>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>InfestedMarine_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <body>Human</body>  <!-- 인간형 바디 사용 -->
+      <trainability>None</trainability>
+      <baseHungerRate>0.5</baseHungerRate>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.05</baseHealthScale> 
+      <lifeExpectancy>5</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>MUSC_InfestedMarine_Wounded</soundWounded>
+          <soundDeath>MUSC_InfestedMarine_Death</soundDeath>
+          <soundCall>MUSC_InfestedMarine_Idle</soundCall>
+          <soundAngry>MUSC_InfestedMarine_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>MUSC_InfestedMarine_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_InfestedMarine_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+      
+      <!-- 피 설정 -->
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <bleedRateFactor>0.8</bleedRateFactor> <!-- 전 저그 공통: 출혈량 20% 감소 -->
+      
+      <!-- 도축 드랍 -->
+      <specificMeatDef>Meat_Human</specificMeatDef>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">20</Meat_Twisted>
+        <MUSC_KeratinShell>4</MUSC_KeratinShell>
+      </butcherProducts>
+
+    
+    <!-- 근접 공격 도구 -->
+    <tools>
+      <!-- 일반 근접 공격 (90% 확률) -->
+      <li>
+        <label>mutated fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <chanceFactor>0.9</chanceFactor>  <!-- 일반 공격 90% -->
+      </li>
+      <li>
+        <label>mutated fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <chanceFactor>0.9</chanceFactor>
+      </li>
+      
+      <!-- 자폭 공격(선택 확률 5%) -->
+      <li>
+        <label>volatile implosion sac</label>
+        <capacities>
+          <li>MUSC_InfestedSuicideBomb</li>
+        </capacities>
+        <power>1</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <chanceFactor>0.00</chanceFactor>  <!-- 확률은 Harmony 근접명중 fallback(18%) 단일 경로로 관리 -->
+      </li>
+    </tools>
+  </ThingDef>
+  
+  <!-- ========== 감염된 해병 폰카인드 ========== -->
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_InfestedMarine</defName>
+    <label>infested marine</label>
+    <race>MUSC_InfestedMarine</race>
+    <combatPower>100</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <aiAvoidCover>true</aiAvoidCover>  <!-- 제압사격 후 돌격 체감 강화를 위해 엄폐 회피 -->
+    <minGenerationAge>1</minGenerationAge>
+    <maxGenerationAge>4</maxGenerationAge>
+    
+    <!-- 완전 무기 방식: 지정 무기만 장착 -->
+    <weaponMoney>500~500</weaponMoney>
+    <weaponTags>
+      <li>MUSC_InfestedMarineGun</li>
+    </weaponTags>
+    
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/InfestedMarine/Infestedhu</texPath>
+          <drawSize>1.5</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/InfestedMarine/InfestedhuDessicated</texPath>
+          <drawSize>1.5</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.45, 0, .38)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .38)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.38, 0, -.42)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.38, 0, -.42)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ========== Ulari (Boss Race) ========== -->
+  <ThingDef ParentName="BaseInsect" Name="MUSC_UlariRaceTemplate">
+    <defName>MUSC_Ulari</defName>
+    <label>ulari</label>
+    <!-- 한국어 번역: 울라리 -->
+    <description>A specialized subspecies of the Ultralisk-the pinnacle of Zerg evolution and the undisputed titan of the Swarm. While notably more compact than its gargantuan cousins, the Ulari still possesses the same devastating strength and absurdly thick armor that can shake the very foundations of any RimWorld. Encountering this beast is less like a fight and more like colliding with a living, breathing fortress.</description>
+    <!--
+      울라리 한글 설명:
+      막강한 저그 군단의 정점이자 진화의 최종 산물인 울트라리스크의 아종입니다.
+      기존 울트라리스크에 비해 비교적 아담한(?) 체구를 지녔지만,
+      그 속에 내재된 파괴적인 힘과 압도적인 방어력은 여전히 변방계의 지축을 뒤흔들기에 충분합니다.
+      이 생물체와 마주한다는 것은 곧 살아있는 요새와 정면으로 충돌하는 것과 같습니다.
+
+      몇몇 무지한 변방계 원주민들이 '울라리'를 '울트라리스크'또는 '울리'로 부르곤 합니다.
+    -->
+    <statBases>
+      <MoveSpeed>4.1</MoveSpeed>
+      <ComfyTemperatureMin>-50</ComfyTemperatureMin>
+      <ComfyTemperatureMax>42</ComfyTemperatureMax>
+      <Flammability>0.14</Flammability>
+      <MinimumContainmentStrength MayRequire="Ludeon.RimWorld.Anomaly">70</MinimumContainmentStrength>
+      <PainShockThreshold>5.0</PainShockThreshold>
+      <MarketValue>2600</MarketValue>
+      <MeatAmount>60</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Sharp>1.15</ArmorRating_Sharp>
+      <MeleeHitChance>9</MeleeHitChance>
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ImmunityGainSpeed>4</ImmunityGainSpeed>
+    </statBases>
+    <uiIconScale>1.5</uiIconScale>
+    <uiIconPath>Things/Pawn/Zerg/Ulari/Ulari</uiIconPath>
+    <graphicData>
+      <texPath>Things/Pawn/Zerg/Ulari/Ulari</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>4.8</drawSize>
+      <shadowData>
+        <volume>(6, 6, 8)</volume>
+        <offset>(0,0,-2)</offset>
+      </shadowData>
+    </graphicData>
+    <comps>
+      <li Class="MUSC_Zerg.CompProperties_ZergCreepBuff" />
+      <li Class="MUSC_Zerg.CompProperties_ZergWaterAdaptationBuff" />
+      <li Class="CompProperties_AttachPoints" MayRequire="Ludeon.RimWorld.Anomaly">
+        <points>
+          <li>
+            <offset>(-.6, 0, .6)</offset>
+            <type>PlatformRestraint0</type>
+          </li>
+          <li>
+            <offset>(.6, 0, .6)</offset>
+            <type>PlatformRestraint1</type>
+          </li>
+          <li>
+            <offset>(.6, 0, -.7)</offset>
+            <type>PlatformRestraint2</type>
+          </li>
+          <li>
+            <offset>(-.6, 0, -.7)</offset>
+            <type>PlatformRestraint3</type>
+          </li>
+        </points>
+      </li>
+      <li Class="CompProperties_HoldingPlatformTarget" MayRequire="Ludeon.RimWorld.Anomaly">
+        <baseEscapeIntervalMtbDays>60</baseEscapeIntervalMtbDays>
+      </li>
+      <li Class="CompProperties_Studiable" MayRequire="Ludeon.RimWorld.Anomaly">
+        <frequencyTicks>120000</frequencyTicks>
+        <knowledgeCategory>Basic</knowledgeCategory>
+        <anomalyKnowledge>1.15</anomalyKnowledge>
+        <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+      </li>
+      <li Class="CompProperties_ProducesBioferrite" MayRequire="Ludeon.RimWorld.Anomaly">
+        <bioferriteDensity>0.8</bioferriteDensity>
+      </li>
+    </comps>
+    <race>
+      <hasGenders>false</hasGenders>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Ulari_CombatThink</thinkTreeMain>
+      <thinkTreeConstant>Zerg_SimpleThinkConstant</thinkTreeConstant>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <canBecomeShambler>false</canBecomeShambler>
+      <body>MUSC_Body_Ulari</body>
+      <trainability>None</trainability>
+      <baseHungerRate>0.9</baseHungerRate>
+      <baseBodySize>9.0</baseBodySize>
+      <baseHealthScale>9.2</baseHealthScale>
+      <lifeExpectancy>12</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>MUSC_Ulari_Wounded</soundWounded>
+          <soundDeath>MUSC_Ulari_Death</soundDeath>
+          <soundCall>MUSC_Ulari_Idle</soundCall>
+          <soundAngry>MUSC_Ulari_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>MUSC_Ulari_Attack</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>MUSC_Ulari_Attack</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_MechanoidSlash_Miss</soundMeleeMiss>
+      <bleedRateFactor>0.55</bleedRateFactor> <!-- 출혈 저항 강화 -->
+      <specificMeatDef>Meat_Megaspider</specificMeatDef>
+    </race>
+      <butcherProducts>
+        <Meat_Twisted MayRequire="Ludeon.RimWorld.Anomaly">60</Meat_Twisted>
+        <MUSC_KeratinShell>55</MUSC_KeratinShell>
+        <Chemfuel>5</Chemfuel>
+      </butcherProducts>
+
+    <tools>
+      <li>
+        <label>siege horn</label>
+        <capacities>
+          <li>MUSC_UlariSiegeHorn</li>
+          <li>Blunt</li>
+        </capacities>
+        <power>45</power>
+        <armorPenetration>0.40</armorPenetration>
+        <cooldownTime>4.0</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <chanceFactor>0.4</chanceFactor>
+      </li>
+      <li>
+        <label>foreleg kick</label>
+        <capacities>
+          <li>MUSC_UlariConcussiveKick</li>
+          <li>Blunt</li>
+        </capacities>
+        <power>30</power>
+        <armorPenetration>0.22</armorPenetration>
+        <cooldownTime>2.5</cooldownTime>
+        <linkedBodyPartsGroup>Legs</linkedBodyPartsGroup>
+        <chanceFactor>0.4</chanceFactor>
+      </li>
+      <li>
+        <label>kaiser blade</label>
+        <capacities>
+          <li>MUSC_UlariKaiserBlade</li>
+          <li>Cut</li>
+        </capacities>
+        <power>26</power>
+        <armorPenetration>0.75</armorPenetration>
+        <cooldownTime>1.2</cooldownTime>
+        <linkedBodyPartsGroup>UlariKaiserBlade</linkedBodyPartsGroup>
+        <chanceFactor>1.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Ulari_Wild</defName>
+    <label>wild ulari</label>
+    <defaultFactionType Inherit="False" />
+    <race>MUSC_Ulari_WildRace</race>
+    <combatPower>950</combatPower>
+    <ecoSystemWeight>0.05</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <wildGroupSize>
+      <min>1</min>
+      <max>1</max>
+    </wildGroupSize>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Ulari/Ulari</texPath>
+          <drawSize>4.8</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.6, 0, .6)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.6, 0, .6)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.6, 0, -.7)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.6, 0, -.7)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Ulari/UlariDessicated</texPath>
+          <drawSize>4.8</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.4, 0, .85)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .85)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.5, 0, -.85)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.5, 0, -.85)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <abilities>
+      <li>MUSC_Ability_UlariRoar_Wild</li>
+    </abilities>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>MUSC_Ulari</defName>
+    <label>ulari</label>
+    <race>MUSC_Ulari</race>
+    <defaultFactionType>MUSC_ZergFaction</defaultFactionType>
+    <combatPower>950</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Ulari/Ulari</texPath>
+          <drawSize>4.8</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.6, 0, .6)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.6, 0, .6)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.6, 0, -.7)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.6, 0, -.7)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Zerg/Ulari/UlariDessicated</texPath>
+          <drawSize>4.8</drawSize>
+          <attachPoints MayRequire="Ludeon.RimWorld.Anomaly">
+            <li>
+              <offset>(-.4, 0, .85)</offset>
+              <type>PlatformRestraint0</type>
+            </li>
+            <li>
+              <offset>(.45, 0, .85)</offset>
+              <type>PlatformRestraint1</type>
+            </li>
+            <li>
+              <offset>(.5, 0, -.85)</offset>
+              <type>PlatformRestraint2</type>
+            </li>
+            <li>
+              <offset>(-.5, 0, -.85)</offset>
+              <type>PlatformRestraint3</type>
+            </li>
+          </attachPoints>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>
+
+

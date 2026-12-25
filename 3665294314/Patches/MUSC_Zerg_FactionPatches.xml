@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  [파일 개요]
+  바닐라 팩션(Insect, Entities)에 저그 팩션 예외를 추가하는 패치입니다.
+  - Insect, Entities가 저그를 적으로 인식하지 않게 합니다.
+  - PatchOperationSequence로 안전하게 처리 (타 모드 충돌 대비)
+  
+  [File Summary]
+  Patches vanilla factions (Insect, Entities) to add Zerg faction exception.
+  - Makes Insect and Entities not treat Zerg as enemy.
+  - Uses PatchOperationSequence for safety (mod conflict prevention)
+-->
+<Patch>
+
+  <!-- ========== Insect 팩션에 저그 예외 추가 ========== -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <!-- permanentEnemyToEveryoneExcept가 존재하는지 확인 후 추가 -->
+      <li Class="PatchOperationTest">
+        <xpath>Defs/FactionDef[defName="Insect"]/permanentEnemyToEveryoneExcept</xpath>
+        <success>Normal</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/FactionDef[defName="Insect"]/permanentEnemyToEveryoneExcept</xpath>
+        <value>
+          <li>MUSC_ZergFaction</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- ========== Entities 팩션에 저그 예외 추가 (Anomaly DLC) ========== -->
+  <Operation Class="PatchOperationSequence" MayRequire="Ludeon.RimWorld.Anomaly">
+    <success>Always</success>
+    <operations>
+      <!-- permanentEnemyToEveryoneExcept가 존재하는지 확인 후 추가 -->
+      <li Class="PatchOperationTest">
+        <xpath>Defs/FactionDef[defName="Entities"]/permanentEnemyToEveryoneExcept</xpath>
+        <success>Normal</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/FactionDef[defName="Entities"]/permanentEnemyToEveryoneExcept</xpath>
+        <value>
+          <li>MUSC_ZergFaction</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+</Patch>

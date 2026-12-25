@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <PawnGroupKindDef>
+    <defName>MUSC_InfestedPodCombat</defName>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  
+  <PawnGroupKindDef>
+    <defName>MUSC_UlariBossCombat</defName>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+  <FactionDef ParentName="FactionBase">
+    <defName>MUSC_ZergFaction</defName>
+    <label>zerg swarm</label>
+    <description>The Zerg Swarm is a terrifying alien bio-collective that assimilates and corrupts all life. They work in eerie cooperation with giant insects and flesh abominations, forming a nightmarish ecosystem of monsters.</description>
+    
+    <!-- 저그 군단: 끔찍한 외계 생체 집단. 곤충과 살덩이 괴물들과 기묘한 협력 관계를 형성함 -->
+
+    <pawnSingular>zerg</pawnSingular>
+    <pawnsPlural>zerg</pawnsPlural>
+    <fixedName>Zerg Swarm</fixedName>
+    <humanlikeFaction>false</humanlikeFaction>
+    <hidden>true</hidden>
+    <autoFlee>false</autoFlee>
+    <canUseAvoidGrid>false</canUseAvoidGrid>
+    <techLevel>Animal</techLevel>
+    <hostileToFactionlessHumanlikes>true</hostileToFactionlessHumanlikes>
+    
+    <!-- 
+      [핵심 설정] 곤충(Insect), 살덩이(Entities)와는 비적대
+      이 설정으로 저그-곤충-살덩이가 한 편으로 행동함
+    -->
+    <permanentEnemyToEveryoneExcept>
+      <li>Insect</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Entities</li>
+    </permanentEnemyToEveryoneExcept>
+    
+    <factionIconPath>World/WorldObjects/Expanding/Insects</factionIconPath>
+    <!-- 월드맵 정착지 머티리얼 생성 시 null key 예외 방지용 안전 경로 -->
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <colorSpectrum>
+      <li>(0.6, 0.2, 0.6)</li>  <!-- 보라/자주색 계열 -->
+    </colorSpectrum>
+    
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>  <!-- 자체 레이드는 전용 인시던트로 처리 -->
+      </points>
+    </raidCommonalityFromPointsCurve>
+    
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(100,100)</li>
+        <li>(10000,10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    
+    <!--
+      [World Presence Policy]
+      - hidden faction으로 유지한다. (hidden=true)
+      - 월드 정착지는 생성하지 않는다. (settlementGenerationWeight=0)
+      - 월드 생성 UI에서 정착지 수 설정을 고정 0으로 둔다. (maxConfigurableAtWorldCreation=0)
+    -->
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>1100</configurationListOrderPriority>
+
+    <pawnGroupMakers>
+      <!-- 초반 (750점 이하 주력 스폰): 저글링, 브루들링, 워킹스커지가 주를 이룸 -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>300</commonality>
+        <maxTotalPoints>750</maxTotalPoints>
+        <options>
+          <MUSC_Zergling>16</MUSC_Zergling>
+          <MUSC_Broodling>6</MUSC_Broodling>
+          <MUSC_WalkingScourge>4</MUSC_WalkingScourge>
+          <MUSC_Hydralisk>3</MUSC_Hydralisk> <!-- 10% 초반 비율 (전체 가중치 29 기준) -->
+        </options>
+      </li>
+
+      <!-- 중후반 (750점 초과 시 스폰): 일반 전투 그룹. 울라리 출현 확률 극히 희박하게 설정 -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>50</commonality>
+        <options>
+          <MUSC_Zergling>7</MUSC_Zergling>
+          <MUSC_WingedZergling>8</MUSC_WingedZergling>
+          <MUSC_Hydralisk>12</MUSC_Hydralisk> <!-- 약 34% 중후반 비율 (전체 가중치 35 기준) -->
+          <MUSC_WalkingScourge>3</MUSC_WalkingScourge>
+          <MUSC_Broodling>2</MUSC_Broodling>
+          <MUSC_InfestedMarine>3</MUSC_InfestedMarine>
+          <MUSC_Ulari>0.10</MUSC_Ulari> <!-- 일반 습격 및 해처리 스폰 시 희귀하게 등장 -->
+        </options>
+      </li>
+      <!-- 감염된 포드 전용 그룹 (유저의 요청에 따라 감염된 해병이 80% 이상 장악) -->
+      <li>
+        <kindDef>MUSC_InfestedPodCombat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MUSC_InfestedMarine>90</MUSC_InfestedMarine>
+          <MUSC_Broodling>5</MUSC_Broodling>
+          <MUSC_WalkingScourge>5</MUSC_WalkingScourge>
+        </options>
+      </li>
+      <!-- 울라리 보스 전용 스폰 그룹 (울라리 습격 이벤트 전용) -->
+      <li>
+        <kindDef>MUSC_UlariBossCombat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MUSC_Ulari>100</MUSC_Ulari> <!-- 전용 이벤트에서는 코드로 수량을 조절(1마리 확정 등)하므로 가중치 100 -->
+          <MUSC_Zergling>10</MUSC_Zergling>
+          <MUSC_WingedZergling>10</MUSC_WingedZergling>
+          <MUSC_Hydralisk>15</MUSC_Hydralisk>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+</Defs>

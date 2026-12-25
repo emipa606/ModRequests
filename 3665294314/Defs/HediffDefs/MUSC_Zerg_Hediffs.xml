@@ -1,0 +1,646 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 
+    [파일 개요]
+    브루들링 기생충 감염(Hediff)을 정의하는 문서입니다.
+    - 초기에는 잠복 상태로 숨겨져 있다가(Visible=false), 시간이 지나면 숙주를 파열시킵니다.
+    - 4단계(초기~치명적)로 진행되며, 각 단계별로 의식/이동 능력치가 하락합니다.
+    - HediffComp를 통해 시간 경과에 따른 감염 진행 및 전파 로직을 수행합니다.
+
+    [File Summary]
+    Defines the Broodling Parasite Hediff.
+    - Initially hidden(Visible=false), eventually bursts the host.
+    - Progresses through 4 stages, degrading Consciousness and Moving stats.
+    - Uses HediffComp to handle time-based progression and infection spread logic.
+  -->
+
+  <HediffDef>
+    <defName>MUSC_BroodlingParasite</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+
+    <label>broodling parasite</label>
+    <description>A parasitic Zerg larva gestating within the host's body. It is currently undetectable without surgery. If left untreated, it will consume the host from the inside and spawn multiple broodlings.</description>
+
+    <defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <tendable>false</tendable>
+
+    <comps>
+      <!-- 
+        [C# 연동] 
+        Class: MUSC_Zerg.HediffComp_BroodlingParasite
+        File: Source/HediffComp_BroodlingParasite.cs
+        Role: Controls infection timer, spread mechanics, and host death/spawn event.
+        역할: 감염 타이머, 전파 메커니즘, 숙주 사망 및 유충 스폰 이벤트 제어
+      -->
+      <li Class="MUSC_Zerg.HediffCompProperties_BroodlingParasite">
+        <incubationPeriodTicks>480000</incubationPeriodTicks> <!-- 8일 (기존 7일 대비 +1일) -->
+      </li>
+      <!--
+        어노말리 Surgical Inspection 통합:
+        - 기본 외과검사로 브루들링 감염을 발견/제거 가능
+        - 별도 브루들링 검사 레시피는 레거시로 유지
+      -->
+      <li Class="MUSC_Zerg.HediffCompProperties_SurgeryInspectableBroodling">
+        <surgicalDetectionDesc>{PAWN_nameDef} had a broodling parasite. {SURGEON_nameDef} removed it surgically, but a larva burst out during extraction.</surgicalDetectionDesc>
+      </li>
+    </comps>
+
+    <stages>
+      <!-- 초기 단계 (감염 직후) - 흉터 수준 고통 + 의식 20% 감소 -->
+      <li>
+        <label>1/4</label>
+        <becomeVisible>false</becomeVisible>  <!-- 건강탭에서 숨김 -->
+        <painOffset>0.05</painOffset>  <!-- 흉터 수준 고통 -->
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.20</offset>  <!-- 의식 20% 감소 -->
+          </li>
+        </capMods>
+      </li>
+
+      <li>
+        <minSeverity>0.25</minSeverity>
+        <label>2/4</label>
+        <becomeVisible>false</becomeVisible>  <!-- 건강탭에서 숨김 -->
+        <painOffset>0.08</painOffset>  <!-- 약간 증가 -->
+        <vomitMtbDays>0.4</vomitMtbDays> <!-- 2기부터 식중독 수준으로 구토 -->
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.20</offset>  <!-- 의식 20% 유지 -->
+          </li>
+        </capMods>
+      </li>
+
+      <li>
+        <minSeverity>0.50</minSeverity>
+        <label>3/4</label>
+        <becomeVisible>false</becomeVisible>  <!-- 건강탭에서 숨김 -->
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+        <painOffset>0.1</painOffset>
+        <vomitMtbDays>0.25</vomitMtbDays> <!-- 경고 이후 더 자주 구토 -->
+      </li>
+
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>4/4</label>
+        <becomeVisible>true</becomeVisible>  <!-- 4기부터는 건강탭에 표시 -->
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.45</offset> <!-- 말기 체감 강화: 자주 쓰러지도록 의식 저하 확대 -->
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.30</offset>
+          </li>
+        </capMods>
+        <painOffset>0.6</painOffset> <!-- 말기 고통 강화 -->
+        <vomitMtbDays>0.15</vomitMtbDays> <!-- 말기에는 매우 자주 구토 -->
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    브루들링 오염 음식 섭취 누적(5회) 카운터용 숨김 Hediff
+    - 1회 섭취당 severity +0.20
+    - severity 1.0 도달 시 실제 감염(MUSC_BroodlingParasite)로 전환
+  -->
+  <HediffDef>
+    <defName>MUSC_BroodlingFoodExposure</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>broodling food exposure</label>
+    <description>Latent contamination from repeatedly consuming parasite-tainted food.</description>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <tendable>false</tendable>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    오염된 음식을 먹었을 때 6시간 동안 남는 경고성 메스꺼움.
+    실제 감염 누적과 별개로, 플레이어가 수상한 음식을 인지할 수 있게 한다.
+  -->
+  <HediffDef>
+    <defName>MUSC_BroodlingSuspiciousFoodNausea</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>suspicious food nausea</label>
+    <description>The pawn feels nauseous after eating food with a suspicious odor.</description>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <vomitMtbDays>0.12</vomitMtbDays>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    브루들링 감염 제거 후 재감염 방지 버퍼.
+    - 15일(900000틱) 동안 신규 감염 차단
+  -->
+  <HediffDef>
+    <defName>MUSC_BroodlingParasiteImmunity</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>broodling infection immunity</label>
+    <description>Temporary resistance against broodling spores after the parasite was removed from the body.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <defaultLabelColor>(0.55, 0.95, 0.55)</defaultLabelColor>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 
+    [파일: MUSC_Zerg_Hediffs.xml]
+    
+    워킹스커지 담즙 디버프 정의
+    - 담즙 폭발에 맞으면 자동으로 적용됨
+    - 이동속도 15% 감소, 사격 정확도 10% 감소
+    - 1시간 후 자동 소멸
+    
+    Walking Scourge bile debuff definition
+    - Automatically applied when hit by bile explosion
+    - 15% movement reduction, 10% shooting accuracy reduction
+    - Disappears after 1 hour
+  -->
+  <HediffDef>
+    <defName>MUSC_WalkingScourge_BileDebuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>bile coating</label>
+    <description>Sticky bile slows movement and impairs aiming. Will wear off over time.</description>
+    <defaultLabelColor>(0.4, 0.8, 0.3)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+
+    <renderNodeProperties>
+      <li Class="PawnRenderNodeProperties_Overlay">
+        <debugLabel>Zerg bile coating</debugLabel>
+        <workerClass>MUSC_Zerg.PawnRenderNodeWorker_OverlayBile</workerClass>
+        <overlayLayer>Body</overlayLayer>
+        <baseLayer>41</baseLayer>
+        <pawnType>HumanlikeOnly</pawnType>
+      </li>
+      <li>
+        <debugLabel>Zerg bile coating</debugLabel>
+        <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+        <workerClass>MUSC_Zerg.PawnRenderNodeWorker_OverlayBile</workerClass>
+        <overlayLayer>Body</overlayLayer>
+        <useGraphic>false</useGraphic>
+        <baseLayer>11</baseLayer>
+        <pawnType>NonHumanlikeOnly</pawnType>
+      </li>
+    </renderNodeProperties>
+
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2100</disappearsAfterTicks> <!-- 1 hour -->
+      </li>
+    </comps>
+
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>-0.25</MoveSpeed> <!-- -0.25 move speed -->
+          <ShootingAccuracyPawn>-0.10</ShootingAccuracyPawn> <!-- -10% shooting accuracy -->
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    저그 적응형 세포 결속:
+    - 1800틱마다 출혈 중인 상처들을 가중 분배 방식으로 서서히 회복
+    - 펄스당 총 회복 예산(totalHealPerPulse)을 상처별 최소/최대 캡으로 분배
+    - 건강 탭에 항상 표시되는 저그 전용 패시브
+  -->
+  <HediffDef>
+    <defName>MUSC_ZergAdaptiveCellBinding</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>Zerg Adaptive Cell-Binding</label>
+    <description>Twisted flesh reinforced by Zerg bioengineering gradually stabilizes tissue damage and slows bleeding over time.</description>
+    <defaultLabelColor>(0.35, 1.0, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="MUSC_Zerg.HediffCompProperties_ZergAdaptiveCellBinding">
+        <bleedHealIntervalTicks>2100</bleedHealIntervalTicks>
+        <totalHealPerPulse>1.6</totalHealPerPulse>
+        <minHealPerInjury>0.05</minHealPerInjury>
+        <maxHealPerInjury>0.5</maxHealPerInjury>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MUSC_ZergAdaptiveCellBinding_WalkingScourge</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>Zerg Adaptive Cell-Binding (Walking Scourge)</label>
+    <description>The Walking Scourge's volatile tissues stabilize bleeding faster than ordinary Zerg tissue, helping it endure long enough to deliver its bile payload.</description>
+    <defaultLabelColor>(0.35, 1.0, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="MUSC_Zerg.HediffCompProperties_ZergAdaptiveCellBinding">
+        <bleedHealIntervalTicks>1800</bleedHealIntervalTicks>
+        <totalHealPerPulse>1.6</totalHealPerPulse>
+        <minHealPerInjury>0.05</minHealPerInjury>
+        <maxHealPerInjury>0.8</maxHealPerInjury>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MUSC_ZergAdaptiveCellBinding_Ulari</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>Zerg Adaptive Cell-Binding (Ulari)</label>
+    <description>The Ulari's massive Zerg physiology stabilizes bleeding much faster than ordinary Zerg tissue, allowing it to keep fighting through heavy wounds.</description>
+    <defaultLabelColor>(0.35, 1.0, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="MUSC_Zerg.HediffCompProperties_ZergAdaptiveCellBinding">
+        <bleedHealIntervalTicks>1800</bleedHealIntervalTicks>
+        <totalHealPerPulse>1.6</totalHealPerPulse>
+        <minHealPerInjury>0.05</minHealPerInjury>
+        <maxHealPerInjury>0.8</maxHealPerInjury>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="InjuryBase">
+    <defName>MUSC_HydraliskSpineWound</defName>
+    <label>hydralisk acid spine wound</label>
+    <labelNoun>a hydralisk acid spine wound</labelNoun>
+    <description>A deep puncture wound caused by a hydralisk's acidic bone spine.</description>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <labelTendedWell>bandaged</labelTendedWell>
+        <labelTendedWellInner>sutured</labelTendedWellInner>
+        <labelSolidTendedWell>set</labelSolidTendedWell>
+      </li>
+      <li Class="HediffCompProperties_Infecter">
+        <infectionChance>0.15</infectionChance>
+      </li>
+      <li Class="HediffCompProperties_GetsPermanent">
+        <permanentLabel>old hydralisk spine wound</permanentLabel>
+        <instantlyPermanentLabel>permanent hydralisk spine injury</instantlyPermanentLabel>
+      </li>
+    </comps>
+    <injuryProps>
+      <painPerSeverity>0.0125</painPerSeverity>
+      <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+      <bleedRate>0.06</bleedRate>
+      <canMerge>false</canMerge>
+      <destroyedLabel>Impaled off</destroyedLabel>
+      <destroyedOutLabel>Impaled out</destroyedOutLabel>
+    </injuryProps>
+  </HediffDef>
+
+  <!-- 
+    크립 위 이동 속도 버프
+    - CompZergCreepBuff에 의해 부여됨
+    - 12.5초(750틱) 지속
+  -->
+  <HediffDef>
+    <defName>MUSC_ZergCreepBuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>creep boost</label>
+    <description>Movement speed increased by moving on Zerg Creep.</description>
+    <defaultLabelColor>(0.6, 0.8, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>750</disappearsAfterTicks> <!-- 12.5 seconds -->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.20</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    울라리/히드라 물·늪 적응 숨김 보정.
+    - 얕은 물, 늪, 습지 계열 지형 위에서만 짧게 갱신
+    - 지형 감속을 완전히 무시하지 않고 MoveSpeed +0.15만 보정
+  -->
+  <HediffDef>
+    <defName>MUSC_ZergWaterAdaptationBuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>zerg water adaptation</label>
+    <description>This Zerg strain braces its limbs against wet and marshy ground, slightly reducing terrain drag.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    Ulari roar aura buff.
+    - +20% MoveSpeed and +10% ShootingAccuracyPawn for 20 seconds (1200 ticks)
+    - Applied by JobGiver_UlariRoar without Ability/Verb targeting.
+  -->
+  <HediffDef>
+    <defName>MUSC_UlariRoarBuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>ulari battle roar</label>
+    <description>The Ulari's roar resonates through Zerg motor cells, temporarily increasing movement speed.</description>
+    <defaultLabelColor>(0.95, 0.4, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.20</MoveSpeed>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.10</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    Ulari-only roar buff.
+    - +40% MoveSpeed for 20 seconds (1200 ticks)
+    - Applied instead of MUSC_UlariRoarBuff, not in addition to it.
+  -->
+  <HediffDef>
+    <defName>MUSC_UlariRoarUlariBuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>ulari battle roar</label>
+    <description>The Ulari's own body surges in response to the roar, briefly increasing movement speed.</description>
+    <defaultLabelColor>(0.95, 0.4, 0.2)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.40</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    Ulari roar debuff.
+    - Applied to hostile pawns in the same roar pulse.
+    - Does not stack; JobGiver_UlariRoar refreshes duration only.
+  -->
+  <HediffDef>
+    <defName>MUSC_UlariRoarDebuff</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>ulari low-frequency roar</label>
+    <description>Low-frequency vibrations from the Ulari's roar shake the limbs, impairing movement, manipulation, and aim.</description>
+    <defaultLabelColor>(0.95, 0.55, 0.15)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.85</MoveSpeed>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>-0.15</ShootingAccuracyPawn>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    Ulari kick concussion debuff.
+    - 10 seconds
+    - Move/Sight/Consciousness -10%
+  -->
+  <HediffDef>
+    <defName>MUSC_UlariConcussion</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>concussion</label>
+    <description>Head trauma from a massive impact impairs movement and cognition.</description>
+    <defaultLabelColor>(0.9, 0.55, 0.2)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.10</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.10</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.10</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    Kidnap immobilizer used by Zerg abductors.
+    - Duration: 3 days
+    - Keeps victim conscious, but disables movement/manipulation to prevent immediate escape.
+  -->
+  <HediffDef>
+    <defName>MUSC_ZergMotorParalysis</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>zerg paralytic agent</label>
+    <description>A neurotoxin-like paralysis induced by Zerg abductors. The victim remains conscious but cannot move effectively.</description>
+    <defaultLabelColor>(0.55, 0.95, 0.55)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>180000</disappearsAfterTicks> <!-- 3 days -->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-1.0</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.85</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    [파일 개요]
+    감염된 해병 피격 후 근접 광폭 전환 상태 Hediff입니다.
+    - 지속시간: 30초(1800틱)
+    - 이 Hediff가 있는 동안 ThinkTree에서 원거리보다 근접 추격 Job을 우선합니다.
+
+    [File Summary]
+    Temporary melee-frenzy marker for Infested Marine after taking damage.
+    - Duration: 30 seconds (1800 ticks)
+    - While active, ThinkTree prioritizes melee chase over ranged behavior.
+  -->
+  <HediffDef>
+    <defName>MUSC_InfestedMarine_MeleeFrenzy</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>melee frenzy</label>
+    <description>After taking heavy stress in close combat, this infested marine enters a temporary melee frenzy.</description>
+    <defaultLabelColor>(0.9, 0.35, 0.25)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1800</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li />
+    </stages>
+  </HediffDef>
+
+  <!--
+    브루들링 만기 파열 직후 강한 통증 쇼크를 유도하는 임시 Hediff.
+    - 강인함(Tough) 보유 폰도 고통으로 쓰러질 확률을 높이기 위한 용도
+    - 몇 시간 후 자동 소멸
+  -->
+  <HediffDef>
+    <defName>MUSC_BroodlingRupturePain</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>rupture shock</label>
+    <description>Severe pain shock caused by internal broodling rupture.</description>
+    <defaultLabelColor>(1.0, 0.35, 0.25)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <tendable>false</tendable>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>9000</disappearsAfterTicks> <!-- 3.6 hours -->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painOffset>1.20</painOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
+
+
+

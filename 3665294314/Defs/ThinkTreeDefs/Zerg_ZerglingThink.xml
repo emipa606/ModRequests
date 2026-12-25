@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  [파일 개요]
+  일반 저글링 전용 전투 ThinkTree입니다.
+  - 도약(5칸)으로 근접 진입을 보조
+  - 배고픔 시 먹이/사냥 행동을 전투보다 우선 시도
+  - LordDuty는 전투 대상이 없을 때만 실행
+
+  [File Summary]
+  Combat ThinkTree for regular Zergling.
+  - Uses short leap (5 cells) for gap closing
+  - Tries food/hunt behavior when hungry
+  - Runs LordDuty only when no nearby hostile exists
+-->
+<Defs>
+
+  <ThinkTreeDef>
+    <defName>Zergling_CombatThink</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+
+        <li Class="ThinkNode_QueuedJob" />
+
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergJumpToEnemy">
+          <ability>MUSC_Ability_ZerglingLeap</ability>
+          <targetAcquireRadius>30</targetAcquireRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergPriorityTargetFocus" />
+
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>30</targetAcquireRadius>
+          <targetKeepRadius>36</targetKeepRadius>
+        </li>
+
+        <li Class="MUSC_Zerg.JobGiver_ZergKidnapToHive" />
+
+        <!-- 주변에 본전투 대상이 없으면 중립/야생 동물도 공격 -->
+        <li Class="MUSC_Zerg.JobGiver_ZergAttackNearbyAnimals" />
+
+        <!-- Vanilla AI (AssaultColony/LordDuty): 구조물 파괴, 길찾기 등 완벽한 바닐라 공성 로직 연계 -->
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+
+        <li Class="JobGiver_IdleError"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>
+
