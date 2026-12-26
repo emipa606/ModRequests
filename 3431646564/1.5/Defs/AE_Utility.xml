@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<HediffDef>
+		<defName>WingsActive</defName>
+		<label>Wings Active</label>
+		<description>This is supposed to be hidden.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<stages>
+			<li>
+				<statFactors>
+					<TrapSpringChance>0</TrapSpringChance>
+				</statFactors>
+				<becomeVisible>false</becomeVisible>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_RemoveIfApparelDropped" />
+			<li Class="AnimalBehaviours.HediffCompProperties_Floating" />
+		</comps>
+		<isBad>false</isBad>
+	</HediffDef>
+
+  <ThingDef ParentName="ModuleItemBase">
+    <defName>AE_Module_Propulsor</defName>
+    <label>eidolon propulsor</label>
+    <description>An archotech flight augmentation system composed of energy-formed wings that extend from the mech’s chassis. By converting ambient energy into a controlled anti-gravitational field, it enables the unit to hover and traverse short distances in flight.</description>
+    <descriptionHyperlinks>
+      <ThingDef>AE_Apparel_Propulsor</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Item/Eidolon_Propulsor_Module</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>50</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>18</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>ArchBench</li>
+      </recipeUsers>
+	  <researchPrerequisites>
+		<li>ArchoTechTierTwo</li>
+	  </researchPrerequisites>
+      <effectWorking>Repair</effectWorking>
+      <unfinishedThingDef>UnfinishedArchoThing</unfinishedThingDef>
+      <workAmount>20000</workAmount>
+      <soundWorking>Recipe_Machining</soundWorking>
+    </recipeMaker>
+    <costList>
+      <ArchotechScrap>30</ArchotechScrap>
+    </costList>
+    <comps>
+      <li Class="WalkerGear.CompProperties_WalkerComponent">
+        <EquipedThingDef>AE_Apparel_Propulsor</EquipedThingDef>
+        <slots>
+		  <li>Attachment</li>
+        </slots>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="AE_ModuleApparelBase">
+    <defName>AE_Apparel_Propulsor</defName>
+    <label>eidolon propulsor</label>
+    <description>An archotech flight augmentation system composed of energy-formed wings that extend from the mech’s chassis. By converting ambient energy into a controlled anti-gravitational field, it enables the unit to hover and traverse short distances in flight.</description>
+    <graphicData>
+      <texPath>Things/Propulsor/Propulsor</texPath>
+    </graphicData>
+    <statBases>
+      <Mass>50</Mass>
+      <JumpRange>40</JumpRange>
+    </statBases>
+	  <equippedStatOffsets>
+		  <MoveSpeed>40</MoveSpeed>
+	  </equippedStatOffsets>
+	  <apparel>
+		  <wornGraphicPath>Things/Propulsor/Propulsor</wornGraphicPath>
+		  <parentTagDef>WGApparelBody</parentTagDef>
+		  <drawData>
+			  <scale>2</scale>
+        	  <defaultData>
+				  <layer>16</layer>
+        	  </defaultData>
+			  <dataNorth>
+				  <layer>75</layer>
+			  </dataNorth>
+			  <dataSouth>
+				  <layer>-4</layer>
+			  </dataSouth>
+		  </drawData>
+		  <layers>
+			  <li>WG_WalkerGearLayer</li>
+		  </layers>
+		  <bodyPartGroups>
+			  <li>Waist</li>
+		  </bodyPartGroups>
+	  </apparel>
+    <comps>
+      <li Class="WalkerGear.CompProperties_WalkerComponent">
+        <ItemDef>AE_Module_Propulsor</ItemDef>
+        <slots>
+			<li>Attachment</li>
+        </slots>
+      </li>
+	  <li Class="CompProperties_CauseHediff_Apparel">
+		<hediff>WingsActive</hediff>
+      </li>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>10</maxCharges>
+        <ammoDef>archotechmatteraddingsomecraptoavoidproblems</ammoDef>
+        <ammoCountPerCharge>10</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>jump</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+  <verbs>
+      <li>
+        <verbClass>Verb_Jump</verbClass>
+        <label>jump</label>
+        <violent>false</violent>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>True</onlyManualCast>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <warmupTime>0.2</warmupTime>
+        <warmupEffecter>JumpWarmupEffect</warmupEffecter>
+        <requireLineOfSight>true</requireLineOfSight>
+        <flightEffecterDef>JumpFlightEffect</flightEffecterDef>
+        <soundLanding>JumpPackLand</soundLanding>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>false</canTargetPawns>
+          <canTargetBuildings>false</canTargetBuildings>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>	
