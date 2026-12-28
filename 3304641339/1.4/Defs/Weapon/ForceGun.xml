@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+    <!-- FlameThrower  -->
+    <ThingDef ParentName="DS_Weapon">
+        <defName>DS_ForceGun</defName>
+        <label>Handheld Graviton Accelerator</label>
+        <description>The Handheld Graviton Accelerator, commonly referred to as the Force Gun, is a short-range kinetic booster device.</description>
+        <graphicData>
+            <texPath>Things/Weapons/ForceGun</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <soundInteract>DS_Interact_Rifle</soundInteract>
+        <recipeMaker>
+            <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+            <researchPrerequisite>DS_Engineer_Tool</researchPrerequisite>
+            <skillRequirements>
+                <Crafting>12</Crafting>
+            </skillRequirements>
+            <recipeUsers Inherit="False">
+                <li>FabricationBench</li>
+            </recipeUsers>
+        </recipeMaker>
+        <statBases>
+            <Mass>6</Mass>
+            <AccuracyTouch>0.9</AccuracyTouch>
+            <AccuracyShort>0.9</AccuracyShort>
+            <AccuracyMedium>0.6</AccuracyMedium>
+            <AccuracyLong>0.4</AccuracyLong>
+            <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+        </statBases>
+        <costList>
+            <Steel>90</Steel>
+            <Plasteel>40</Plasteel>
+            <ComponentSpacer>2</ComponentSpacer>
+            <!--DS_PowerNode>1</DS_PowerNode-->
+        </costList>
+        <weaponTags>
+            <li>DS_Engineer_Waepon</li>
+            <li>DS_Weapon_ForceGun</li>
+        </weaponTags>
+        <verbs>
+            <li Class="EquipmentEx.VerbProperties_SectorExplosion">
+                <verbClass>EquipmentEx.Verb_SectorExplosion</verbClass>
+                <hasStandardCommand>true</hasStandardCommand>
+                <warmupTime>0.8</warmupTime>
+                <range>7</range>
+                <soundCast>DS_Shot_ForceGun</soundCast>
+                <muzzleFlashScale>9</muzzleFlashScale>
+                <targetParams>
+                    <canTargetLocations>true</canTargetLocations>
+                </targetParams>
+                <sprayEffecterDef>DS_Effecter_ForceExplosion</sprayEffecterDef>
+                <damageAmount>42</damageAmount>
+                <damageDef>DS_Damage_ForecExplosion</damageDef>
+                <angle>45</angle>
+            </li>
+        </verbs>
+        <comps></comps>
+        <tools>
+            <li>
+                <label>barrel</label>
+                <capacities>
+                    <li>Blunt</li>
+                    <li>Poke</li>
+                </capacities>
+                <power>12</power>
+                <cooldownTime>1.5</cooldownTime>
+            </li>
+        </tools>
+    </ThingDef>
+
+    <SoundDef>
+        <defName>DS_Shot_ForceGun</defName>
+        <context>MapOnly</context>
+        <eventNames />
+        <maxSimultaneous>10</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>Weapons/GravitonAccelerator</clipPath>
+                    </li>
+                </grains>
+                <pitchRange>
+                    <min>1</min>
+                    <max>1.112391</max>
+                </pitchRange>
+                <paramMappings>
+                    <li>
+                        <inParam Class="SoundParamSource_CameraAltitude" />
+                        <paramUpdateMode>Constant</paramUpdateMode>
+                    </li>
+                </paramMappings>
+                <sustainLoop>False</sustainLoop>
+            </li>
+        </subSounds>
+    </SoundDef>
+
+    <DamageDef ParentName="Bomb">
+        <defName>DS_Damage_ForecExplosion</defName>
+        <defaultDamage>42</defaultDamage>
+        <defaultStoppingPower>2.0</defaultStoppingPower>
+        <explosionColorCenter>(1, 1, 1)</explosionColorCenter>
+        <explosionColorEdge>(0.8, 0.9, 1)</explosionColorEdge>
+        <explosionHeatEnergyPerCell>0</explosionHeatEnergyPerCell>
+      </DamageDef>
+
+      <EffecterDef>
+        <defName>DS_Effecter_ForceExplosion</defName>
+        <children>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+                <positionRadius>0.15</positionRadius>
+                <fleckDef>DS_Fleck_SpeedTrail</fleckDef>
+                <chancePerTick>0.9</chancePerTick>
+                <speed>60</speed>
+                <scale>0.8~1.2</scale>
+                <angle>-22~22</angle>
+                <positionLerpFactor>0.8</positionLerpFactor>
+                <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+                <positionRadius>0.1</positionRadius>
+                <fleckDef>DS_Fleck_SpeedTrail</fleckDef>
+                <chancePerTick>0.1</chancePerTick>
+                <speed>45</speed>
+                <scale>0.65</scale>
+                <angle>-19~19</angle>
+                <positionLerpFactor>0.6</positionLerpFactor>
+                <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+            </li>
+        </children>
+    </EffecterDef>
+
+
+      <FleckDef ParentName="FleckBase_Thrown">
+        <defName>DS_Fleck_SpeedTrail</defName>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <fadeInTime>0.03</fadeInTime>
+        <solidTime>0.05</solidTime>
+        <fadeOutTime>0.05</fadeOutTime>
+        <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+        <rotateTowardsMoveDirectionExtraAngle>-90</rotateTowardsMoveDirectionExtraAngle>
+        <graphicData>
+            <graphicClass>Graphic_FleckPulse</graphicClass>
+            <shaderType>GlowAnimated</shaderType>
+            <texPath>Things/Mote/SpeedTrail</texPath>
+            <shaderParameters>
+                <_NumFrames>5</_NumFrames>
+                <_FramesPerSec>7</_FramesPerSec>
+            </shaderParameters>
+            <drawSize>1.2</drawSize>
+        </graphicData>
+    </FleckDef>
+
+</Defs>
